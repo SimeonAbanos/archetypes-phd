@@ -89,7 +89,8 @@ invalid instances fail it.
   pp. 7-23. DOI: [10.60063/GSU.FMI.110.7-23](https://doi.org/10.60063/GSU.FMI.110.7-23).
 - Evgeniy Krastev, Dimitar Tcharaktchiev, Kalinka Kaloyanova, Lyubomir Kirov, Petko Kovachev, Simeon Abanos, Nonka
   Mateva, **Standards Based Adaptation of Clinical Documents for Interoperability of e-Health Services**, *Information
-  Systems and Grid Technologies* (ISGT 2020), Sofia, Bulgaria, 29-30 May 2020, pp. 14-29. (CEUR-WS.org vol. 2656).
+  Systems and Grid Technologies* (ISGT 2020), Sofia, Bulgaria (online), 29-30 May 2020, pp. 14-29.
+  (CEUR-WS.org vol. 2656).
 
 ## Licence
 

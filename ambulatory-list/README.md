@@ -13,7 +13,8 @@ The archetype follows the method published in section 6 of
 
 > Evgeniy Krastev, Dimitar Tcharaktchiev, Kalinka Kaloyanova, Lyubomir Kirov, Petko Kovachev, Simeon Abanos, Nonka
 > Mateva, **Standards Based Adaptation of Clinical Documents for Interoperability of e-Health Services**, *Information
-> Systems and Grid Technologies* (ISGT 2020), Sofia, Bulgaria, 29-30 May 2020, pp. 14-29. (CEUR-WS.org vol. 2656).
+> Systems and Grid Technologies* (ISGT 2020), Sofia, Bulgaria (online), 29-30 May 2020, pp. 14-29.
+> (CEUR-WS.org vol. 2656).
 
 It takes the names, codes and data types of its elements from `CEN-EN13606-COMPOSITION.PATIENT.v1` (E. Krastev, FMI,
 2019), from which it was rebuilt. That archetype is not part of this repository. Where the method maps data types to ISO
