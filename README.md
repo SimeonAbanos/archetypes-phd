@@ -8,7 +8,7 @@ An archetype describes one clinical concept, such as a body mass index measureme
 reference model: which parts a record has and which values they may take. An instance is a concrete record in XML. It is
 valid when it conforms both to the reference model and to the archetype.
 
-For readers new to archetypes, a Bulgarian description of how the models were built and checked is available in
+For readers new to archetypes, a description in Bulgarian of how the models were built and checked is available in
 [Архетипи, инстанции и проверка на валидността.docx](Архетипи,%20инстанции%20и%20проверка%20на%20валидността.docx).
 
 | Folder | Framework | Root archetype | Origin |
@@ -16,7 +16,7 @@ For readers new to archetypes, a Bulgarian description of how the models were bu
 | [`body-mass-index`](body-mass-index) | openEHR | `openEHR-EHR-COMPOSITION.anthropometry.v0` | based on the body mass index example in Krastev, Abanos and Tcharaktchiev (2022) |
 | [`occupational-health-assessment-summary`](occupational-health-assessment-summary) | EN ISO 13606 | `CEN-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1` | published with Krastev et al. (2023) in E. Krastev's repository, here with updates |
 | [`infectious-disease-case-notification`](infectious-disease-case-notification) | EN ISO 13606 | `CEN-EN13606-COMPOSITION.InfectiousDiseaseCaseNotification.v1` | built for the thesis, continuing Abanos et al. (2023) |
-| [`ambulatory-list`](ambulatory-list) | EN ISO 13606 | `CEN-EN13606-COMPOSITION.AmbulatoryList.v1` | built for the thesis, after the method of Krastev et al. (2020) |
+| [`ambulatory-list`](ambulatory-list) | EN ISO 13606 | `CEN-EN13606-COMPOSITION.AmbulatoryList.v1` | built for the thesis, following the method of Krastev et al. (2020) |
 
 ## Layout of a folder
 
@@ -32,13 +32,13 @@ Every folder has the same four subfolders:
 In `infectious-disease-case-notification` a fifth subfolder, `5-database-check`, holds 3003 notices from the information
 system twice, in a relational and in an XML database, with the queries that compare the two.
 
-## Two steps of validity
+## Validity in two steps
 
 1. **Structural validity** - the instance against the RM of its framework, EN ISO 13606-1 or openEHR, in
    `1-reference-model`. In `body-mass-index` the instance is checked against the TDS, which imports the RM and adds the
    structure of the template.
 2. **Semantic validity** - the instance against the constraints of the archetype, or of the operational template where
-   there is one, in `2-archetypes`. It checks the nodes - their codes, places and number of occurrences, and for EN ISO
+   there is one, in `2-archetypes`. This step checks the nodes - their codes, places and number of occurrences, and for EN ISO
    13606 also their classes - and the values.
 
 The archetype itself is written in ADL as an instance of the Archetype Object Model (AOM). Its conformance to the AOM is

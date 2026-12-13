@@ -12,7 +12,7 @@ thesis.
 | --- | --- |
 | `SECTION-SUBJECT` | the subject of the notification: identifier, date of birth, sex |
 | `SECTION-DISEASE` | the disease, by name, by ICD-10 code and by its number in Annex 1 of the ordinance |
-| `SECTION-CASE.CLASSIFICATION` | the class of the case, the rule that produced it, and every criterion it rests on |
+| `SECTION-CASE.CLASSIFICATION` | the case classification, the rule that produced it, and every criterion it rests on |
 | `SECTION-REPORTER` | the reporting physician, the practice and the date |
 
 The third section is what the model was built for. The class of a case - possible, probable or confirmed - is normally
@@ -41,7 +41,7 @@ of the case and `NAREDBA21-PRIL3` for the criteria. The archetype has no binding
 | `3-instances/instance-invalid-semantic-archetype.xml` | the class of the case coded in `NAREDBA21-PRIL1` instead of `NAREDBA21-PRIL2` |
 | `5-database-check/` | 3003 notices from the information system in a relational and in an XML database, with the queries that compare them; see below |
 
-The schema is derived from the archetype, so one check covers both steps of validity, and `4-validity-check` has only
+The schema is derived from the archetype, so one check covers both steps, and `4-validity-check` has only
 `validate-all.cmd`. The schema includes the data types from `1-reference-model`. Each invalid instance differs from the
 valid one by one value and a comment, and the schema rejects it with a single error.
 

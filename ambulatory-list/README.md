@@ -32,7 +32,7 @@ archetypes here.
 | `3-instances/instance-invalid-structural-rm.xml` | the code of the diagnosis placed before its coding scheme, contrary to the order set by the RM data type |
 | `3-instances/instance-invalid-semantic-archetype.xml` | the diagnosis coded in `SNOMED-CT`, whereas the archetype requires `ICD10_1998` |
 
-The schema is derived from the archetype, so one check covers both steps of validity, and `4-validity-check` has only
+The schema is derived from the archetype, so one check covers both steps, and `4-validity-check` has only
 `validate-all.cmd`. The schema includes the data types from `1-reference-model`.
 
 The instances are deliberately minimal: one section with one entry, holding a diagnosis with its ICD-10 code and no data

@@ -64,8 +64,7 @@ Before the conversion, while still in canonical form, the valid instance was als
 (`3-instances/generation/opt.groovy`) against the library's RM schema and the operational template, with the same
 result.
 
-The RM schema is the EHRServer 2.3 copy of the openEHR 1.0.2 schema, chosen because the publication stores its instances
-on EHRServer.
+The RM schema is the EHRServer 2.3 copy of the openEHR 1.0.2 schema, chosen because the instances in the publication are stored on EHRServer.
 
 ## Differences from the publication
 

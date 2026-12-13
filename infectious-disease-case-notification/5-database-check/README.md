@@ -2,7 +2,7 @@
 
 The 3003 notices of the information system for registration, notification and reporting of communicable diseases are
 held here twice: in the relational schema of the system and as instances of the archetype
-`CEN-EN13606-COMPOSITION.InfectiousDiseaseCaseNotification.v1`. The check loads both into a database, asks both the same
+`CEN-EN13606-COMPOSITION.InfectiousDiseaseCaseNotification.v1`. The check loads each into its own database, asks both the same
 five questions - once in SQL and once in XQuery - and compares the answers.
 
 Performance is not measured. The check shows whether the two databases give the same answers, and where each query finds
@@ -22,7 +22,7 @@ the meaning of the data.
 
 | Query | Question | Rows |
 | --- | --- | --- |
-| `q1-case-class` | notices by class of the case - possible, probable, confirmed | 3 |
+| `q1-case-class` | notices by case classification - possible, probable, confirmed | 3 |
 | `q2-disease` | notices by disease, with its number in Annex 1 of the ordinance and its ICD-10 code | 66 |
 | `q3-month` | pertussis in 2025, by month of classification and by class | 16 |
 | `q4-grounds` | which categories of criteria - clinical, laboratory, epidemiological, diagnostic imaging - each class rests on | 9 |

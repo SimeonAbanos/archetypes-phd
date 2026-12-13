@@ -54,4 +54,4 @@ described at the top of each file.
    included. Then check the instances with `validate-all.cmd` in `4-validity-check`, which needs nothing to be
    installed.
 
-openEHR-OPT is developed by CaboLabs and is not copied here.
+openEHR-OPT is developed by CaboLabs and is not included here.
