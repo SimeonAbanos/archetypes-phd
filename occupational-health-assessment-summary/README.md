@@ -13,7 +13,8 @@ repository of Prof. Evgeniy Krastev,
 
 The files here close some gaps in the published version, in its structure, naming and value constraints. The main
 changes are listed below. The three instances are valid in both steps, and the values of the case study are recorded
-with matching data types. The original repository is the one to cite for the published version.
+with matching data types. The same updates are now also in the original repository, whose history keeps the published
+version.
 
 ## Updates
 
