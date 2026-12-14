@@ -11,9 +11,9 @@ repository of Prof. Evgeniy Krastev,
 > Designed for Semantic Interoperability**, *International Journal of Medical Informatics*, vol. 178, 2023, Art.
 > No. 105207. DOI: [10.1016/j.ijmedinf.2023.105207](https://doi.org/10.1016/j.ijmedinf.2023.105207). PMID: 37688835.
 
-The files here close some gaps in the published version, in its structure, naming and value constraints. The three instances are valid in both steps, and the values of the case study are recorded
-with matching data types. The same updates are now also in the original repository, whose history keeps the published
-version.
+The files here refine the structure, naming and value constraints of the published version. The three instances are
+valid in both steps, and the values of the case study are recorded with matching data types. The same updates are now
+also in the original repository, whose history keeps the published version.
 
 ## Updates
 
@@ -28,10 +28,13 @@ The main changes concern the hierarchy of the nodes and the data types:
   diagnosis is recorded, the value has the null flavor NI (no information).
 - The instances record the lead exposure case from the publication: lead (CAS number 7439-92-1) at 120 μg/m³ in air, 55
   μg/dL in blood with an upper limit of 25 μg/dL, and 0.25 μmol/L in urine with an upper limit of 0.10 μmol/L.
-- As in the publication, the case is recorded in the periodic medical exams of the first job: the blood lead level in the fourth
-  year of employment, and three months later the urine lead level, the diagnosis G62.2 and the conclusion of the
-  occupational health service on the obligatory periodic exam. The second job in `...v3EN.xml` and `...v3EN_SAdata.xml`
-  does not repeat the case.
+- As in the publication, the case is recorded in the periodic medical exams of the first job: the blood lead level in
+  the fourth year of employment, and three months later the urine lead level, the diagnosis G62.2 and the conclusion of
+  the occupational health service on the obligatory periodic exam. In `...v3EN.xml` and `...v3EN_SAdata.xml`, the
+  periodic medical exams of the second job record no biological monitoring and no diagnosis.
+
+The record component identifiers (`rc_id`) and the elements outside the case keep the placeholder values of the
+generated instances: `oid_value` for identifiers, `originalText_value` for texts and generated dates.
 
 ## Files
 

@@ -12,7 +12,7 @@
 #                                       texts, the data type of every value, the code and the code
 #                                       system of every coded value, and the unit and the allowed
 #                                       range of every quantity, the bounds of an interval included
-#   validate-all.cmd                   step 1, then step 2 for the instances valid in step 1
+#   validate-all.cmd                    step 1, then step 2 for the instances valid in step 1
 # The file name of an instance may state the result it should have, and the run reports
 # whether it gets it:
 #   instance-valid*, instance-invalid-structural-rm*, instance-invalid-semantic-archetype*
@@ -102,7 +102,8 @@ function Test-Schema([string]$path) {
 # ---------------------------------------------------------------- step 2: EN ISO 13606
 
 # The parent of every data type, read from the schema of the data types (TS14796-dataTypes.xsd),
-# so that a value whose type is derived from the required one is accepted: CD for CV, say.
+# so that a value whose type is derived from the required one is accepted, for example CD where CV
+# is required.
 $script:baseOf = @{}
 function Read-TypeTree([string]$xsd) {
     $x = New-Object System.Xml.XmlDocument
@@ -220,7 +221,7 @@ function Read-En13606TextCodes($lines, [int]$k) {
     return $out
 }
 
-# Three kinds of constraint are read, each together with the ELEMENT it belongs to:
+# Five kinds of constraint are read, each together with the ELEMENT it belongs to:
 #   text      a regular expression or a list of allowed strings for originalText
 #   type      the data type of the value, or of each of its alternatives
 #   code      for a coded value (CS, CV, CE, CD), the allowed codes and the code system
@@ -978,17 +979,17 @@ try {
         $constraints = @()
     } else {
         if ($null -ne $tds) {
-            Write-Line 'Step 1' 'Structural validity: Against the XML schema of the operational template (TDS)'
+            Write-Line 'Step 1' 'Structural validity: against the XML schema of the operational template (TDS)'
             Write-Line '' (Get-Relative $tds.FullName)
             Write-Line '' ('which imports the ' + $rmName)
             Write-Line '' (Get-Relative $rm.FullName)
         } else {
-            Write-Line 'Step 1' ('Structural validity: Against the ' + $rmName)
+            Write-Line 'Step 1' ('Structural validity: against the ' + $rmName)
             Write-Line '' (Get-Relative $rm.FullName)
         }
         if ($null -ne $opt) {
             $constraints = @(Get-OptConstraints $opt.FullName)
-            Write-Line 'Step 2' 'Semantic validity: Against the operational template'
+            Write-Line 'Step 2' 'Semantic validity: against the operational template'
             Write-Line '' ($script:optTemplate + ', built on ' + $archetypes.Count + ' archetypes')
             Write-Line '' (Get-Relative $opt.FullName)
         } else {
@@ -996,8 +997,8 @@ try {
                 $constraints = @(Get-En13606Constraints $archetypes)
                 $script:tree = Read-En13606Tree $archetypes[0].Lines
             }
-            if ($archetypes.Count -eq 1) { Write-Line 'Step 2' 'Semantic validity: Against the archetype'; Write-Line '' $archetypes[0].Id }
-            else { Write-Line 'Step 2' ('Semantic validity: Against the constraints of ' + $archetypes.Count + ' archetypes') }
+            if ($archetypes.Count -eq 1) { Write-Line 'Step 2' 'Semantic validity: against the archetype'; Write-Line '' $archetypes[0].Id }
+            else { Write-Line 'Step 2' ('Semantic validity: against the constraints of ' + $archetypes.Count + ' archetypes') }
             foreach ($a in $archetypes) { Write-Line '' (Get-Relative $a.File.FullName) }
         }
         if ($openEHR) {
