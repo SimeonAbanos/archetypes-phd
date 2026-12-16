@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- W3C XML Schema derived by hand from the archetype CEN-EN13606-COMPOSITION.InfectiousDiseaseCaseNotification.v1 -->
 <!-- Built within the doctoral thesis of Simeon Abanos, FMI, Sofia University, on 2026-09-20. -->
+<!-- Revision 1.1.0 of the archetype, 2026-12-16: the optional ONSET.DATE (at0044) in ENTRY-DISEASE. -->
 <!-- The data types are included from TS14796-dataTypes.xsd, (c) IBIME, Universidad Politecnica de Valencia, CC-BY. -->
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="http://EN13606-RM.xsd"
 		   targetNamespace="http://EN13606-RM.xsd" elementFormDefault="qualified"
-		   version="v20260920" id="CEN-EN13606-COMPOSITION.InfectiousDiseaseCaseNotification.v1.xsd">
+		   version="v20261216" id="CEN-EN13606-COMPOSITION.InfectiousDiseaseCaseNotification.v1.xsd">
 	<xs:include schemaLocation="../1-reference-model/TS14796-dataTypes.xsd"/>
 
 	<xs:element name="InfectiousDiseaseCaseNotification" type="T_InfectiousDiseaseCaseNotification"/>
@@ -97,6 +98,7 @@
 			<xs:element name="DISEASE.NAME" type="SIMPLE_TEXT" minOccurs="0" maxOccurs="unbounded"/>
 			<xs:element name="MKB" type="CD_ICD10_1998" minOccurs="0" maxOccurs="unbounded"/>
 			<xs:element name="DISEASE.CODE" type="CD_NAREDBA21_PRIL1" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="ONSET.DATE" type="DATE" minOccurs="0"/>
 		</xs:sequence>
 		<xs:attribute name="archetype_node_id" type="xs:string" fixed="at0010"/>
 	</xs:complexType>

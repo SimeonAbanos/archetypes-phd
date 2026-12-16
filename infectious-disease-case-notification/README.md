@@ -11,7 +11,7 @@ thesis.
 | Section | Holds |
 | --- | --- |
 | `SECTION-SUBJECT` | the subject of the notification: identifier, date of birth, sex |
-| `SECTION-DISEASE` | the disease, by name, by ICD-10 code and by its number in Annex 1 of the ordinance |
+| `SECTION-DISEASE` | the disease, by name, by ICD-10 code and by its number in Annex 1 of the ordinance, and optionally the date the person fell ill |
 | `SECTION-CASE.CLASSIFICATION` | the case classification, the rule that produced it, and every criterion it rests on |
 | `SECTION-REPORTER` | the reporting physician, the practice and the date |
 
@@ -34,9 +34,10 @@ of the case and `NAREDBA21-PRIL3` for the criteria. The archetype has no binding
 | `1-reference-model/TS14796-dataTypes.xsd` | the EN ISO 13606 data types; see [NOTICE.md](../NOTICE.md) |
 | `2-archetypes/CEN-EN13606-COMPOSITION.InfectiousDiseaseCaseNotification.v1.adl` | the archetype |
 | `2-archetypes/CEN-EN13606-COMPOSITION.InfectiousDiseaseCaseNotification.v1.xsd` | the XML schema derived from it |
-| `2-archetypes/LinkEHR-archetype-tree-2026-09-20.png` | the archetype as LinkEHR Studio renders it |
-| `2-archetypes/LinkEHR-validation-2026-10-04.png` | the archetype validated in LinkEHR Studio 1.0.20240603: "The archetype is valid" |
-| `3-instances/instance-valid.xml` | a valid instance |
+| `2-archetypes/LinkEHR-archetype-tree-2026-12-16.png` | the archetype as LinkEHR Studio renders it |
+| `2-archetypes/LinkEHR-validation-2026-12-16.png` | the archetype validated in LinkEHR Studio 1.0.20240603: "The archetype is valid" |
+| `3-instances/instance-valid.xml` | a valid instance, exported by the system |
+| `3-instances/instance-valid-onset-date.xml` | the same notice with the date of onset added by hand, valid only under revision 1.1.0 |
 | `3-instances/instance-invalid-structural-rm.xml` | the classification date written as 17.04.2026, which the date type of the RM does not accept |
 | `3-instances/instance-invalid-semantic-archetype.xml` | the class of the case coded in `NAREDBA21-PRIL1` instead of `NAREDBA21-PRIL2` |
 | `5-database-check/` | 3003 notices from the information system in a relational and in an XML database, with the queries that compare them; see below |
@@ -47,9 +48,18 @@ valid one by one value and a comment, and the schema rejects it with a single er
 
 ## About the instances
 
-The valid instance is a notification of a confirmed case of scarlet fever, as stored in the information system and
+`instance-valid.xml` is a notification of a confirmed case of scarlet fever, as stored in the information system and
 exported by it. **The data is generated**: the names, practices and identifiers are invented, and the personal
 identification number (EGN) is not part of the document.
+
+## Revision 1.1.0
+
+The archetype is at revision 1.1.0, which adds the optional `ONSET.DATE` to `ENTRY-DISEASE`: the date the person fell
+ill. The notification form in Annex 6 of the ordinance has this field, and the information system does not record it.
+Existing instances stay valid, so the identifier keeps the version `v1`, and the revision is recorded in `other_details`
+of the description, as CKM records the revision of its archetypes. All 3003 notices exported by the system are valid
+against the new schema, and the five questions of the database check give the same answers. An instance with the date of
+onset is not valid against the schema of the previous revision, which is in the history of this repository.
 
 ## Database check
 

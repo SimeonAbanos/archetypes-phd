@@ -14,6 +14,11 @@ description
         ["organisation"] = <"FMI, Sofia University St. Kliment Ohridski">
     >
     lifecycle_state = <"Draft">
+    other_details = <
+        ["revision"] = <"1.1.0">
+        ["revision_date"] = <"2026-12-16">
+        ["revision_note"] = <"Adds the optional ONSET.DATE (at0044) to ENTRY-DISEASE: the date the person fell ill, which the notification form in Annex 6 of the ordinance asks for. A document valid under revision 1.0.0 stays valid.">
+    >
     details = <
         ["en"] = <
             language = <[ISO_639-1::en]>
@@ -81,6 +86,13 @@ definition
                                     CD[at0016] occurrences matches {0..1} matches {  -- CD
                                         codeValue existence matches {0..1} matches {/.*/}
                                         codingSchemeName existence matches {0..1} matches {"NAREDBA21-PRIL1"}
+                                    }
+                                }
+                            }
+                            ELEMENT[at0044] occurrences matches {0..1} matches {  -- ONSET.DATE
+                                value existence matches {0..1} matches {
+                                    DATE[at0045] occurrences matches {0..1} matches {  -- DATE
+                                        date existence matches {1..1} matches {yyyy-mm-dd}
                                     }
                                 }
                             }
@@ -374,6 +386,14 @@ ontology
                 >
                 ["at0043"] = <
                     text = <"TERRITORY">
+                    description = <"">
+                >
+                ["at0044"] = <
+                    text = <"ONSET.DATE">
+                    description = <"Date the person fell ill, as in the notification form in Annex 6 of the ordinance">
+                >
+                ["at0045"] = <
+                    text = <"DATE">
                     description = <"">
                 >
             >

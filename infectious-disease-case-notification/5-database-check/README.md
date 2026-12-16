@@ -43,7 +43,7 @@ Requirements:
 - Windows PowerShell 5.1, which comes with Windows, or PowerShell 7.
 
 The check was run on Linux with MariaDB 10.11.14, eXist-db 6.4.1 on Java 21 and PowerShell 7.4.6, and on Windows with
-MariaDB 10.11.19, eXist-db 6.4.1 on Java 8 and Windows PowerShell 5.1, with the same result. It has not been run with
+MariaDB 10.11.20, eXist-db 6.4.1 on Java 8 and Windows PowerShell 5.1, with the same result. It has not been run with
 MySQL, but the queries use only syntax that MySQL 8.0 also accepts.
 
 Run `run-check.cmd` on Windows, or `run-check.ps1` with parameters:
