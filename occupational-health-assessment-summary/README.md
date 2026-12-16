@@ -45,6 +45,7 @@ generated instances: `oid_value` for identifiers, `originalText_value` for texts
 | `3-instances/...v3EN.xml`, `...v3EN_SAdata.xml`, `instanceCOMPOSITION... - instance.xml` | the three published instances |
 | `3-instances/instance-invalid-structural-rm.xml` | the third instance without `rc_id` |
 | `3-instances/instance-invalid-semantic-archetype.xml` | the third instance with a Bulgarian personal identification number (EGN) of nine digits instead of ten |
+| `3-instances/negative-probes/` | 20 more copies of the third instance, each with one defect |
 
 ## Validity check
 
@@ -52,5 +53,15 @@ Step 1 checks the instances against the XML schemas of the RM and its data types
 instance: each must have a code from the archetype, sit where the archetype places it, be of the right class, occur as
 many times as allowed and have the attributes the archetype requires. Then it checks the values: the regular expressions
 and lists of allowed values, the language and character set of texts, the data type of each value, the code and coding
-scheme of coded values, and the unit and allowed range of quantities and of interval bounds. It does not check whether a
-code exists in its coding scheme. LinkEHR Studio 1.0.20240603 reports the archetype itself as valid.
+scheme of coded values, and the unit, its coding scheme and the allowed range of quantities and of interval bounds. It
+does not check whether a code exists in its coding scheme, nor the ordered and unique properties of containers. LinkEHR
+Studio 1.0.20240603 reports the archetype itself as valid.
+
+## Negative probes
+
+The two invalid instances and the 20 copies in `3-instances/negative-probes` are 22 negative probes, covering every kind
+of constraint the script checks. Each is the third instance with one defect. Each file name states the expected result,
+and in `negative-probes` also the defect, which a comment at the top of the file describes. Four break the reference
+model and fail step 1; the other 18 conform to it and fail step 2. The script rejects each probe in the expected step
+and names the constraint it breaks, so `validate-all.cmd` reports 25 instances for this folder: 3 valid in both steps
+and 22 invalid, all as expected.

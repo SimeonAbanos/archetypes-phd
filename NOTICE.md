@@ -20,7 +20,7 @@ The archetype and the three published instances in
 [`occupational-health-assessment-summary`](occupational-health-assessment-summary) come from
 [github.com/euggit/EN13606-archetypes](https://github.com/euggit/EN13606-archetypes) by Prof. Evgeniy Krastev and
 Simeon Abanos, released under CC0 1.0 Universal. They are included with the updates listed in the README of that
-folder. The two invalid instances are derived from them.
+folder. The invalid instances, including the negative probes in `3-instances/negative-probes`, are derived from them.
 
 ## openEHR archetypes
 

@@ -73,8 +73,10 @@ The script compares each result with the one the file name states:
 | `instance-invalid-semantic-archetype.xml` | valid in step 1, invalid in step 2 |
 
 The three published instances in `occupational-health-assessment-summary` keep their original names; with the updates,
-all three are valid in both steps. Where the XML schema is derived from the archetype there is one check, and both
-invalid instances fail it.
+all three are valid in both steps. The same folder has 20 more invalid copies of one of them in
+`3-instances/negative-probes`. Their names begin with `instance-invalid-structural-rm` or
+`instance-invalid-semantic-archetype`, which is enough for the script to know the expected result. Where the XML schema
+is derived from the archetype there is one check, and both invalid instances fail it.
 
 ## Publications
 
