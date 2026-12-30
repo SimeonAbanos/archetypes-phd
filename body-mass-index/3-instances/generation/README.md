@@ -1,11 +1,11 @@
-# How the schema and the instances were made
+# Generation of the TDS and the instances
 
-The valid instance was generated from the operational template with the CaboLabs openEHR-OPT library and filled with
-illustrative values. It was then converted from canonical openEHR XML into the form defined by the TDS, the XML schema
-derived from the operational template. The two invalid instances are copies of it with one deliberate change each,
-described at the top of each file.
+The scripts here derive the TDS, the XML schema of the operational template, and produce the valid instance. The
+instance was generated from the operational template with the CaboLabs openEHR-OPT library, filled with illustrative
+values and converted from canonical openEHR XML into the form the TDS defines. The two invalid instances are copies of
+it with one deliberate change each, described at the top of each file.
 
-| File | What it does |
+| File | Role |
 | --- | --- |
 | `opt.groovy` | Generates an instance from the operational template, with a random value in every element the template keeps. It also checks canonical instances in two steps: against the reference model schema that comes with the library, and against the template. |
 | `fill.py` | Replaces the random values with the illustrative ones and removes the optional elements the generator filled with random text. It is written for this template only. |

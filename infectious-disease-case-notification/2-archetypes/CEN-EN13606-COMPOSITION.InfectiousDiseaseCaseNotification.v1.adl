@@ -23,10 +23,10 @@ description
         ["en"] = <
             language = <[ISO_639-1::en]>
             purpose = <"Record a rapid notification of a case of an infectious disease, as a general practitioner submits it under Ordinance No 21 of 18 July 2005 on the procedure for registration, notification and reporting of communicable diseases, structured in four sections: the subject, the disease, the classification of the case with the grounds that produced it, and the reporter.">
-            use = <"Built within the doctoral thesis on 2026-09-20, from Ordinance No 21 of 18 July 2005, consolidated text as amended in State Gazette No 35 of 14 April 2026, as that text is held in the database of the information system for registration, notification and reporting of communicable diseases. The vocabulary and the recording style follow CEN-EN13606-COMPOSITION.PATIENT.v1; terminologies are bound through codingSchemeName in the data type itself, as in the published archetype of the Occupational Health Assessment Summary, not through a term_binding section. Three things are recorded as the source has them and are not smoothed over. First, the clinical criterion of a disease may be unnumbered in the ordinance itself - scarlet fever is such a case - so CRITERION.CODE is optional and such a criterion carries only its text; this is not a gap in the model but the source stated exactly. Second, APPLIED.RULE is an uncoded string: it is the expression the system computed with, and there is no nomenclature to bind it to. Third, the coding of SEX is not documented anywhere in the source - neither in the database nor in the system that writes it - so the value travels as the code of that system, with no terminology named. No binding to SNOMED CT or LOINC is made anywhere in this archetype.">
+            use = <"Built within the doctoral thesis on 2026-09-20, from Ordinance No 21 of 18 July 2005, consolidated text as amended in State Gazette No 35 of 14 April 2026, as that text is held in the database of the information system for registration, notification and reporting of communicable diseases. The vocabulary and the recording style follow CEN-EN13606-COMPOSITION.PATIENT.v1; terminologies are bound through codingSchemeName in the data type itself, as in the published archetype of the Occupational Health Assessment Summary, not through a term_binding section. Three things are recorded as the source has them and are not smoothed over. First, a criterion may be unnumbered in the ordinance itself - the clinical criterion of scarlet fever is such a case - so CRITERION.CODE is optional and such a criterion carries only its category and its text; this is not a gap in the model but the source stated exactly. Second, APPLIED.RULE is an uncoded string: it is the expression the system computed with, and there is no nomenclature to bind it to. Third, the coding of SEX is not documented anywhere in the source - neither in the database nor in the system that writes it - so the value travels as the code of that system, with no terminology named. No binding to SNOMED CT or LOINC is made anywhere in this archetype.">
             misuse = <"Not to be read as a terminology-bound record: three of the four coding schemes are national annexes of an ordinance, not registered international terminologies.">
             keywords = <"infectious disease", "case notification", "case classification", "Ordinance No 21", "EN ISO 13606">
-            copyright = <"ISO/CEN 13606">
+            copyright = <"Simeon Abanos, FMI, Sofia University St. Kliment Ohridski; dedicated to the public domain under CC0 1.0 Universal">
         >
     >
 
@@ -330,7 +330,7 @@ ontology
                 >
                 ["at0029"] = <
                     text = <"CRITERION.CATEGORY">
-                    description = <"Category of the criterion - clinical, laboratory, epidemiological or, for COVID-19, diagnostic imaging - coded by the number of its heading in Annex 3">
+                    description = <"Category of the criterion - clinical, laboratory, epidemiological or, for COVID-19, diagnostic imaging - coded by the number of its heading in Annex 3, after the number of the disease in Annex 1">
                 >
                 ["at0030"] = <
                     text = <"CD">
@@ -338,7 +338,7 @@ ontology
                 >
                 ["at0031"] = <
                     text = <"CRITERION.CODE">
-                    description = <"Number of the criterion in Annex 3, as the ordinance gives it; a criterion the ordinance leaves unnumbered carries none">
+                    description = <"Number of the criterion in Annex 3, as the ordinance gives it within the section of the disease, after the number of the disease in Annex 1; a criterion printed on the line of its category heading carries the number of the heading followed by .1, and any other criterion the ordinance leaves unnumbered carries none">
                 >
                 ["at0032"] = <
                     text = <"CD">

@@ -1,0 +1,554 @@
+{
+ "description": "The lead exposure case of Krastev et al. (2023): the data of the published instance CEN-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v3EN.xml. Keys are the codes of the nodes in the archetype; a list stands for a node that repeats; a plain string is a text or a date.",
+ "archetype": "CEN-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1",
+ "time": "2023-03-02T22:25:25",
+ "nodes": {
+  "at0002": {
+   "at0003": "Petar",
+   "at0004": "Georgiev",
+   "at0005": "Ivanov",
+   "at0015": "8010126654",
+   "at0095": {
+    "at0107": "Sofia city",
+    "at0127": "Sofia city",
+    "at0201": "Sofia city",
+    "at0213": "22, Central street",
+    "at0063": "Bulgaria"
+   },
+   "at0219": {
+    "at0223": "Dimitar Todorov Popov",
+    "at0225": "303, Slivnitza blvd.",
+    "at0227": "02989123456",
+    "at0259": "2301241015",
+    "at0261": "2300003052"
+   },
+   "at0136": {
+    "at0153": "Health Ltd.",
+    "at0182": "Stara planina str. No. 22",
+    "at0244": "+359878123456",
+    "at0254": "681-1",
+    "at0256": "BG000520640"
+   }
+  },
+  "at0265": {
+   "at0066": [
+    {
+     "at0266": {
+      "at0267": "Factory for producing and processing lead–acid batteries",
+      "at0276": "Stock worker",
+      "at0268": {
+       "at0270": "2017-03-30",
+       "at0274": "2021-12-25"
+      },
+      "at0327": "0",
+      "at0329": "0"
+     },
+     "at0297": {
+      "at0298": [
+       {
+        "at0300": "1122/065 от 11.02.2021",
+        "at0302": {
+         "_type": "CV",
+         "codingSchemeName": "ICD10_1998",
+         "codeValue": "G62.2",
+         "displayName": "Polyneuropathy due to other toxic agents"
+        }
+       },
+       {
+        "at0300": "1011/065 от 09.04.2021",
+        "at0302": {
+         "_type": "CV",
+         "codingSchemeName": "ICD10_1998",
+         "codeValue": "N14.3",
+         "displayName": "Nephropathy induced by heavy metals"
+        }
+       }
+      ],
+      "at0316": {
+       "at0318": "NI",
+       "at0320": {
+        "_type": "CV",
+        "nullFlavor": {
+         "codeValue": "NI"
+        }
+       },
+       "at0322": "2020-05-31",
+       "at0324": "originalText_value"
+      },
+      "at0092": {
+       "at0094": {
+        "_type": "CV",
+        "nullFlavor": {
+         "codeValue": "NI"
+        }
+       },
+       "at0097": "originalText_value",
+       "at0101": {
+        "at0103": "1924-10-07",
+        "at0105": "2020-09-08"
+       },
+       "at0108": "originalText_value"
+      },
+      "at0137": {
+       "at0139": "originalText_value",
+       "at0141": {
+        "_type": "CV",
+        "nullFlavor": {
+         "codeValue": "NI"
+        }
+       },
+       "at0143": "Above 90%"
+      }
+     },
+     "at0151": {
+      "at0171": "Склад за акумулатори",
+      "at0155": "Складов работник",
+      "at0169": {
+       "at0200": {
+        "at0203": {
+         "_type": "PQ",
+         "value": "18.0",
+         "units": {
+          "codingSchemeName": "UCUM",
+          "codeValue": "Cel"
+         }
+        },
+        "at0205": {
+         "_type": "PQ",
+         "value": "80.0",
+         "units": {
+          "codingSchemeName": "UCUM",
+          "codeValue": "%"
+         }
+        },
+        "at0206": {
+         "_type": "PQ",
+         "value": "0",
+         "units": {
+          "codingSchemeName": "UCUM",
+          "codeValue": "m/s"
+         }
+        },
+        "at0113": "2301"
+       },
+       "at0207": "originalText_value",
+       "at0211": "2101",
+       "at0212": {
+        "at0215": "2202",
+        "at0217": "2202"
+       },
+       "at0218": "2601",
+       "at0220": "2501",
+       "at0221": "5101",
+       "at0231": [
+        {
+         "at0233": "Олово и съединенията му",
+         "at0080": "1101",
+         "at0608": {
+          "_type": "CV",
+          "codingSchemeName": "CAS",
+          "codeValue": "7439-92-1"
+         },
+         "at0610": {
+          "_type": "PQ",
+          "value": "120.0",
+          "units": {
+           "codingSchemeName": "UCUM",
+           "codeValue": "ug/m3"
+          }
+         }
+        },
+        {
+         "at0233": "Органични съединения на оловото: тетраетилолово, тетраметилолово и др.",
+         "at0080": "1224"
+        }
+       ],
+       "at0235": {
+        "at0237": "3101"
+       },
+       "at0241": "Dynamic",
+       "at0242": "4101",
+       "at0243": "0",
+       "at0245": "4201",
+       "at0246": {
+        "at0248": "discontinuous mode of work",
+        "at0249": "нормално работно време",
+        "at0250": "1"
+       },
+       "at0251": "няма"
+      }
+     },
+     "at0285": {
+      "at0286": "1",
+      "at0292": {
+       "at0294": "Георги Иванов",
+       "at0343": "2017-03-22",
+       "at0345": "Складов работник",
+       "at0359": "2017-03-20",
+       "at0381": "Може да упражнява професията Складов работник до 3 год след назначението"
+      }
+     },
+     "at0122": {
+      "at0402": {
+       "at0404": "originalText_value",
+       "at0412": "originalText_value",
+       "at0420": "2082-05-04",
+       "at0428": {
+        "at0430": "originalText_value",
+        "at0444": "originalText_value",
+        "at0234": {
+         "at0239": "originalText_value"
+        },
+        "at0068": {
+         "at0070": "originalText_value",
+         "at0078": "originalText_value"
+        }
+       }
+      }
+     },
+     "at0512": [
+      {
+       "at0513": "Склад за акумулатори",
+       "at0526": "Складов работник",
+       "at0552": "2020-07-21",
+       "at0560": "Health Ltd.",
+       "at0562": "лекар по трудова медицина",
+       "at0576": "Изследване на олово в кръвта",
+       "at0613": {
+        "at0614": {
+         "_type": "CV",
+         "codingSchemeName": "CAS",
+         "codeValue": "7439-92-1"
+        },
+        "at0616": "кръв",
+        "at0618": {
+         "_type": "PQ",
+         "value": "55.0",
+         "units": {
+          "codingSchemeName": "UCUM",
+          "codeValue": "ug/dL"
+         }
+        },
+        "at0621": {
+         "_type": "IVLPQ",
+         "high": {
+          "value": "25.0",
+          "units": {
+           "codingSchemeName": "UCUM",
+           "codeValue": "ug/dL"
+          }
+         },
+         "highClosed": "true"
+        }
+       },
+       "at0584": {
+        "at0586": "1",
+        "at0593": "0",
+        "at0595": "0",
+        "at0597": "0"
+       }
+      },
+      {
+       "at0513": "Склад за акумулатори",
+       "at0526": "Складов работник",
+       "at0552": "2020-10-21",
+       "at0560": "Health Ltd.",
+       "at0562": "лекар по трудова медицина",
+       "at0576": "Изследване на олово в урината",
+       "at0613": {
+        "at0614": {
+         "_type": "CV",
+         "codingSchemeName": "CAS",
+         "codeValue": "7439-92-1"
+        },
+        "at0616": "урина",
+        "at0618": {
+         "_type": "PQ",
+         "value": "0.25",
+         "units": {
+          "codingSchemeName": "UCUM",
+          "codeValue": "umol/L"
+         }
+        },
+        "at0621": {
+         "_type": "IVLPQ",
+         "high": {
+          "value": "0.10",
+          "units": {
+           "codingSchemeName": "UCUM",
+           "codeValue": "umol/L"
+          }
+         },
+         "highClosed": "true"
+        }
+       },
+       "at0584": {
+        "at0586": "0",
+        "at0589": {
+         "at0591": {
+          "_type": "CV",
+          "codingSchemeName": "ICD10_1998",
+          "codeValue": "G62.2",
+          "displayName": "Polyneuropathy due to other toxic agents"
+         }
+        },
+        "at0593": "0",
+        "at0595": "0",
+        "at0597": "1"
+       }
+      }
+     ],
+     "at0123": {
+      "at0174": {
+       "at0176": "Stara planina str. No. 22",
+       "at0190": "Комисия на службата по трудова медицина Health Ltd.",
+       "at0192": "2020-10-21",
+       "at0599": {
+        "at0601": "0",
+        "at0194": "Работната среда е неподходяща",
+        "at0604": {
+         "at0606": "Без опасни химични агенти"
+        }
+       }
+      }
+     },
+     "at0331": {
+      "at0332": {
+       "at0334": "originalText_value",
+       "at0336": "originalText_value",
+       "at0338": "2071-09-30",
+       "at0340": "originalText_value",
+       "at0342": "1"
+      }
+     },
+     "at0348": {
+      "at0349": {
+       "at0351": "originalText_value",
+       "at0362": "originalText_value",
+       "at0374": "originalText_value",
+       "at0399": "2020-04-08",
+       "at0401": "originalText_value",
+       "at0407": "originalText_value",
+       "at0422": "originalText_value"
+      }
+     }
+    },
+    {
+     "at0266": {
+      "at0267": "Factory One two for producing and processing lead–acid batteries",
+      "at0276": "Stock worker",
+      "at0268": {
+       "at0270": "2017-03-30",
+       "at0274": "2021-12-25"
+      },
+      "at0327": "0",
+      "at0329": "0"
+     },
+     "at0297": {
+      "at0316": {
+       "at0318": "NI",
+       "at0320": {
+        "_type": "CV",
+        "nullFlavor": {
+         "codeValue": "NI"
+        }
+       },
+       "at0322": "2020-05-31",
+       "at0324": "originalText_value"
+      },
+      "at0092": {
+       "at0094": {
+        "_type": "CV",
+        "nullFlavor": {
+         "codeValue": "NI"
+        }
+       },
+       "at0097": "originalText_value",
+       "at0101": {
+        "at0103": "1924-10-07",
+        "at0105": "2020-09-08"
+       },
+       "at0108": "originalText_value"
+      },
+      "at0137": {
+       "at0139": "originalText_value",
+       "at0141": {
+        "_type": "CV",
+        "nullFlavor": {
+         "codeValue": "NI"
+        }
+       },
+       "at0143": "Above 90%"
+      }
+     },
+     "at0151": {
+      "at0171": "Склад за акумулатори",
+      "at0155": "Складов работник",
+      "at0169": {
+       "at0200": {
+        "at0203": {
+         "_type": "PQ",
+         "value": "18.0",
+         "units": {
+          "codingSchemeName": "UCUM",
+          "codeValue": "Cel"
+         }
+        },
+        "at0205": {
+         "_type": "PQ",
+         "value": "80.0",
+         "units": {
+          "codingSchemeName": "UCUM",
+          "codeValue": "%"
+         }
+        },
+        "at0206": {
+         "_type": "PQ",
+         "value": "0",
+         "units": {
+          "codingSchemeName": "UCUM",
+          "codeValue": "m/s"
+         }
+        },
+        "at0113": "2301"
+       },
+       "at0207": "originalText_value",
+       "at0211": "2101",
+       "at0212": {
+        "at0215": "2202",
+        "at0217": "2202"
+       },
+       "at0218": "2601",
+       "at0220": "2501",
+       "at0221": "5101",
+       "at0231": [
+        {
+         "at0233": "Олово и съединенията му",
+         "at0080": "1101",
+         "at0608": {
+          "_type": "CV",
+          "codingSchemeName": "CAS",
+          "codeValue": "7439-92-1"
+         },
+         "at0610": {
+          "_type": "PQ",
+          "value": "120.0",
+          "units": {
+           "codingSchemeName": "UCUM",
+           "codeValue": "ug/m3"
+          }
+         }
+        },
+        {
+         "at0233": "Органични съединения на оловото: тетраетилолово, тетраметилолово и др.",
+         "at0080": "1224"
+        }
+       ],
+       "at0235": {
+        "at0237": "3101"
+       },
+       "at0241": "Dynamic",
+       "at0242": "4101",
+       "at0243": "0",
+       "at0245": "4201",
+       "at0246": {
+        "at0248": "discontinuous mode of work",
+        "at0249": "нормално работно време",
+        "at0250": "1"
+       },
+       "at0251": "няма"
+      }
+     },
+     "at0285": {
+      "at0286": "1",
+      "at0292": {
+       "at0294": "Георги Иванов",
+       "at0343": "2017-03-22",
+       "at0345": "Складов работник",
+       "at0359": "2017-03-20",
+       "at0381": "Може да упражнява професията Складов работник до 3 год след назначението"
+      }
+     },
+     "at0122": {
+      "at0402": {
+       "at0404": "originalText_value",
+       "at0412": "originalText_value",
+       "at0420": "2082-05-04",
+       "at0428": {
+        "at0430": "originalText_value",
+        "at0444": "originalText_value",
+        "at0234": {
+         "at0239": "originalText_value"
+        },
+        "at0068": {
+         "at0070": "originalText_value",
+         "at0078": "originalText_value"
+        }
+       }
+      }
+     },
+     "at0512": {
+      "at0513": "originalText_value",
+      "at0526": "originalText_value",
+      "at0552": "1931-11-04",
+      "at0560": "originalText_value",
+      "at0562": "originalText_value",
+      "at0576": "originalText_value",
+      "at0584": {
+       "at0586": "1",
+       "at0589": {
+        "at0591": {
+         "_type": "CV",
+         "nullFlavor": {
+          "codeValue": "NI"
+         }
+        }
+       },
+       "at0593": "0",
+       "at0595": "0",
+       "at0597": "1"
+      }
+     },
+     "at0123": {
+      "at0174": {
+       "at0176": "originalText_value",
+       "at0190": "originalText_value",
+       "at0192": "1915-01-02",
+       "at0599": {
+        "at0601": "1",
+        "at0194": "originalText_value",
+        "at0604": {
+         "at0606": "originalText_value"
+        },
+        "at0001": {
+         "at0010": "originalText_value",
+         "at0032": "originalText_value"
+        }
+       }
+      }
+     },
+     "at0331": {
+      "at0332": {
+       "at0334": "originalText_value",
+       "at0336": "originalText_value",
+       "at0338": "2071-09-30",
+       "at0340": "originalText_value",
+       "at0342": "1"
+      }
+     },
+     "at0348": {
+      "at0349": {
+       "at0351": "originalText_value",
+       "at0362": "originalText_value",
+       "at0374": "originalText_value",
+       "at0399": "2020-04-08",
+       "at0401": "originalText_value",
+       "at0407": "originalText_value",
+       "at0422": "originalText_value"
+      }
+     }
+    }
+   ]
+  }
+ }
+}

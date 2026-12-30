@@ -15,9 +15,9 @@ The values in the instances are illustrative and do not describe a real person.
 
 | File | Role | Source |
 | --- | --- | --- |
-| `openEHR-EHR-OBSERVATION.body_weight.v2` | body weight | CKM, unchanged |
-| `openEHR-EHR-OBSERVATION.height.v2` | height | CKM, unchanged |
-| `openEHR-EHR-OBSERVATION.body_mass_index.v2` | body mass index | CKM, unchanged |
+| `openEHR-EHR-OBSERVATION.body_weight.v2` | body weight | CKM, revision 2.1.12, unchanged |
+| `openEHR-EHR-OBSERVATION.height.v2` | height | CKM, revision 2.1.1, unchanged |
+| `openEHR-EHR-OBSERVATION.body_mass_index.v2` | body mass index | CKM, revision 2.1.0, unchanged |
 | `openEHR-EHR-COMPOSITION.anthropometry.v0` | the document, with one slot for each observation | built here |
 | `anthropometric_measurements.en.v0.oet` | the template | built here in Archetype Designer |
 | `anthropometric_measurements.en.v0.opt` | the operational template | exported from Archetype Designer |
@@ -33,7 +33,7 @@ schema in `1-reference-model` requires.
 
 ## Instances
 
-| File | What it is |
+| File | Content |
 | --- | --- |
 | `3-instances/instance-valid.xml` | weight 82.0 kg measured lightly clothed, height 178.0 cm standing, body mass index 25.9 kg/m2 calculated automatically |
 | `3-instances/instance-invalid-structural-rm.xml` | the body mass index observation has no subject |
@@ -46,12 +46,12 @@ in [`3-instances/generation`](3-instances/generation).
 
 ## The TDS
 
-The Template Data Schema (TDS) is an XML schema derived from the operational template. Its element names come from the
-nodes of the template, and the values below them keep the types of the openEHR RM, which the TDS imports from
-`1-reference-model/Version.xsd`. It follows the form of the TDS that Ocean Health Systems' Template Designer exports,
-with one difference: it holds only the structure of the template - which nodes, in which order, how many times and of
-which types. The constraints on values are left to step 2, so that the two steps stay apart. Template Designer ships its
-transform only with the tool itself, so the TDS here is derived with `tds.py`.
+The Template Data Schema (TDS) is an XML schema derived from the operational template. Ocean Health Systems' Template
+Designer ships its transform only with the tool itself, so the TDS here is derived with `tds.py`. Its element names come
+from the nodes of the template, and the values below the elements keep the types of the openEHR RM, which the TDS
+imports from `1-reference-model/Version.xsd`. It follows the form of the TDS that Template Designer exports, with one
+difference: it holds only the structure of the template - the nodes with their order, number of occurrences and types.
+The constraints on values are left to step 2, so that the two steps stay apart.
 
 ## Validity check
 
@@ -64,7 +64,8 @@ Before the conversion, while still in canonical form, the valid instance was als
 (`3-instances/generation/opt.groovy`) against the library's RM schema and the operational template, with the same
 result.
 
-The RM schema is the EHRServer 2.3 copy of the openEHR 1.0.2 schema, chosen because the instances in the publication are stored on EHRServer.
+The RM schema is the EHRServer 2.3 copy of the openEHR 1.0.2 schema, chosen because the instances in the publication are
+stored on EHRServer.
 
 ## Differences from the publication
 

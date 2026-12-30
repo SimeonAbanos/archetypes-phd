@@ -21,6 +21,13 @@ The archetype and the three published instances in
 [github.com/euggit/EN13606-archetypes](https://github.com/euggit/EN13606-archetypes) by Prof. Evgeniy Krastev and
 Simeon Abanos, released under CC0 1.0 Universal. They are included with the updates listed in the README of that
 folder. The invalid instances, including the negative probes in `3-instances/negative-probes`, are derived from them.
+So are the data of the lead exposure case in `3-instances/generation` and the instance generated from these data.
+
+## Ambulatory list
+
+The archetype in [`ambulatory-list`](ambulatory-list) is rebuilt from `CEN-EN13606-COMPOSITION.PATIENT.v1` by Prof.
+Evgeniy Krastev (FMI, Sofia University St. Kliment Ohridski, 2019), which is not part of this repository. The names and
+codes of its elements, and the kind of value each holds, come from that archetype.
 
 ## openEHR archetypes
 

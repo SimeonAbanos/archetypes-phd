@@ -14,13 +14,17 @@ description
         ["organisation"] = <"FMI, Sofia University St. Kliment Ohridski">
     >
     lifecycle_state = <"Draft">
+    other_details = <
+        ["revision_date"] = <"2026-12-29">
+        ["revision_note"] = <"Changes from CEN-EN13606-COMPOSITION.PATIENT.v1 beyond those that follow the publication, made while the archetype is a draft: terms in the ontology for the 18 nodes of the coded attributes; SIMP.CONSULT, VSD.SIMP.CONSULT, HOSP and the MKBLinkD of ENTRY-DIAG may hold several elements; item category IC02 instead of IC07 for both MKBLinkD clusters; the list of item categories named CEN/TC251/EN13606-3:ITEM_CATEGORY. The archetype is in the Draft state, so the identifier keeps v1. The instances in this set do not contain the changed clusters or item categories, so the results of the validity check do not change.">
+    >
     details = <
         ["en"] = <
             language = <[ISO_639-1::en]>
             purpose = <"Record the Ambulatory list of a patient as reported by a general practitioner to the National Health Insurance Fund, structured in the four stages of a GP visit: observation, evaluation, instruction and action.">
-            use = <"Built within the doctoral thesis from the methodology published in E. Krastev, D. Tcharaktchiev, K. Kaloyanova, L. Kirov, P. Kovatchev, S. Abanos, N. Mateva, Standards Based Adaptation of Clinical Documents for Interoperability of e-Health Services, ISGT 2020, CEUR-WS vol. 2656, pp. 14-29, section 6.">
+            use = <"Built within the doctoral thesis from the methodology published in E. Krastev, D. Tcharaktchiev, K. Kaloyanova, L. Kirov, P. Kovachev, S. Abanos, N. Mateva, Standards Based Adaptation of Clinical Documents for Interoperability of e-Health Services, ISGT 2020, CEUR-WS vol. 2656, pp. 14-29, sections 5 and 6.">
             keywords = <"ambulatory list", "general practitioner", "NHIF account report", "legacy data", "EN ISO 13606">
-            copyright = <"ISO/CEN 13606">
+            copyright = <"Simeon Abanos, FMI, Sofia University St. Kliment Ohridski, from CEN-EN13606-COMPOSITION.PATIENT.v1 by Evgeniy Krastev, FMI, 2019">
         >
     >
 
@@ -43,7 +47,7 @@ definition
                     ENTRY[at0099] occurrences matches {0..*} matches {  -- ENTRY-DOCS
                         items existence matches {0..1} cardinality matches {0..*; unordered; unique} matches {
                             CLUSTER[at0101] occurrences matches {0..*} matches {  -- SIMP.CONSULT
-                                parts existence matches {0..1} cardinality matches {0..1; unordered; unique} matches {
+                                parts existence matches {0..1} cardinality matches {0..*; unordered; unique} matches {
                                     ELEMENT[at0106] occurrences matches {0..*} matches {  -- KOD.SP
                                         value existence matches {0..1} matches {
                                             CD[at0108] occurrences matches {0..1} matches {  -- CD
@@ -74,13 +78,13 @@ definition
                                     }
                                 }
                                 item_category existence matches {0..1} matches {
-                                    CS[at0193] occurrences matches {0..1} matches {  -- 
+                                    CS[at0193] occurrences matches {0..1} matches {  -- ITEM_CATEGORY
                                         codeValue existence matches {0..1} matches {"IC02"}
-                                        codingSchemeName existence matches {0..1} matches {"CEN::ITEM_CATEGORY"}
+                                        codingSchemeName existence matches {0..1} matches {"CEN/TC251/EN13606-3:ITEM_CATEGORY"}
                                     }
                                 }
                                 structure_type existence matches {1..1} matches {
-                                    CS[at0103] occurrences matches {1..1} matches {  -- 
+                                    CS[at0103] occurrences matches {1..1} matches {  -- STRUCTURE_TYPE
                                         codeValue existence matches {0..1} matches {"STRC01"}
                                         codingSchemeName existence matches {0..1} matches {"CEN/TC251/EN13606-3:STRUCTURE_TYPE"}
                                     }
@@ -91,7 +95,7 @@ definition
                     ENTRY[at0118] occurrences matches {0..*} matches {  -- ENTRY-VSD.SIMP.CONSULT
                         items existence matches {0..1} cardinality matches {0..*; unordered; unique} matches {
                             CLUSTER[at0119] occurrences matches {0..*} matches {  -- VSD.SIMP.CONSULT
-                                parts existence matches {0..1} cardinality matches {0..1; unordered; unique} matches {
+                                parts existence matches {0..1} cardinality matches {0..*; unordered; unique} matches {
                                     ELEMENT[at0121] occurrences matches {0..*} matches {  -- KOD.SP.VSD
                                         value existence matches {0..1} matches {
                                             CD[at0122] occurrences matches {0..1} matches {  -- CD
@@ -136,7 +140,7 @@ definition
                                     }
                                 }
                                 structure_type existence matches {1..1} matches {
-                                    CS[at0120] occurrences matches {1..1} matches {  -- 
+                                    CS[at0120] occurrences matches {1..1} matches {  -- STRUCTURE_TYPE
                                         codeValue existence matches {0..1} matches {"STRC01"}
                                         codingSchemeName existence matches {0..1} matches {"CEN/TC251/EN13606-3:STRUCTURE_TYPE"}
                                     }
@@ -230,17 +234,17 @@ definition
                                     SIMPLE_TEXT[at0023] occurrences matches {0..1} matches {  -- SIMPLE_TEXT
                                         originalText existence matches {0..1} matches {/.*/}
                                         language existence matches {0..1} matches {
-                                            CS[at0027] occurrences matches {0..1} matches {  -- 
+                                            CS[at0027] occurrences matches {0..1} matches {  -- LANGUAGE
                                                 codeValue existence matches {0..1} matches {"la"}
                                                 codingSchemeName existence matches {0..1} matches {"ISO_639-1"}
                                             }
-                                            CS[at0028] occurrences matches {0..1} matches {  -- 
+                                            CS[at0028] occurrences matches {0..1} matches {  -- LANGUAGE
                                                 codeValue existence matches {0..1} matches {"en"}
                                                 codingSchemeName existence matches {0..1} matches {"ISO_639-1"}
                                             }
                                         }
                                         charset existence matches {0..1} matches {
-                                            CS[at0026] occurrences matches {0..1} matches {  -- 
+                                            CS[at0026] occurrences matches {0..1} matches {  -- CHARSET
                                                 codeValue existence matches {0..1} matches {"UTF-8"}
                                                 codingSchemeName existence matches {0..1} matches {"IANA::CHARACTER_SET"}
                                             }
@@ -275,15 +279,15 @@ definition
                                     }
                                 }
                                 structure_type existence matches {1..1} matches {
-                                    CS[at0035] occurrences matches {1..1} matches {  -- 
+                                    CS[at0035] occurrences matches {1..1} matches {  -- STRUCTURE_TYPE
                                         codeValue existence matches {0..1} matches {"STRC01"}
                                         codingSchemeName existence matches {0..1} matches {"CEN/TC251/EN13606-3:STRUCTURE_TYPE"}
                                     }
                                 }
                                 item_category existence matches {0..1} matches {
-                                    CS[at0184] occurrences matches {0..1} matches {  -- 
-                                        codeValue existence matches {0..1} matches {"IC07"}
-                                        codingSchemeName existence matches {0..1} matches {"CEN::ITEM_CATEGORY"}
+                                    CS[at0184] occurrences matches {0..1} matches {  -- ITEM_CATEGORY
+                                        codeValue existence matches {0..1} matches {"IC02"}
+                                        codingSchemeName existence matches {0..1} matches {"CEN/TC251/EN13606-3:ITEM_CATEGORY"}
                                     }
                                 }
                             }
@@ -314,7 +318,7 @@ definition
                                 }
                             }
                             CLUSTER[at0051] occurrences matches {0..*} matches {  -- MKBLinkD
-                                parts existence matches {0..1} cardinality matches {0..1; unordered; unique} matches {
+                                parts existence matches {0..1} cardinality matches {0..*; unordered; unique} matches {
                                     ELEMENT[at0055] occurrences matches {0..*} matches {  -- MKB
                                         value existence matches {0..1} matches {
                                             CD[at0057] occurrences matches {0..1} matches {  -- CD
@@ -325,13 +329,13 @@ definition
                                     }
                                 }
                                 item_category existence matches {0..1} matches {
-                                    CS[at0210] occurrences matches {0..1} matches {  -- 
-                                        codeValue existence matches {0..1} matches {"IC07"}
-                                        codingSchemeName existence matches {0..1} matches {"CEN::ITEM_CATEGORY"}
+                                    CS[at0210] occurrences matches {0..1} matches {  -- ITEM_CATEGORY
+                                        codeValue existence matches {0..1} matches {"IC02"}
+                                        codingSchemeName existence matches {0..1} matches {"CEN/TC251/EN13606-3:ITEM_CATEGORY"}
                                     }
                                 }
                                 structure_type existence matches {1..1} matches {
-                                    CS[at0053] occurrences matches {1..1} matches {  -- 
+                                    CS[at0053] occurrences matches {1..1} matches {  -- STRUCTURE_TYPE
                                         codeValue existence matches {0..1} matches {"STRC01"}
                                         codingSchemeName existence matches {0..1} matches {"CEN/TC251/EN13606-3:STRUCTURE_TYPE"}
                                     }
@@ -346,7 +350,7 @@ definition
                     ENTRY[at0157] occurrences matches {0..*} matches {  -- ENTRY-HOSP.NAPR
                         items existence matches {0..1} cardinality matches {0..*; unordered; unique} matches {
                             CLUSTER[at0159] occurrences matches {0..1} matches {  -- HOSP
-                                parts existence matches {0..1} cardinality matches {0..1; unordered; unique} matches {
+                                parts existence matches {0..1} cardinality matches {0..*; unordered; unique} matches {
                                     ELEMENT[at0161] occurrences matches {0..*} matches {  -- HOSP.MKB
                                         value existence matches {0..1} matches {
                                             CD[at0162] occurrences matches {0..1} matches {  -- CD
@@ -377,7 +381,7 @@ definition
                                     }
                                 }
                                 structure_type existence matches {1..1} matches {
-                                    CS[at0160] occurrences matches {1..1} matches {  -- 
+                                    CS[at0160] occurrences matches {1..1} matches {  -- STRUCTURE_TYPE
                                         codeValue existence matches {0..1} matches {"STRC01"}
                                         codingSchemeName existence matches {0..1} matches {"CEN/TC251/EN13606-3:STRUCTURE_TYPE"}
                                     }
@@ -433,7 +437,7 @@ definition
                                     }
                                 }
                                 structure_type existence matches {1..1} matches {
-                                    CS[at0171] occurrences matches {1..1} matches {  -- 
+                                    CS[at0171] occurrences matches {1..1} matches {  -- STRUCTURE_TYPE
                                         codeValue existence matches {0..1} matches {"STRC01"}
                                         codingSchemeName existence matches {0..1} matches {"CEN/TC251/EN13606-3:STRUCTURE_TYPE"}
                                     }
@@ -489,7 +493,7 @@ definition
                                     }
                                 }
                                 structure_type existence matches {1..1} matches {
-                                    CS[at0199] occurrences matches {1..1} matches {  -- 
+                                    CS[at0199] occurrences matches {1..1} matches {  -- STRUCTURE_TYPE
                                         codeValue existence matches {0..1} matches {"STRC01"}
                                         codingSchemeName existence matches {0..1} matches {"CEN/TC251/EN13606-3:STRUCTURE_TYPE"}
                                     }
@@ -533,13 +537,13 @@ definition
                             }
                         }
                         act_status existence matches {0..1} matches {
-                            CS[at0045] occurrences matches {0..1} matches {  -- 
+                            CS[at0045] occurrences matches {0..1} matches {  -- ACT_STATUS
                                 codeValue existence matches {0..1} matches {"ATC09"}
                                 codingSchemeName existence matches {0..1} matches {"CEN/TC251/EN13606-3:ACT_STATUS"}
                             }
                         }
                         subject_of_information_category existence matches {0..1} matches {
-                            CS[at0046] occurrences matches {0..1} matches {  -- 
+                            CS[at0046] occurrences matches {0..1} matches {  -- SUBJECT_OF_INFORMATION_CATEGORY
                                 codeValue existence matches {0..1} matches {"DS00"}
                                 codingSchemeName existence matches {0..1} matches {"CEN/TC251/EN13606-3:SUBJECT_CATEGORY"}
                             }
@@ -656,7 +660,7 @@ definition
                             }
                         }
                         structure_type existence matches {1..1} matches {
-                            CS[at0069] occurrences matches {1..1} matches {  -- 
+                            CS[at0069] occurrences matches {1..1} matches {  -- STRUCTURE_TYPE
                                 codeValue existence matches {0..1} matches {"STRC01"}
                                 codingSchemeName existence matches {0..1} matches {"CEN/TC251/EN13606-3:STRUCTURE_TYPE"}
                             }
@@ -689,7 +693,7 @@ definition
                             }
                         }
                         structure_type existence matches {1..1} matches {
-                            CS[at0083] occurrences matches {1..1} matches {  -- 
+                            CS[at0083] occurrences matches {1..1} matches {  -- STRUCTURE_TYPE
                                 codeValue existence matches {0..1} matches {"STRC01"}
                                 codingSchemeName existence matches {0..1} matches {"CEN/TC251/EN13606-3:STRUCTURE_TYPE"}
                             }
@@ -713,7 +717,7 @@ definition
             }
         }
         territory existence matches {0..1} matches {
-            CS[at0223] occurrences matches {0..1} matches {  -- 
+            CS[at0223] occurrences matches {0..1} matches {  -- TERRITORY
                 codeValue existence matches {0..1} matches {"BG"}
                 codingSchemeName existence matches {0..1} matches {"ISO::3166"}
             }
@@ -792,6 +796,18 @@ ontology
                     text = <"SIMPLE_TEXT">
                     description = <"">
                 >
+                ["at0026"] = <
+                    text = <"CHARSET">
+                    description = <"">
+                >
+                ["at0027"] = <
+                    text = <"LANGUAGE">
+                    description = <"">
+                >
+                ["at0028"] = <
+                    text = <"LANGUAGE">
+                    description = <"">
+                >
                 ["at0029"] = <
                     text = <"MKB">
                     description = <"Disease code (medical Code of Disease)">
@@ -806,6 +822,10 @@ ontology
                 >
                 ["at0034"] = <
                     text = <"MKBLinkD">
+                    description = <"">
+                >
+                ["at0035"] = <
+                    text = <"STRUCTURE_TYPE">
                     description = <"">
                 >
                 ["at0036"] = <
@@ -832,6 +852,14 @@ ontology
                     text = <"SIMPLE_TEXT">
                     description = <"">
                 >
+                ["at0045"] = <
+                    text = <"ACT_STATUS">
+                    description = <"">
+                >
+                ["at0046"] = <
+                    text = <"SUBJECT_OF_INFORMATION_CATEGORY">
+                    description = <"">
+                >
                 ["at0047"] = <
                     text = <"MKB">
                     description = <"Medical code of secondary disease">
@@ -851,6 +879,10 @@ ontology
                 ["at0051"] = <
                     text = <"MKBLinkD">
                     description = <"List of medical codes for secondary diseases">
+                >
+                ["at0053"] = <
+                    text = <"STRUCTURE_TYPE">
+                    description = <"">
                 >
                 ["at0055"] = <
                     text = <"MKB">
@@ -890,6 +922,10 @@ ontology
                 >
                 ["at0068"] = <
                     text = <"FOREIGNER.COUNTRY">
+                    description = <"">
+                >
+                ["at0069"] = <
+                    text = <"STRUCTURE_TYPE">
                     description = <"">
                 >
                 ["at0070"] = <
@@ -942,6 +978,10 @@ ontology
                 >
                 ["at0082"] = <
                     text = <"NAME">
+                    description = <"">
+                >
+                ["at0083"] = <
+                    text = <"STRUCTURE_TYPE">
                     description = <"">
                 >
                 ["at0084"] = <
@@ -1012,6 +1052,10 @@ ontology
                     text = <"SIMP.CONSULT">
                     description = <"">
                 >
+                ["at0103"] = <
+                    text = <"STRUCTURE_TYPE">
+                    description = <"">
+                >
                 ["at0106"] = <
                     text = <"KOD.SP">
                     description = <"Code of medical specialist">
@@ -1034,6 +1078,10 @@ ontology
                 >
                 ["at0119"] = <
                     text = <"VSD.SIMP.CONSULT">
+                    description = <"">
+                >
+                ["at0120"] = <
+                    text = <"STRUCTURE_TYPE">
                     description = <"">
                 >
                 ["at0121"] = <
@@ -1176,6 +1224,10 @@ ontology
                     text = <"HOSP">
                     description = <"">
                 >
+                ["at0160"] = <
+                    text = <"STRUCTURE_TYPE">
+                    description = <"">
+                >
                 ["at0161"] = <
                     text = <"HOSP.MKB">
                     description = <"">
@@ -1214,6 +1266,10 @@ ontology
                 >
                 ["at0170"] = <
                     text = <"HOSPITALS">
+                    description = <"">
+                >
+                ["at0171"] = <
+                    text = <"STRUCTURE_TYPE">
                     description = <"">
                 >
                 ["at0172"] = <
@@ -1264,6 +1320,10 @@ ontology
                     text = <"BL">
                     description = <"">
                 >
+                ["at0184"] = <
+                    text = <"ITEM_CATEGORY">
+                    description = <"">
+                >
                 ["at0186"] = <
                     text = <"SIMP.MKB">
                     description = <"">
@@ -1280,6 +1340,10 @@ ontology
                     text = <"CD">
                     description = <"">
                 >
+                ["at0193"] = <
+                    text = <"ITEM_CATEGORY">
+                    description = <"">
+                >
                 ["at0195"] = <
                     text = <"ENTRY-RP">
                     description = <"">
@@ -1294,6 +1358,10 @@ ontology
                 >
                 ["at0198"] = <
                     text = <"RP.DRUG">
+                    description = <"">
+                >
+                ["at0199"] = <
+                    text = <"STRUCTURE_TYPE">
                     description = <"">
                 >
                 ["at0200"] = <
@@ -1334,6 +1402,10 @@ ontology
                 >
                 ["at0209"] = <
                     text = <"INT">
+                    description = <"">
+                >
+                ["at0210"] = <
+                    text = <"ITEM_CATEGORY">
                     description = <"">
                 >
                 ["at0211"] = <
@@ -1378,6 +1450,10 @@ ontology
                 >
                 ["at0221"] = <
                     text = <"SIGNED">
+                    description = <"">
+                >
+                ["at0223"] = <
+                    text = <"TERRITORY">
                     description = <"">
                 >
             >

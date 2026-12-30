@@ -7,11 +7,13 @@
 #                                       the operational template (.opt) when the folder has one:
 #                                       whether every node is one the archetype defines, in its
 #                                       place and as many times as it allows, with the attributes
-#                                       it requires; and for EN ISO 13606 also the patterns and
-#                                       lists of allowed texts, the language and character set of
-#                                       texts, the data type of every value, the code and the code
-#                                       system of every coded value, and the unit and the allowed
-#                                       range of every quantity, the bounds of an interval included
+#                                       it requires; and for EN ISO 13606 also the code of every
+#                                       coded attribute of a node, such as structure_type, the
+#                                       patterns and lists of allowed texts, the language and
+#                                       character set of texts, the data type of every value, the
+#                                       code and the code system of every coded value, and the unit
+#                                       and the allowed range of every quantity, the bounds of an
+#                                       interval included
 #   validate-all.cmd                    step 1, then step 2 for the instances valid in step 1
 # The file name of an instance may state the result it should have, and the run reports
 # whether it gets it:
@@ -94,6 +96,16 @@ function Test-Schema([string]$path) {
     if ($script:rootName -ne '' -and $root -ne $script:rootName) {
         $script:errs++
         $script:first = 'The root element is ' + $root + ', the schema requires ' + $script:rootName + '.'
+    }
+    # a root element in a namespace the schema does not describe is not validated at all - the
+    # validator gives only a warning - so it would pass without an error
+    if ($script:rootName -eq '' -and $root -ne '' -and $script:errs -eq 0) {
+        if (-not $script:schemaSet.IsCompiled) { $script:schemaSet.Compile() }
+        $m = [regex]::Match($root, '^\{(.*)\}(.*)$')
+        if (-not $script:schemaSet.GlobalElements.Contains((New-Object System.Xml.XmlQualifiedName($m.Groups[2].Value, $m.Groups[1].Value)))) {
+            $script:errs++
+            $script:first = 'The root element ' + $root + ' is not declared in the schema.'
+        }
     }
     if ($script:errs -eq 0) { return New-Object PSObject -Property @{ Ok = $true; Text = ''; Detail = @() } }
     return New-Object PSObject -Property @{ Ok = $false; Text = (Get-Count $script:errs 'error'); Detail = @($script:first) }
@@ -420,7 +432,7 @@ function Read-En13606Tree($lines) {
         $a = [regex]::Match($l, '^\s*([A-Za-z_]+) existence matches \{(\d+)\.\.(\d+)\}(?: cardinality matches \{(\d+)\.\.(\d+|\*)[^}]*\})? matches \{(.*)$')
         if ($a.Success -and $stack.Count -gt 0) {
             $multi = $a.Groups[4].Success
-            $att = New-Object PSObject -Property @{ Name = $a.Groups[1].Value; Min = [int]$a.Groups[2].Value; Multiple = $multi
+            $att = New-Object PSObject -Property @{ Name = $a.Groups[1].Value; Min = [int]$a.Groups[2].Value; Multiple = $multi; Spec = $a.Groups[6].Value.Trim()
                 CMin = $(if ($multi) { [int]$a.Groups[4].Value } else { 0 })
                 CMax = $(if (-not $multi -or $a.Groups[5].Value -eq '*') { [int]::MaxValue } else { [int]$a.Groups[5].Value })
                 Children = (New-Object System.Collections.ArrayList) }
@@ -437,6 +449,36 @@ function Read-En13606Tree($lines) {
 function Get-TreeNodes($o) {
     $n = $(if ($script:rcClasses -contains $o.Class) { 1 } else { 0 })
     foreach ($a in $o.Attrs) { foreach ($c in $a.Children) { $n += Get-TreeNodes $c } }
+    return $n
+}
+
+# The codes and coding schemes an attribute such as structure_type allows, or $null when one of its
+# alternatives leaves the code open.
+function Get-AllowedCodes($att) {
+    $codes = @(); $schemes = @()
+    foreach ($c in $att.Children) {
+        $cc = @()
+        foreach ($pa in $c.Attrs) {
+            if ($pa.Name -eq 'codeValue' -and $pa.Spec.StartsWith('"')) { $cc += @(Get-Strings $pa.Spec) }
+            if ($pa.Name -eq 'codingSchemeName' -and $pa.Spec.StartsWith('"')) { $schemes += @(Get-Strings $pa.Spec) }
+        }
+        if ($cc.Count -eq 0) { return $null }
+        $codes += $cc
+    }
+    if ($codes.Count -eq 0) { return $null }
+    return New-Object PSObject -Property @{ Codes = $codes; Schemes = $schemes }
+}
+
+# The coded attributes of the nodes - such as structure_type of a CLUSTER - whose codes the archetype lists.
+function Get-CodedAttributes($o) {
+    $n = 0
+    if ($script:rcClasses -contains $o.Class) {
+        foreach ($a in $o.Attrs) {
+            if ($a.Name -eq 'value' -or @($a.Children | Where-Object { $script:rcClasses -contains $_.Class }).Count -gt 0) { continue }
+            if ($null -ne (Get-AllowedCodes $a)) { $n++ }
+        }
+    }
+    foreach ($a in $o.Attrs) { foreach ($c in $a.Children) { $n += Get-CodedAttributes $c } }
     return $n
 }
 
@@ -457,6 +499,25 @@ function Test-En13606Node($el, $obj) {
         if ($att.Min -ge 1) {
             $script:sCount++
             if ($kids.Count -eq 0) { [void]$script:sBad.Add((Get-Label $obj) + ': ' + $att.Name + ' is missing - the archetype requires it'); continue }
+        }
+        # a coded attribute of the record component itself, such as structure_type of a CLUSTER or
+        # item_category of an ITEM: its code must be one the archetype allows
+        if ($att.Name -ne 'value' -and $nodes.Count -eq 0 -and $kids.Count -gt 0) {
+            $cc = Get-AllowedCodes $att
+            if ($null -ne $cc) {
+                foreach ($k in $kids) {
+                    # without a code (for example with a null flavor) there is nothing to compare
+                    $cv = @($k.ChildNodes | Where-Object { $_.NodeType -eq 'Element' -and $_.LocalName -eq 'codeValue' })
+                    if ($cv.Count -eq 0) { continue }
+                    $script:sCount++
+                    $v = $cv[0].InnerText.Trim()
+                    if ($cc.Codes -cnotcontains $v) { [void]$script:sBad.Add((Get-Label $obj) + ': ' + $att.Name + " '" + $v + "' is not one of " + ($cc.Codes -join ', ')); continue }
+                    $cs = @($k.ChildNodes | Where-Object { $_.NodeType -eq 'Element' -and $_.LocalName -eq 'codingSchemeName' })
+                    if ($cc.Schemes.Count -gt 0 -and $cs.Count -gt 0 -and $cc.Schemes -cnotcontains $cs[0].InnerText.Trim()) {
+                        [void]$script:sBad.Add((Get-Label $obj) + ': ' + $att.Name + " coding scheme '" + $cs[0].InnerText.Trim() + "', the archetype requires " + ($cc.Schemes -join ', '))
+                    }
+                }
+            }
         }
         if ($nodes.Count -eq 0 -or $kids.Count -eq 0) { continue }
         if ($att.Multiple) {
@@ -964,7 +1025,10 @@ try {
     }
     if ($null -eq $rm) { Write-Line '' 'No XML schema of the reference model in this folder.' 'Yellow'; return }
     Write-Line 'What' 'Each instance - a sample record in XML - is checked against its model.'
-    if ($derived) { Write-Line '' 'One check covers both its structure and its values. The files are only read.' }
+    if ($derived) {
+        Write-Line '' 'One check covers the nodes and the value constraints in the schema.'
+        Write-Line '' 'The files are only read.'
+    }
     else {
         Write-Line '' 'Step 1 checks its structure, step 2 its nodes and values.'
         Write-Line '' 'An instance is valid when it passes both. The files are only read.'
@@ -973,9 +1037,11 @@ try {
     if ($derived) {
         Write-Line 'Steps 1+2' 'Structural and semantic validity in one check:'
         Write-Line '' 'Against the XML schema derived from the archetype'
-        Write-Line '' ('It carries both the ' + $rmName)
-        Write-Line '' 'and the constraints of the archetype.'
         Write-Line '' (Get-Relative $rm.FullName)
+        Write-Line '' 'It describes the nodes of the archetype and constraints on their values'
+        Write-Line '' ('and includes the data types of the ' + $rmName + '.')
+        Write-Line '' 'The attributes of the RM classes, such as structure_type,'
+        Write-Line '' 'are not in it, so this check does not cover them.'
         $constraints = @()
     } else {
         if ($null -ne $tds) {
@@ -1020,6 +1086,8 @@ try {
             $nl = @($constraints | Where-Object { $_.Kind -eq 'textcode' } | ForEach-Object { $_.Code } | Sort-Object -Unique).Count
             $nn = $(if ($null -ne $script:tree) { Get-TreeNodes $script:tree } else { 0 })
             Write-Line '' ('checked: ' + $nn + ' nodes - code, place, class and number of occurrences,')
+            $na = $(if ($null -ne $script:tree) { Get-CodedAttributes $script:tree } else { 0 })
+            if ($na -gt 0) { Write-Line '' ('         ' + (Get-Count $na 'coded attribute') + ' of the nodes - allowed codes,') }
             Write-Line '' ('         ' + $nt + ' texts - patterns and lists of allowed values,')
             Write-Line '' ('         ' + $nl + ' texts - language and character set,')
             Write-Line '' ('         ' + $ny + ' data types, ' + $nc + ' coded values - code and code system,')

@@ -281,7 +281,7 @@ definition
                         }
                         structure_type existence matches {1..1} matches {
                             CS[at0222] occurrences matches {1..1} matches {  -- 
-                                codeValue existence matches {0..1} matches {"STRC02"}
+                                codeValue existence matches {0..1} matches {"STRC01"}
                                 codingSchemeName existence matches {0..1} matches {"CEN/TC251/EN13606-3:STRUCTURE_TYPE"}
                             }
                         }

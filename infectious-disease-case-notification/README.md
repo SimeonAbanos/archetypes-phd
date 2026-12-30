@@ -27,9 +27,29 @@ data type itself rather than through a `term_binding` section: `ICD10_1998` for 
 numbering of the ordinance's annexes - `NAREDBA21-PRIL1` for the number of the disease, `NAREDBA21-PRIL2` for the class
 of the case and `NAREDBA21-PRIL3` for the criteria. The archetype has no binding to SNOMED CT or LOINC.
 
+The name `ICD10_1998` is the one used in the published archetype of the occupational health assessment summary. The
+ICD-10 codes are those the information system assigns to the diseases, and they include later additions by the WHO, such
+as U07.1 for COVID-19.
+
+**`CRITERION.CODE` and `CRITERION.CATEGORY` begin with the number of the disease in Annex 1.** Seven sub-items of Annex
+1 have another number in Annex 3: 4.1 is section 4.5 there, 13.1 and 13.2 are 13.5 and 13.6, and 31.1, 36.1, 47.1 and
+52.1 are 31.5, 36.5, 47.5 and 52.5. The codes of the criteria of these diseases therefore begin with the number of Annex
+1, such as 13.1.1.1 for the criterion printed as 13.5.1.1. In section 14.1 (hepatitis A) the ordinance numbers the
+laboratory and epidemiological criteria under 14.2.1 and 14.3.1, and `CRITERION.CODE` places them under 14.1.2.1 and
+14.1.3.1. In the ordinance, 14.2.1 and 14.3.1 are also the numbers of the headings of the clinical criteria of hepatitis
+B and C.
+
+**One code can stand for two items.** Because of the numbers of Annex 1, a code of `NAREDBA21-PRIL3` can stand for an
+item of a disease and for an item of its sub-item: 13.1.1 is a clinical criterion of disease 13 and the heading of the
+clinical criteria of 13.1. Together with `DISEASE.CODE` the two are told apart.
+
+**A criterion printed on the line of its category heading is numbered by the system.** Such a criterion, for example
+"30.3. Epidemiological criteria: an epidemiological link...", has no number of its own in the ordinance, and
+`CRITERION.CODE` is the number of the heading followed by .1 (30.3.1).
+
 ## Files
 
-| File | What it is |
+| File | Content |
 | --- | --- |
 | `1-reference-model/TS14796-dataTypes.xsd` | the EN ISO 13606 data types; see [NOTICE.md](../NOTICE.md) |
 | `2-archetypes/CEN-EN13606-COMPOSITION.InfectiousDiseaseCaseNotification.v1.adl` | the archetype |
@@ -42,11 +62,13 @@ of the case and `NAREDBA21-PRIL3` for the criteria. The archetype has no binding
 | `3-instances/instance-invalid-semantic-archetype.xml` | the class of the case coded in `NAREDBA21-PRIL1` instead of `NAREDBA21-PRIL2` |
 | `5-database-check/` | 3003 notices from the information system in a relational and in an XML database, with the queries that compare them; see below |
 
-The schema is derived from the archetype, so one check covers both steps, and `4-validity-check` has only
-`validate-all.cmd`. The schema includes the data types from `1-reference-model`. Each invalid instance differs from the
-valid one by one value and a comment, and the schema rejects it with a single error.
+The schema is derived from the archetype: it describes the nodes of the archetype with their constraints and includes
+the data types from `1-reference-model`. One check therefore covers both steps, and `4-validity-check` has only
+`validate-all.cmd`. The attributes of the reference model classes, such as `name` and `rc_id`, are not in the schema.
+Each invalid instance differs from the valid one by one value and a comment, and the schema rejects it with a single
+error.
 
-## About the instances
+## Instance data
 
 `instance-valid.xml` is a notification of a confirmed case of scarlet fever, as stored in the information system and
 exported by it. **The data is generated**: the names, practices and identifiers are invented, and the personal
@@ -70,13 +92,15 @@ is not measured. See [`5-database-check/README.md`](5-database-check/README.md).
 
 ## Recorded as in the source
 
-**A clinical criterion may be unnumbered in the ordinance itself.** Scarlet fever is such a case. `CRITERION.CODE` is
-therefore optional and such a criterion carries only its category and its text, which is how the ordinance states it.
+**A criterion may be unnumbered in the ordinance itself**, such as the clinical criterion of scarlet fever, the
+laboratory criterion of section 31 and both criteria of section 59. `CRITERION.CODE` is therefore optional and such a
+criterion carries only its category and its text, which is how the ordinance states it.
 
-**In two places the ordinance repeats a number.** In section 17.2 (influenza A(H5N1)) the clinical criteria carry the
-numbers of the laboratory criteria that follow them (17.2.2), and in section 41 (malaria) the clinical criterion carries
-the number of its heading (41.1). `CRITERION.CODE` keeps these numbers as the ordinance gives them, and the criteria are
-told apart by their text.
+**In six sections the ordinance gives one number to two criteria, or to a criterion and a heading**: 17.2, 25, 30, 31.5,
+41 and 43. In section 17.2 (influenza A(H5N1)), for example, the clinical criteria carry the numbers of the laboratory
+criteria that follow them (17.2.2), and in section 41 (malaria) the clinical criterion carries the number of its heading
+(41.1). `CRITERION.CODE` keeps these numbers, after the number of the disease in Annex 1, and the criteria are told
+apart by their text.
 
 **`APPLIED.RULE` is an uncoded string.** It is the expression the system used to compute the class, and there is no
 nomenclature to bind it to.

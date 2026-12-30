@@ -2,15 +2,15 @@
 
 The 3003 notices of the information system for registration, notification and reporting of communicable diseases are
 held here twice: in the relational schema of the system and as instances of the archetype
-`CEN-EN13606-COMPOSITION.InfectiousDiseaseCaseNotification.v1`. The check loads each into its own database, asks both the same
-five questions - once in SQL and once in XQuery - and compares the answers.
+`CEN-EN13606-COMPOSITION.InfectiousDiseaseCaseNotification.v1`. The check loads each into its own database, asks both
+the same five questions - once in SQL and once in XQuery - and compares the answers.
 
-Performance is not measured. The check shows whether the two databases give the same answers, and where each query finds
-the meaning of the data.
+The check shows whether the two databases give the same answers and where each query finds the meaning of the data.
+Performance is not measured.
 
 ## Files
 
-| File | What it is |
+| File | Content |
 | --- | --- |
 | `relational/notifications.sql` | eight of the nine working tables of the system (version 4), all but the user accounts: the nomenclatures of Ordinance No 21, the general practitioners, the patients and the 3003 notices with the criteria ticked for each |
 | `xml-database/instances.zip` | the same 3003 notices as instances of the archetype, exported by the system, one file per notice |
@@ -59,8 +59,8 @@ Run `run-check.cmd` on Windows, or `run-check.ps1` with parameters:
 The script:
 
 1. loads `relational/notifications.sql` into the database;
-2. checks every instance against the XML schema in `../2-archetypes`, which carries the reference model and the
-   archetype together, and stores only the valid ones in eXist-db;
+2. checks every instance against the XML schema in `../2-archetypes`, derived from the archetype, and stores only the
+   valid ones in eXist-db;
 3. compares the number of notices and of ticked criteria in the two databases;
 4. runs every query in both databases and compares the two answers with each other and with `results/`.
 
@@ -80,7 +80,7 @@ q5-age                 18       18              yes            yes
 Result: the two databases give the same answers to all 5 queries.
 ```
 
-## About the data
+## The data
 
 **The data is generated.** The notices are not cases of real people and do not describe a real epidemic situation. The
 names of the general practitioners and of their practices are invented; their middle names and e-mail addresses are left
