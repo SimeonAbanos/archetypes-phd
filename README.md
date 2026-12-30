@@ -14,9 +14,10 @@ A description in Bulgarian of how the models were built and checked, written for
 | Folder | Framework | Root archetype | Origin |
 | --- | --- | --- | --- |
 | [`body-mass-index`](body-mass-index) | openEHR | `openEHR-EHR-COMPOSITION.anthropometry.v0` | based on the body mass index example in Krastev, Abanos and Tcharaktchiev (2022) |
-| [`occupational-health-assessment-summary`](occupational-health-assessment-summary) | EN ISO 13606 | `CEN-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1` | published with Krastev et al. (2023) in E. Krastev's repository, here with updates |
-| [`infectious-disease-case-notification`](infectious-disease-case-notification) | EN ISO 13606 | `CEN-EN13606-COMPOSITION.InfectiousDiseaseCaseNotification.v1` | built for the thesis, continuing Abanos et al. (2023) |
-| [`ambulatory-list`](ambulatory-list) | EN ISO 13606 | `CEN-EN13606-COMPOSITION.AmbulatoryList.v1` | built for the thesis, following the method of Krastev et al. (2020) |
+| [`occupational-health-assessment-summary`](occupational-health-assessment-summary) | EN ISO 13606:2008 | `CEN-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1` | published with Krastev et al. (2023) in E. Krastev's repository, here with updates |
+| [`occupational-health-assessment-summary-2019`](occupational-health-assessment-summary-2019) | EN ISO 13606:2019 (ADL 2) | `ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0` | converted for the thesis from the folder above to the second edition of the standard and to ADL 2 |
+| [`infectious-disease-case-notification`](infectious-disease-case-notification) | EN ISO 13606:2008 | `CEN-EN13606-COMPOSITION.InfectiousDiseaseCaseNotification.v1` | built for the thesis, continuing Abanos et al. (2023) |
+| [`ambulatory-list`](ambulatory-list) | EN ISO 13606:2008 | `CEN-EN13606-COMPOSITION.AmbulatoryList.v1` | built for the thesis, following the method of Krastev et al. (2020) |
 
 ## Layout of a folder
 
@@ -24,13 +25,15 @@ Every folder has the same four subfolders:
 
 | Subfolder | Holds |
 | --- | --- |
-| `1-reference-model` | the XML schemas of the reference model (RM) and its data types; in two folders only the data types |
-| `2-archetypes` | the archetypes in ADL; in two folders also the XML schema derived from the archetype, in one the template, the operational template and the XML schema derived from it (TDS) |
+| `1-reference-model` | the XML schemas of the reference model (RM) and its data types; in two folders only the data types, and in `occupational-health-assessment-summary-2019` also the RM as a schema in openEHR's Basic Meta-Model (BMM) with its AOM profile |
+| `2-archetypes` | the archetypes in ADL; in two folders also the XML schema derived from the archetype, in one the template, the operational template and the XML schema derived from it (TDS), and in `occupational-health-assessment-summary-2019` the archetype in ADL 2 with its operational template in JSON |
 | `3-instances` | the instances; in `body-mass-index` also `generation`, the scripts that produced the TDS and the valid instance, and in `occupational-health-assessment-summary` the instance generator and the data of the lead exposure case |
 | `4-validity-check` | the script that checks the instances, with its launchers |
 
 In `infectious-disease-case-notification` a fifth subfolder, `5-database-check`, holds 3003 notices from the information
-system twice, in a relational and in an XML database, with the queries that compare the two.
+system twice, in a relational and in an XML database, with the queries that compare the two. In
+`occupational-health-assessment-summary-2019` a fifth subfolder, `conversion`, holds the scripts that built the folder
+from the first-edition one.
 
 ## Validity in two steps
 
@@ -42,8 +45,8 @@ system twice, in a relational and in an XML database, with the queries that comp
    EN ISO 13606 also their classes and coded attributes - and the values.
 
 The archetype itself is written in ADL as an instance of the Archetype Object Model (AOM). Its conformance to the AOM is
-checked in the modelling tool (LinkEHR Studio for EN ISO 13606, Archetype Designer for openEHR), not by the scripts
-here.
+checked in the modelling tool (LinkEHR Studio for EN ISO 13606, Archetype Designer for openEHR), and for the archetype
+in ADL 2 with Archie, not by the scripts here.
 
 In `infectious-disease-case-notification` and `ambulatory-list` the XML schema is derived from the archetype. Such a
 schema describes the nodes of the archetype and includes the data type schema of the RM, so one check covers both steps,
@@ -52,7 +55,9 @@ as `rc_id` and `structure_type`, are not in it, so this check does not cover the
 
 ## Running the check
 
-Every `4-validity-check` holds the same `validate.ps1` and the launchers that apply:
+Every `4-validity-check` holds the same `validate.ps1` and the launchers that apply. The exception is
+`occupational-health-assessment-summary-2019`, whose `validate.ps1` reads the RM of the second edition and an
+operational template in JSON.
 
 | Launcher | Runs |
 | --- | --- |
@@ -78,7 +83,9 @@ updates, are valid in both steps. The generator in `3-instances/generation` buil
 `instance-valid-generated-lead-exposure.xml`, and `3-instances/negative-probes` holds 22 more invalid copies of one of
 the published instances. Their names begin with `instance-invalid-structural-rm` or
 `instance-invalid-semantic-archetype`, which tells the script the expected result. Where the XML schema is derived from
-the archetype, there is one check, and both invalid instances fail it.
+the archetype, there is one check, and both invalid instances fail it. In `occupational-health-assessment-summary-2019`
+the four valid first-edition instances, converted to the second edition, are named `instance-valid-converted-*.xml`, and
+`3-instances/negative-probes` holds 24 invalid copies of one of them.
 
 ## Publications
 

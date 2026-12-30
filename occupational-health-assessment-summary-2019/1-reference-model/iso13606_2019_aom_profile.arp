@@ -1,0 +1,70 @@
+--
+--	component:   ADL 2 archetypes of the doctoral thesis of Simeon Abanos
+--	description: AOM profile for the EN ISO 13606-1:2019 reference model schema iso_en13606_2019.0.0
+--	             (BMM reconstructed from the XML schema ISO13606-2018-RM.xsd, en13606.org).
+--	             Built after iso13606_aom_profile.arp of ADL Workbench (Copyright (c) 2013- openEHR Foundation,
+--	             Apache 2.0), which serves the first edition (schema cen_en13606_*).
+--
+profile_name = <"iso13606_2019">
+
+----------------------------------------------------------------------------------------
+-- RM schemas to which this profile applies (schema_id = <rm_publisher>_<schema_name>_<rm_release>)
+--
+rm_schema_pattern = <"iso_en13606_2019.*">
+
+----------------------------------------------------------------------------------------
+-- terminologies and code sets
+--
+terminology_profile = <
+	terminology_issuer = <"ISO">
+	code_sets_issuer = <"ISO">
+>
+
+----------------------------------------------------------------------------------------
+-- most natural tree view of an archetype definition
+--
+archetype_visualise_descendants_of = <"ITEM">
+
+----------------------------------------------------------------------------------------
+-- AOM built-in TERMINOLOGY_CODE is expressed in the RM as CODED_VALUE (code_system, code)
+--
+aom_rm_type_mappings = <
+	["TERMINOLOGY_CODE"] = <
+		source_class_name = <"TERMINOLOGY_CODE">
+		target_class_name = <"CODED_VALUE">
+		property_mappings = <
+			["terminology_id"] = <
+				source_property_name = <"terminology_id">
+				target_property_name = <"code_system">
+			>
+			["code_string"] = <
+				source_property_name = <"code_string">
+				target_property_name = <"code">
+			>
+		>
+	>
+>
+
+----------------------------------------------------------------------------------------
+-- the primitive types of the schema (XML Schema built-in types) are the AOM built-in types
+--
+rm_primitive_type_equivalences = <
+	["Xsd_string"] = <"String">
+	["Xsd_integer"] = <"Integer">
+	["Xsd_double"] = <"Real">
+	["Xsd_boolean"] = <"Boolean">
+	["Octet"] = <"Integer">
+>
+
+----------------------------------------------------------------------------------------
+-- lifecycle states, as in iso13606_aom_profile.arp
+--
+aom_lifecycle_mappings = <
+	["AuthorDraft"] = <"unmanaged">
+	["Draft"] = <"in_development">
+	["TeamReview"] = <"in_development">
+	["Team Review"] = <"in_development">
+	["ReviewSuspended"] = <"in_development">
+	["Review Suspended"] = <"in_development">
+	["Reassess"] = <"published">
+>

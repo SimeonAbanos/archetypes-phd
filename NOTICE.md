@@ -3,7 +3,7 @@
 The author's own work is released under CC0 1.0 Universal; see [LICENSE](LICENSE). The files below are not, or not only,
 the work of the author. All of them are included unchanged unless stated otherwise.
 
-## Schemas of the EN ISO 13606 reference model
+## Schemas of the EN ISO 13606:2008 reference model
 
 `EN13606-RM.xsd` and `TS14796-dataTypes.xsd` are the work of
 
@@ -14,6 +14,14 @@ this work, and the CC0 dedication does not extend to them. They come from the "I
 (v20150312) at en13606.org. As in the published repository of the occupational health assessment summary, their target
 namespace is `http://EN13606-RM.xsd` instead of `CEN/13606/RM`.
 
+## Schema of the EN ISO 13606:2019 reference model
+
+`ISO13606-2018-RM.xsd` in `occupational-health-assessment-summary-2019/1-reference-model` comes from the package
+ISO13606-2018-XMLSchema-v20180425 at [en13606.org](http://www.en13606.org/resources.html) by VeraTech for Health, under
+the [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) licence. The BMM
+schema next to it is generated from it. Its primitive types Any, Octet, List and Array and the AOM profile follow files
+of the openEHR Foundation under the Apache License 2.0 (`LICENSE-Apache-2.0.txt` in the same folder).
+
 ## Occupational health assessment summary
 
 The archetype and the three published instances in
@@ -21,7 +29,10 @@ The archetype and the three published instances in
 [github.com/euggit/EN13606-archetypes](https://github.com/euggit/EN13606-archetypes) by Prof. Evgeniy Krastev and
 Simeon Abanos, released under CC0 1.0 Universal. They are included with the updates listed in the README of that
 folder. The invalid instances, including the negative probes in `3-instances/negative-probes`, are derived from them.
-So are the data of the lead exposure case in `3-instances/generation` and the instance generated from these data.
+So are the data of the lead exposure case in `3-instances/generation` and the instance generated from these data, and
+the archetype and the instances in
+[`occupational-health-assessment-summary-2019`](occupational-health-assessment-summary-2019), converted to the second
+edition of the standard.
 
 ## Ambulatory list
 

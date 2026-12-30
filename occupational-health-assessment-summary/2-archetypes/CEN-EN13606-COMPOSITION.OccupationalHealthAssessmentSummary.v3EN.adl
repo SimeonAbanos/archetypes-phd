@@ -13,6 +13,7 @@ description
         ["name"] = <"Professor Evgeniy Krastev">
         ["organisation"] = <"Sofia university St. Kliment Ohridski">
     >
+    other_contributors = <"Simeon Abanos, FMI, Sofia University St. Kliment Ohridski", ...>
     lifecycle_state = <"Draft">
     details = <
         ["en"] = <

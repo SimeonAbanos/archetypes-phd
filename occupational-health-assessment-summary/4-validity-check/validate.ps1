@@ -964,7 +964,7 @@ function Write-Step([string]$step, [bool]$ok, [string]$text, $detail, [string]$e
 function Get-Expected([string]$name, [string]$step) {
     $n = $name.ToLowerInvariant()
     if ($n.StartsWith('instance-valid')) { return 'valid' }
-    if ($n.StartsWith('instance-invalid-structural')) { if ($step -eq '2') { return 'valid' } else { return 'invalid' } }
+    if ($n.StartsWith('instance-invalid-structural')) { if ($step -eq '2') { return '' } else { return 'invalid' } }
     if ($n.StartsWith('instance-invalid-semantic')) { if ($step -eq '1') { return 'valid' } else { return 'invalid' } }
     return ''
 }
@@ -1114,7 +1114,7 @@ try {
             Write-Line '' ('instance-invalid-semantic-archetype'.PadRight(37) + 'invalid - a value breaks the archetype')
         } else {
             Write-Line '' ('instance-valid'.PadRight(37) + 'valid in both steps')
-            Write-Line '' ('instance-invalid-structural-rm'.PadRight(37) + 'invalid in step 1, step 2 not run')
+            Write-Line '' ('instance-invalid-structural-rm'.PadRight(37) + $(if ($Step -eq '2') { 'invalid in step 1, no expected result in step 2' } else { 'invalid in step 1, step 2 not run' }))
             Write-Line '' ('instance-invalid-semantic-archetype'.PadRight(37) + 'valid in step 1, invalid in step 2')
         }
     }

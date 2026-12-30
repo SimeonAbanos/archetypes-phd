@@ -1,0 +1,3225 @@
+archetype (adl_version=2.1.0; rm_release=0.9.5; generated)
+	CEN-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0
+
+language
+	original_language = <[ISO_639-1::en]>
+
+description
+	lifecycle_state = <"in_development">
+	original_author = <
+		["date"] = <"2022-12-04">
+		["name"] = <"Professor Evgeniy Krastev">
+		["organisation"] = <"Sofia university St. Kliment Ohridski">
+	>
+	other_contributors = <"Simeon Abanos, FMI, Sofia University St. Kliment Ohridski", ...>
+	details = <
+		["en"] = <
+			language = <[ISO_639-1::en]>
+			purpose = <"Medical summary of Employee (ЗДРАВНО ДОСИЕ)
+To record summary Medical information about health status of  employees">
+			use = <"Use to evaluate Employee medical status in relation to job activity requirements">
+		>
+	>
+
+definition
+	COMPOSITION[id1] occurrences matches {1} matches {	-- OccupationalHealthAssessmentSummary
+		content cardinality matches {0..*; unordered} matches {
+			ENTRY[id3] occurrences matches {1} matches {	-- PERSONAL DATA
+				items existence matches {1} cardinality matches {4..*; ordered; unique} matches {
+					ELEMENT[id4] occurrences matches {1} matches {	-- FIRST NAME
+						value existence matches {1} matches {
+							SIMPLE_TEXT[id7] occurrences matches {1} matches {	-- FIRST_NAME_VALUE
+								originalText matches {/[a-zA-Zа-яА-Я]+/}
+								charset matches {
+									CS[id450] occurrences matches {0..1} matches {
+										codeValue matches {"UTF-16"}
+										codingSchemeName matches {"IANA::CHARACTER_SET"}
+									}
+								}
+								language matches {
+									CS[id451] occurrences matches {0..1} matches {
+										codeValue matches {"bg"}
+										codingSchemeName matches {"ISO_639-1"}
+									}
+									CS[id452] occurrences matches {0..1} matches {
+										codeValue matches {"en"}
+										codingSchemeName matches {"ISO_639-1"}
+									}
+								}
+							}
+						}
+					}
+					ELEMENT[id5] occurrences matches {1} matches {	-- MIDDLE NAME
+						value existence matches {1} matches {
+							SIMPLE_TEXT[id8] occurrences matches {1} matches {	-- MIDDLE_NAME_VALUE
+								originalText matches {/[a-zA-Zа-яА-Я]+/}
+								charset matches {
+									CS[id12] occurrences matches {0..1} matches {
+										codeValue matches {"UTF-16"}
+										codingSchemeName matches {"IANA::CHARACTER_SET"}
+									}
+								}
+								language matches {
+									CS[id13] occurrences matches {0..1} matches {
+										codeValue matches {"en"}
+										codingSchemeName matches {"ISO_639-1"}
+									}
+									CS[id14] occurrences matches {0..1} matches {
+										codeValue matches {"bg"}
+										codingSchemeName matches {"ISO_639-1"}
+									}
+								}
+							}
+						}
+					}
+					ELEMENT[id6] occurrences matches {1} matches {	-- FAMILY NAME
+						value existence matches {1} matches {
+							SIMPLE_TEXT[id9] occurrences matches {1} matches {	-- FAMILY_NAME_VALUE
+								originalText matches {/[a-zA-Zа-яА-Я]+([ '-]\s*[a-zA-Zа-яА-Я]+)*/}
+								charset matches {
+									CS[id15] occurrences matches {0..1} matches {
+										codeValue matches {"UTF-16"}
+										codingSchemeName matches {"IANA::CHARACTER_SET"}
+									}
+								}
+								language matches {
+									CS[id17] occurrences matches {0..1} matches {
+										codeValue matches {"bg"}
+										codingSchemeName matches {"ISO_639-1"}
+									}
+									CS[id18] occurrences matches {0..1} matches {
+										codeValue matches {"en"}
+										codingSchemeName matches {"ISO_639-1"}
+									}
+								}
+							}
+						}
+					}
+					ELEMENT[id16] occurrences matches {1} matches {	-- EGN
+						value existence matches {1} matches {
+							SIMPLE_TEXT[id19] occurrences matches {1} matches {	-- EGN_VALUE
+								originalText matches {/\d{10}/}
+								charset matches {
+									CS[id20] occurrences matches {0..1} matches {
+										codeValue matches {"UTF-16"}
+										codingSchemeName matches {"IANA::CHARACTER_SET"}
+									}
+								}
+								language matches {
+									CS[id21] occurrences matches {0..1} matches {
+										codeValue matches {"bg"}
+										codingSchemeName matches {"ISO_639-1"}
+									}
+									CS[id22] occurrences matches {0..1} matches {
+										codeValue matches {"en"}
+										codingSchemeName matches {"ISO_639-1"}
+									}
+								}
+							}
+						}
+					}
+					CLUSTER[id96] occurrences matches {1} matches {	-- PERMANENT_ADDRESS
+						parts existence matches {1} cardinality matches {1..5; ordered} matches {
+							ELEMENT[id108] occurrences matches {1} matches {	-- DISTRICT
+								value matches {
+									SIMPLE_TEXT[id113] occurrences matches {1} matches {	-- DISTRICT_VALUE
+										originalText matches {/.*/}
+										charset matches {
+											CS[id66] occurrences matches {0..1} matches {
+												codeValue matches {"UTF-16"}
+												codingSchemeName matches {"IANA::CHARACTER_SET"}
+											}
+										}
+										language matches {
+											CS[id126] occurrences matches {0..1} matches {
+												codeValue matches {"bg"}
+												codingSchemeName matches {"ISO_639-1"}
+											}
+											CS[id127] occurrences matches {0..1} matches {
+												codeValue matches {"en"}
+												codingSchemeName matches {"ISO_639-1"}
+											}
+										}
+									}
+								}
+								item_category matches {
+									CS[id65] occurrences matches {0..1} matches {
+										codeValue matches {"IC02"}
+										codingSchemeName matches {"CEN/TC251/EN13606-3:ITEM_CATEGORY"}
+									}
+								}
+							}
+							ELEMENT[id128] occurrences matches {1} matches {	-- MUNICIPALITY
+								value matches {
+									SIMPLE_TEXT[id131] occurrences matches {1} matches {	-- MUNICIPALITY_VALUE
+										originalText matches {/[a-zA-Zа-яА-Я]+([ '-]\s*[a-zA-Zа-яА-Я]+)*/}
+										charset matches {
+											CS[id27] occurrences matches {0..1} matches {
+												codeValue matches {"UTF-16"}
+												codingSchemeName matches {"IANA::CHARACTER_SET"}
+											}
+										}
+										language matches {
+											CS[id28] occurrences matches {0..1} matches {
+												codeValue matches {"en"}
+												codingSchemeName matches {"ISO_639-1"}
+											}
+											CS[id29] occurrences matches {0..1} matches {
+												codeValue matches {"bg"}
+												codingSchemeName matches {"ISO_639-1"}
+											}
+										}
+									}
+								}
+							}
+							ELEMENT[id202] occurrences matches {1} matches {	-- CITY_TOWN
+								value matches {
+									SIMPLE_TEXT[id205] occurrences matches {1} matches {	-- CITY_TOWN_VALUE
+										originalText matches {/.*/}
+										charset matches {
+											CS[id30] occurrences matches {0..1} matches {
+												codeValue matches {"UTF-16"}
+												codingSchemeName matches {"IANA::CHARACTER_SET"}
+											}
+										}
+										language matches {
+											CS[id31] occurrences matches {0..1} matches {
+												codeValue matches {"bg"}
+												codingSchemeName matches {"ISO_639-1"}
+											}
+											CS[id32] occurrences matches {0..1} matches {
+												codeValue matches {"en"}
+												codingSchemeName matches {"ISO_639-1"}
+											}
+										}
+									}
+								}
+							}
+							ELEMENT[id214] occurrences matches {1} matches {	-- STREET_BLVD_NUM
+								value matches {
+									SIMPLE_TEXT[id217] occurrences matches {1} matches {	-- STREET_BLVD_NUM_VALUE
+										originalText matches {/.*/}
+									}
+								}
+							}
+							ELEMENT[id64] occurrences matches {1} matches {	-- COUNTRY
+								value matches {
+									SIMPLE_TEXT[id129] occurrences matches {1} matches {	-- COUNTRY_VALUE
+										originalText matches {"Bulgaria"; "Bulgaria"}
+										charset matches {
+											CS[id356] occurrences matches {0..1} matches {
+												codeValue matches {"UTF-8"}
+												codingSchemeName matches {"IANA::CHARACTER_SET"}
+											}
+										}
+										language matches {
+											CS[id365] occurrences matches {0..1} matches {
+												codeValue matches {"en"}
+												codingSchemeName matches {"ISO_639-1"}
+											}
+											CS[id370] occurrences matches {0..1} matches {
+												codeValue matches {"bg"}
+												codingSchemeName matches {"ISO_639-1"}
+											}
+										}
+									}
+								}
+							}
+						}
+						structure_type matches {
+							CS[id99] occurrences matches {1} matches {
+								codeValue matches {"STRC01"}
+								codingSchemeName matches {"CEN/TC251/EN13606-3:STRUCTURE_TYPE"}
+							}
+						}
+					}
+					CLUSTER[id220] occurrences matches {1} matches {	-- GENERAL_PRACTITIONER
+						parts cardinality matches {1..*; ordered; unique} matches {
+							ELEMENT[id224] occurrences matches {0..1} matches {	-- GP_NAMES
+								value matches {
+									SIMPLE_TEXT[id225] occurrences matches {1} matches {	-- GP_NAMES_VALUE
+										originalText matches {/.*/}
+									}
+								}
+							}
+							ELEMENT[id226] occurrences matches {0..1} matches {	-- GP_PRACTICE_ADDRESS
+								value matches {
+									SIMPLE_TEXT[id227] occurrences matches {1} matches {	-- GP_PRACTICE_ADDRESS_VALUE
+										originalText matches {/.*/}
+									}
+								}
+							}
+							ELEMENT[id228] occurrences matches {0..1} matches {	-- GP_PHONE
+								value matches {
+									SIMPLE_TEXT[id229] occurrences matches {1} matches {	-- GP_PHONE_VALUE
+										originalText matches {/.*/}
+										charset matches {
+											CS[id377] occurrences matches {0..1} matches {
+												codeValue matches {"UTF-16"}
+												codingSchemeName matches {"IANA::CHARACTER_SET"}
+											}
+										}
+									}
+								}
+							}
+							ELEMENT[id260] occurrences matches {1} matches {	-- GP_PRACTICE_ID
+								value matches {
+									SIMPLE_TEXT[id261] occurrences matches {1} matches {	-- GP practice code
+										originalText matches {/.*/}
+									}
+								}
+							}
+							ELEMENT[id262] occurrences matches {1} matches {	-- GP_UIN
+								value matches {
+									SIMPLE_TEXT[id263] occurrences matches {1} matches {	-- GP_UIN_VALUE
+										originalText matches {/.*/}
+									}
+								}
+							}
+						}
+						structure_type matches {
+							CS[id223] occurrences matches {1} matches {
+								codeValue matches {"STRC01"}
+								codingSchemeName matches {"CEN/TC251/EN13606-3:STRUCTURE_TYPE"}
+							}
+						}
+					}
+					CLUSTER[id137] occurrences matches {1} matches {	-- OH_SERVICE
+						parts existence matches {1} cardinality matches {1..5; ordered} matches {
+							ELEMENT[id154] occurrences matches {1} matches {	-- OH_SERVICE_NAME
+								value matches {
+									SIMPLE_TEXT[id158] occurrences matches {1} matches {	-- OH_SERVICE_NAME_VALUE
+										originalText matches {/.*/}
+										charset matches {
+											CS[id475] occurrences matches {0..1} matches {
+												codeValue matches {"UTF-8"}
+												codingSchemeName matches {"IANA::CHARACTER_SET"}
+											}
+										}
+										language matches {
+											CS[id476] occurrences matches {0..1} matches {
+												codeValue matches {"bg"}
+												codingSchemeName matches {"ISO_639-1"}
+											}
+											CS[id477] occurrences matches {0..1} matches {
+												codeValue matches {"en"}
+												codingSchemeName matches {"ISO_639-1"}
+											}
+										}
+									}
+								}
+							}
+							ELEMENT[id183] occurrences matches {1} matches {	-- OH_SERVICE_ADDR
+								value matches {
+									SIMPLE_TEXT[id185] occurrences matches {1} matches {	-- Address of Occupational health service
+										originalText matches {/.*/}
+										charset matches {
+											CS[id458] occurrences matches {0..1} matches {
+												codeValue matches {"UTF-8"}
+												codingSchemeName matches {"IANA::CHARACTER_SET"}
+											}
+										}
+										language matches {
+											CS[id459] occurrences matches {0..1} matches {
+												codeValue matches {"en"}
+												codingSchemeName matches {"ISO_639-1"}
+											}
+											CS[id460] occurrences matches {0..1} matches {
+												codeValue matches {"bg"}
+												codingSchemeName matches {"ISO_639-1"}
+											}
+										}
+									}
+								}
+							}
+							ELEMENT[id245] occurrences matches {1} matches {	-- OH_PHONE
+								value matches {
+									SIMPLE_TEXT[id254] occurrences matches {1} matches {	-- OH_PHONE_VALUE
+										originalText matches {/.*/}
+									}
+								}
+							}
+							ELEMENT[id255] occurrences matches {1} matches {	-- OH_REGISTRY_ID
+								value matches {
+									SIMPLE_TEXT[id256] occurrences matches {1} matches {	-- OH_REGISTRY_ID_VALUE
+										originalText matches {/.*/}
+									}
+								}
+							}
+							ELEMENT[id257] occurrences matches {1} matches {	-- OH_SERVICE_VAT
+								value matches {
+									SIMPLE_TEXT[id259] occurrences matches {1} matches {	-- OH_SERVICE_VAT_VALUE
+										originalText matches {/.*/}
+									}
+								}
+							}
+						}
+						structure_type matches {
+							CS[id146] occurrences matches {1} matches {
+								codeValue matches {"STRC01"}
+								codingSchemeName matches {"CEN/TC251/EN13606-3:STRUCTURE_TYPE"}
+							}
+						}
+					}
+				}
+			}
+			SECTION[id266] matches {	-- EMPLOYMENT_HISTORY
+				members cardinality matches {1..*; ordered; unique} matches {
+					SECTION[id67] matches {	-- EMPLOYMENT_SECTION
+						members cardinality matches {0..*; ordered; unique} matches {
+							ENTRY[id267] occurrences matches {1} matches {	-- EMPLOYMENT_DATA
+								items existence matches {1} cardinality matches {0..*; ordered} matches {
+									ELEMENT[id268] occurrences matches {1} matches {	-- EMPLOYER
+										value matches {
+											SIMPLE_TEXT[id291] occurrences matches {1} matches {	-- EMPLOYER_VALUE
+												originalText matches {/.*/}
+												charset matches {
+													CS[id39] occurrences matches {0..1} matches {
+														codeValue matches {"UTF-16"}
+														codingSchemeName matches {"IANA::CHARACTER_SET"}
+													}
+												}
+												language matches {
+													CS[id40] occurrences matches {0..1} matches {
+														codeValue matches {"en"}
+														codingSchemeName matches {"ISO_639-1"}
+													}
+													CS[id117] occurrences matches {0..1} matches {
+														codeValue matches {"bg"}
+														codingSchemeName matches {"ISO_639-1"}
+													}
+												}
+											}
+										}
+									}
+									ELEMENT[id277] occurrences matches {1} matches {	-- PROFESSION
+										value matches {
+											SIMPLE_TEXT[id278] occurrences matches {1} matches {	-- PROFESSION_VALUE
+												originalText matches {/.*/}
+												charset matches {
+													CS[id58] occurrences matches {0..1} matches {
+														codeValue matches {"UTF-16"}
+														codingSchemeName matches {"IANA::CHARACTER_SET"}
+													}
+												}
+												language matches {
+													CS[id59] occurrences matches {0..1} matches {
+														codeValue matches {"bg"}
+														codingSchemeName matches {"ISO_639-1"}
+													}
+													CS[id60] occurrences matches {0..1} matches {
+														codeValue matches {"en"}
+														codingSchemeName matches {"ISO_639-1"}
+													}
+												}
+											}
+										}
+									}
+									CLUSTER[id269] occurrences matches {1..*} matches {	-- EMPLOYMENT_DURATION
+										parts cardinality matches {1..2; ordered; unique} matches {
+											ELEMENT[id271] occurrences matches {1} matches {	-- START_EMPLOYMENT
+												value matches {
+													DATE[id272] occurrences matches {1} matches {	-- START_EMPLOYMENT_DATE
+														date existence matches {1} matches {/[0-9]{4}-[0-9]{2}-[0-9]{2}/}
+													}
+												}
+											}
+											ELEMENT[id275] matches {	-- END_EMPLOYMENT
+												value matches {
+													DATE[id276] occurrences matches {1} matches {	-- END_EMPLOYMENT_DATE
+														date existence matches {1} matches {/[0-9]{4}-[0-9]{2}-[0-9]{2}/}
+													}
+												}
+											}
+										}
+										structure_type matches {
+											CS[id270] occurrences matches {1} matches {
+												codeValue matches {"STRC01"}
+												codingSchemeName matches {"CEN/TC251/EN13606-3:STRUCTURE_TYPE"}
+											}
+										}
+									}
+									ELEMENT[id328] occurrences matches {1} matches {	-- MISSED_PERIODIC_EXAM
+										value matches {
+											SIMPLE_TEXT[id329] occurrences matches {1} matches {	-- MISSED_PERIODIC
+												originalText matches {"0", "1"; "0"}
+											}
+										}
+									}
+									ELEMENT[id330] occurrences matches {1} matches {	-- MISSED_EXAM
+										value matches {
+											SIMPLE_TEXT[id331] occurrences matches {1} matches {	-- MISSED_EXAM_VALUE
+												originalText matches {"0", "1"; "0"}
+											}
+										}
+									}
+								}
+							}
+							ENTRY[id298] matches {	-- ILLNESS_DISABILITY_INCIDENT_REGISTRATIONS
+								items cardinality matches {0..*; unordered; unique} matches {
+									CLUSTER[id299] matches {	-- PROFESSIONAL_ILLNESSES
+										parts cardinality matches {0..2; ordered; unique} matches {
+											ELEMENT[id301] occurrences matches {1} matches {	-- NUMBER_OF_DOCUMENT
+												value matches {
+													SIMPLE_TEXT[id302] occurrences matches {1} matches {	-- NUMBER_OF_DOCUMENT_VALUE
+														originalText matches {/.*/}
+													}
+												}
+											}
+											ELEMENT[id303] occurrences matches {1} matches {	-- PROFESSIONAL_ILLNESS_DIAGNOSIS
+												value matches {
+													CV[id304] occurrences matches {1} matches {	-- PROFESSIONAL_ILLNESS_DIAGNOSIS_VALUE
+														codeValue matches {/.*/}
+														codingSchemeName matches {"ICD10_1998"}
+													}
+												}
+											}
+										}
+										structure_type matches {
+											CS[id300] occurrences matches {1} matches {
+												codeValue matches {"STRC01"}
+												codingSchemeName matches {"CEN/TC251/EN13606-3:STRUCTURE_TYPE"}
+											}
+										}
+									}
+									CLUSTER[id317] matches {	-- LABOR_INCIDENTS
+										parts cardinality matches {0..*; ordered; unique} matches {
+											ELEMENT[id319] occurrences matches {1} matches {	-- NUMBER_DOCUMENT_INCIDENT
+												value matches {
+													SIMPLE_TEXT[id320] occurrences matches {1} matches {	-- NUMBER_DOCUMENT_INCIDENT_VALUE
+														originalText matches {/.*/}
+													}
+												}
+											}
+											ELEMENT[id321] occurrences matches {1} matches {	-- LABOR_INCIDENT_DIAGNOSIS
+												value matches {
+													CV[id322] occurrences matches {1} matches {	-- LABOR_INCIDENT_DIAGNOSIS_VALUE
+														codeValue matches {/.*/}
+														codingSchemeName matches {"SNOMED-CT"}
+													}
+												}
+											}
+											ELEMENT[id323] occurrences matches {1} matches {	-- DATE_OF_LABOR_INCIDENT
+												value matches {
+													DATE[id324] occurrences matches {1} matches {	-- DATE_OF_LABOR_INCIDENT_VALUE
+														date existence matches {1} matches {/[0-9]{4}-[0-9]{2}-[0-9]{2}/}
+													}
+												}
+											}
+											ELEMENT[id325] occurrences matches {0..1} matches {	-- INCIDENT_LOCATION
+												value matches {
+													SIMPLE_TEXT[id326] occurrences matches {1} matches {	-- INCIDENT_LOCATION_VALUE
+														originalText matches {/.*/}
+														charset matches {
+															CS[id90] occurrences matches {0..1} matches {
+																codeValue matches {"UTF-16"}
+																codingSchemeName matches {"IANA::CHARACTER_SET"}
+															}
+														}
+														language matches {
+															CS[id91] occurrences matches {0..1} matches {
+																codeValue matches {"bg"}
+																codingSchemeName matches {"ISO_639-1"}
+															}
+															CS[id92] occurrences matches {0..1} matches {
+																codeValue matches {"en"}
+																codingSchemeName matches {"ISO_639-1"}
+															}
+														}
+													}
+												}
+											}
+										}
+										structure_type matches {
+											CS[id318] occurrences matches {1} matches {
+												codeValue matches {"STRC01"}
+												codingSchemeName matches {"CEN/TC251/EN13606-3:STRUCTURE_TYPE"}
+											}
+										}
+									}
+									CLUSTER[id93] matches {	-- LABOR_EXEMPTIONS
+										parts cardinality matches {1..*; unordered; unique} matches {
+											ELEMENT[id95] matches {	-- EXEMPTION_DIAGNOSIS
+												value matches {
+													CV[id97] occurrences matches {1} matches {	-- EXEMPTION_DIAGNOSIS_VALUE
+														codeValue matches {/.*/}
+														codingSchemeName matches {"ICD10AE_1998"}
+													}
+												}
+											}
+											ELEMENT[id98] matches {	-- WORKPLACE_RELOCATION
+												value matches {
+													SIMPLE_TEXT[id101] occurrences matches {1} matches {	-- WORKPLACE_RELOCATION_VALUE
+														originalText matches {/.*/}
+													}
+												}
+											}
+											CLUSTER[id102] matches {	-- EXEMPTION_DURATION
+												parts cardinality matches {1..2; ordered; unique} matches {
+													ELEMENT[id104] occurrences matches {1} matches {	-- START_DATE
+														value matches {
+															DATE[id105] occurrences matches {1} matches {	-- START_DATE_VALUE
+																date existence matches {1} matches {/[0-9]{4}-[0-9]{2}-[0-9]{2}/}
+															}
+														}
+													}
+													ELEMENT[id106] matches {	-- END_DATE
+														value matches {
+															DATE[id107] occurrences matches {0..1} matches {	-- END_DATE_VALUE
+																date existence matches {1} matches {/[0-9]{4}-[0-9]{2}-[0-9]{2}/}
+															}
+														}
+													}
+												}
+												structure_type matches {
+													CS[id103] occurrences matches {1} matches {
+														codeValue matches {"STRC01"}
+														codingSchemeName matches {"CEN/TC251/EN13606-3:STRUCTURE_TYPE"}
+													}
+												}
+											}
+											ELEMENT[id109] matches {	-- EXEMPTION_PROFESSION
+												value matches {
+													SIMPLE_TEXT[id110] occurrences matches {1} matches {	-- EXEMPTION_PROFESSION_VALUE
+														originalText matches {/.*/}
+														charset matches {
+															CS[id118] occurrences matches {0..1} matches {
+																codeValue matches {"UTF-16"}
+																codingSchemeName matches {"IANA::CHARACTER_SET"}
+															}
+														}
+														language matches {
+															CS[id119] occurrences matches {0..1} matches {
+																codeValue matches {"bg"}
+																codingSchemeName matches {"ISO_639-1"}
+															}
+															CS[id125] occurrences matches {0..1} matches {
+																codeValue matches {"en"}
+																codingSchemeName matches {"ISO_639-1"}
+															}
+														}
+													}
+												}
+											}
+										}
+										structure_type matches {
+											CS[id94] occurrences matches {1} matches {
+												codeValue matches {"STRC01"}
+												codingSchemeName matches {"CEN/TC251/EN13606-3:STRUCTURE_TYPE"}
+											}
+										}
+									}
+									CLUSTER[id138] matches {	-- PERMANENT_WORK_DISABILITY
+										parts cardinality matches {0..*; unordered; unique} matches {
+											ELEMENT[id140] occurrences matches {1} matches {	-- NUMBER_DOCUMENT_DISABILITY
+												value matches {
+													SIMPLE_TEXT[id141] occurrences matches {1} matches {	-- NUMBER_DOCUMENT_DISABILITY_VALUE
+														originalText matches {/.*/}
+													}
+												}
+											}
+											ELEMENT[id142] occurrences matches {1} matches {	-- DISABILITY_REASON_DIAGNOSIS
+												value matches {
+													CV[id143] occurrences matches {0..1} matches {	-- DISABILITY_REASON_DIAGNOSIS_VALUE
+														codeValue matches {/.*/}
+														codingSchemeName matches {"SNOMED-CT"}
+													}
+												}
+											}
+											ELEMENT[id144] matches {	-- DISABILITY_LEVEL
+												value matches {
+													SIMPLE_TEXT[id145] occurrences matches {1} matches {	-- DISABILITY_LEVEL_LEVEL
+														originalText matches {"Above 90%", "Between 71 and 90%", "Between 50 and 70%"}
+														charset matches {
+															CS[id149] occurrences matches {0..1} matches {
+																codeValue matches {"UTF-16"}
+																codingSchemeName matches {"IANA::CHARACTER_SET"}
+															}
+														}
+														language matches {
+															CS[id150] occurrences matches {0..1} matches {
+																codeValue matches {"bg"}
+																codingSchemeName matches {"ISO_639-1"}
+															}
+															CS[id151] occurrences matches {0..1} matches {
+																codeValue matches {"en"}
+																codingSchemeName matches {"ISO_639-1"}
+															}
+														}
+													}
+												}
+											}
+										}
+										structure_type matches {
+											CS[id139] occurrences matches {1} matches {
+												codeValue matches {"STRC01"}
+												codingSchemeName matches {"CEN/TC251/EN13606-3:STRUCTURE_TYPE"}
+											}
+										}
+									}
+								}
+							}
+							ENTRY[id152] matches {	-- WORKPLACE
+								items cardinality matches {0..*; ordered; unique} matches {
+									ELEMENT[id172] matches {	-- WORKPLACE_DESCRIPTION
+										value matches {
+											SIMPLE_TEXT[id173] occurrences matches {0..1} matches {	-- WORKPLACE_DESCRIPTION_VALUE
+												originalText matches {/.*/}
+												charset matches {
+													CS[id35] occurrences matches {0..1} matches {
+														codeValue matches {"UTF-16"}
+														codingSchemeName matches {"IANA::CHARACTER_SET"}
+													}
+												}
+												language matches {
+													CS[id37] occurrences matches {0..1} matches {
+														codeValue matches {"en"}
+														codingSchemeName matches {"ISO_639-1"}
+													}
+													CS[id38] occurrences matches {0..1} matches {
+														codeValue matches {"bg"}
+														codingSchemeName matches {"ISO_639-1"}
+													}
+												}
+											}
+										}
+									}
+									ELEMENT[id156] occurrences matches {0..1} matches {	-- WORKPLACE_ACTIVITY_DESCRIPTION
+										value matches {
+											SIMPLE_TEXT[id157] occurrences matches {1} matches {	-- WORKPLACE_ACTIVITY_DESCRIPTION_VALUE
+												originalText matches {/.*/}
+												charset matches {
+													CS[id164] occurrences matches {0..1} matches {
+														codeValue matches {"UTF-16"}
+														codingSchemeName matches {"IANA::CHARACTER_SET"}
+													}
+												}
+												language matches {
+													CS[id168] occurrences matches {0..1} matches {
+														codeValue matches {"bg"}
+														codingSchemeName matches {"ISO_639-1"}
+													}
+													CS[id169] occurrences matches {0..1} matches {
+														codeValue matches {"en"}
+														codingSchemeName matches {"ISO_639-1"}
+													}
+												}
+											}
+										}
+									}
+									CLUSTER[id170] matches {	-- WORKPLACE_FACTORS
+										parts cardinality matches {0..*; ordered; unique} matches {
+											CLUSTER[id201] matches {	-- MICROCLIMATE
+												parts cardinality matches {0..*; unordered; unique} matches {
+													ELEMENT[id204] occurrences matches {0..1} matches {	-- TEMPERATURE
+														value matches {
+															PQ[id436] occurrences matches {0..1} matches {	-- TEMPERATURE_VALUE
+																units existence matches {1} matches {
+																	CS[id442] occurrences matches {1} matches {
+																		codeValue matches {"Cel"}
+																		codingSchemeName matches {"UCUM"}
+																	}
+																}
+																value existence matches {1} 
+															}
+														}
+													}
+													ELEMENT[id206] occurrences matches {0..1} matches {	-- HUMIDITY
+														value matches {
+															PQ[id425] occurrences matches {0..1} matches {	-- HUMIDITY_VALUE
+																units existence matches {1} matches {
+																	CS[id435] occurrences matches {1} matches {
+																		codeValue matches {"%"}
+																		codingSchemeName matches {"UCUM"}
+																	}
+																}
+																value existence matches {1} matches {|0.0..100.0|}
+															}
+														}
+													}
+													ELEMENT[id207] occurrences matches {0..1} matches {	-- WIND_SPEED
+														value matches {
+															PQ[id443] occurrences matches {0..1} matches {	-- WIND_SPEED_VALUE
+																units existence matches {1} matches {
+																	CS[id447] occurrences matches {1} matches {
+																		codeValue matches {"m/s"}
+																		codingSchemeName matches {"UCUM"}
+																	}
+																}
+																value existence matches {1} matches {|>=0.0|; 4.9E-324}
+															}
+														}
+													}
+													ELEMENT[id114] occurrences matches {0..1} matches {	-- ATM_PRESSURE
+														value matches {
+															SIMPLE_TEXT[id115] occurrences matches {1} matches {	-- CODE_VALUE
+																originalText matches {/2[0-9]{3}/}
+															}
+														}
+													}
+												}
+												structure_type matches {
+													CS[id203] occurrences matches {1} matches {
+														codeValue matches {"STRC01"}
+														codingSchemeName matches {"CEN/TC251/EN13606-3:STRUCTURE_TYPE"}
+													}
+												}
+											}
+											ELEMENT[id208] occurrences matches {0..1} matches {	-- LIGHTING
+												value matches {
+													SIMPLE_TEXT[id454] occurrences matches {0..1} matches {	-- LIGHTING_VALUE
+														originalText matches {/.*/}
+													}
+												}
+											}
+											ELEMENT[id212] occurrences matches {0..1} matches {	-- NOISE
+												value matches {
+													PQ[id455] occurrences matches {0..1} matches {	-- NOISE_VALUE
+														units existence matches {1} matches {
+															CS[id462] occurrences matches {1} matches {
+																codeValue matches {"dB"}
+																codingSchemeName matches {"UCUM"}
+															}
+														}
+														value existence matches {1} matches {|>=0.0|; 2.0}
+													}
+													SIMPLE_TEXT[id100] occurrences matches {1} matches {	-- CODE_VALUE
+														originalText matches {/2[0-9]{3}/}
+													}
+												}
+											}
+											CLUSTER[id213] occurrences matches {0..1} matches {	-- VIBRATIONS
+												parts cardinality matches {0..*; unordered; unique} matches {
+													ELEMENT[id216] occurrences matches {0..1} matches {	-- COMMON_VIBRATIONS
+														value matches {
+															PQ[id463] occurrences matches {0..1} matches {	-- COMMON_VIB_VALUE
+																units existence matches {1} matches {
+																	CS[id465] occurrences matches {1} matches {
+																		codeValue matches {"m/s2"}
+																		codingSchemeName matches {"UCUM"}
+																	}
+																}
+																value existence matches {1} matches {|>=0.0|}
+															}
+															SIMPLE_TEXT[id111] occurrences matches {1} matches {	-- CODE_VALUE
+																originalText matches {/2[0-9]{3}/}
+															}
+														}
+													}
+													ELEMENT[id218] occurrences matches {0..1} matches {	-- LOCAL_VIBRATIONS
+														value matches {
+															PQ[id466] occurrences matches {0..1} matches {	-- LOCAL_VIB_VALUE
+																units existence matches {1} matches {
+																	CS[id468] occurrences matches {1} matches {
+																		codeValue matches {"m/s2"}
+																		codingSchemeName matches {"UCUM"}
+																	}
+																}
+																value existence matches {1} matches {|>=0.0|; 0.2}
+															}
+															SIMPLE_TEXT[id112] occurrences matches {1} matches {	-- CODE_VALUE
+																originalText matches {"2202"}
+															}
+														}
+													}
+												}
+												structure_type matches {
+													CS[id215] occurrences matches {1} matches {
+														codeValue matches {"STRC01"}
+														codingSchemeName matches {"CEN/TC251/EN13606-3:STRUCTURE_TYPE"}
+													}
+												}
+											}
+											ELEMENT[id219] occurrences matches {0..1} matches {	-- IONIZING_RADIATION
+												value matches {
+													SIMPLE_TEXT[id44] occurrences matches {1} matches {	-- CODE_VALUE
+														originalText matches {/2[0-9]{3}/}
+													}
+												}
+											}
+											ELEMENT[id221] occurrences matches {0..1} matches {	-- NONIONIZING_RADIATION
+												value matches {
+													SIMPLE_TEXT[id45] occurrences matches {1} matches {	-- CODE_VALUE
+														originalText matches {/2[0-9]{3}/}
+													}
+												}
+											}
+											ELEMENT[id222] occurrences matches {0..1} matches {	-- DUST_TYPE
+												value matches {
+													PQ[id68] occurrences matches {0..1} matches {	-- DUST_VALUE
+														units existence matches {1} matches {
+															CS[id82] occurrences matches {1} matches {
+																codeValue matches {"mg/m3"}
+																codingSchemeName matches {"UCUM"}
+															}
+														}
+														value existence matches {1} matches {|>=0.0|; 1.0}
+													}
+													SIMPLE_TEXT[id116] occurrences matches {1} matches {	-- CODE_VALUE
+														originalText matches {/5[1-3][0-1][0-9]/}
+													}
+												}
+											}
+											CLUSTER[id232] matches {	-- CHEMICAL_AGENTS
+												parts cardinality matches {0..*; unordered; unique} matches {
+													ELEMENT[id234] matches {	-- CHEMICAL_AGENT
+														value matches {
+															SIMPLE_TEXT[id49] occurrences matches {1} matches {	-- CHEMICAL_AGENT_VALUE
+																originalText matches {/.*/}
+															}
+														}
+													}
+													ELEMENT[id81] occurrences matches {1..*} matches {	-- CODE
+														value matches {
+															SIMPLE_TEXT[id86] occurrences matches {1} matches {	-- CODE_VALUE
+																originalText matches {/[15][0-9]{3}/}
+															}
+														}
+													}
+													ELEMENT[id609] matches {	-- CAS_NUMBER
+														value matches {
+															CV[id610] occurrences matches {1} matches {	-- CAS_NUMBER_VALUE
+																codeValue matches {/[0-9]{2,7}-[0-9]{2}-[0-9]/}
+																codingSchemeName matches {"CAS"}
+															}
+														}
+													}
+													ELEMENT[id611] matches {	-- AIR_CONCENTRATION
+														value matches {
+															PQ[id612] occurrences matches {1} matches {	-- AIR_CONCENTRATION_VALUE
+																units existence matches {1} matches {
+																	CS[id613] occurrences matches {1} matches {
+																		codeValue matches {"ug/m3"}
+																		codingSchemeName matches {"UCUM"}
+																	}
+																}
+																value existence matches {1} matches {|>=0.0|}
+															}
+														}
+													}
+												}
+												structure_type matches {
+													CS[id233] occurrences matches {1} matches {
+														codeValue matches {"STRC01"}
+														codingSchemeName matches {"CEN/TC251/EN13606-3:STRUCTURE_TYPE"}
+													}
+												}
+											}
+											CLUSTER[id236] occurrences matches {0..1} matches {	-- BIOLOGICAL_AGENTS
+												parts cardinality matches {1..*; unordered; unique} matches {
+													ELEMENT[id238] occurrences matches {1..*} matches {	-- BIO_CODE
+														value matches {
+															SIMPLE_TEXT[id50] occurrences matches {1} matches {	-- CODE_VALUE
+																originalText matches {/3[0-9]{3}/}
+															}
+														}
+													}
+												}
+												structure_type matches {
+													CS[id237] occurrences matches {1} matches {
+														codeValue matches {"STRC01"}
+														codingSchemeName matches {"CEN/TC251/EN13606-3:STRUCTURE_TYPE"}
+													}
+												}
+											}
+											ELEMENT[id242] matches {	-- WORK_POSTURE
+												value matches {
+													SIMPLE_TEXT[id51] occurrences matches {1} matches {	-- WORK_POSTURE_VALUE
+														originalText matches {"Static", "Dynamic"; "Static"}
+													}
+												}
+											}
+											ELEMENT[id243] occurrences matches {0..1} matches {	-- MANUAL_HEAVYLOAD_LIFTING
+												value matches {
+													SIMPLE_TEXT[id52] occurrences matches {1} matches {	-- CODE_VALUE
+														originalText matches {"4101"}
+													}
+												}
+											}
+											ELEMENT[id244] occurrences matches {0..1} matches {	-- MONOTONOUS_WORK_ACTIVITY
+												value matches {
+													SIMPLE_TEXT[id56] occurrences matches {1} matches {	-- MONOTONOUS_WORK_VALUE
+														originalText matches {"0", "1"; "1"}
+													}
+												}
+											}
+											ELEMENT[id246] occurrences matches {0..1} matches {	-- NEURO_PSY_TENSION
+												value matches {
+													SIMPLE_TEXT[id57] occurrences matches {1} matches {	-- CODE_VALUE
+														originalText matches {/420[1-2]/}
+													}
+												}
+											}
+											CLUSTER[id247] occurrences matches {0..1} matches {	-- WORK_ACTIVITY_ORGANIZATION
+												parts cardinality matches {0..*; ordered; unique} matches {
+													ELEMENT[id249] occurrences matches {0..1} matches {	-- OPERATION_MODE
+														value matches {
+															SIMPLE_TEXT[id62] occurrences matches {1} matches {	-- OPERATION_MODE_VALUE
+																originalText matches {"прекъсваем режим на работа", "едносменен режим на работа", "многосменен режим на работа", "непрекъсваем режим на работа", "discontinuous mode of work", "continuous mode of work", "single shift mode of work", "multi-shift mode of work"; "single shift mode of work"}
+																charset matches {
+																	CS[id155] occurrences matches {0..1} matches {
+																		codeValue matches {"UTF-16"}
+																		codingSchemeName matches {"IANA::CHARACTER_SET"}
+																	}
+																}
+																language matches {
+																	CS[id161] occurrences matches {0..1} matches {
+																		codeValue matches {"bg"}
+																		codingSchemeName matches {"ISO_639-1"}
+																	}
+																	CS[id162] occurrences matches {0..1} matches {
+																		codeValue matches {"en"}
+																		codingSchemeName matches {"ISO_639-1"}
+																	}
+																}
+															}
+														}
+													}
+													ELEMENT[id250] occurrences matches {0..1} matches {	-- WORKTIME_DURATION
+														value matches {
+															SIMPLE_TEXT[id61] occurrences matches {1} matches {	-- WORKTIME_VALUE
+																originalText matches {"нормално работно време", "намалено работно време", "ненормирано работно време", "normal worktime", "reduced worktime", "variable worktime"; "нормално работно време"}
+																charset matches {
+																	CS[id163] occurrences matches {0..1} matches {
+																		codeValue matches {"UTF-16"}
+																		codingSchemeName matches {"IANA::CHARACTER_SET"}
+																	}
+																}
+																language matches {
+																	CS[id165] occurrences matches {0..1} matches {
+																		codeValue matches {"bg"}
+																		codingSchemeName matches {"ISO_639-1"}
+																	}
+																	CS[id166] occurrences matches {0..1} matches {
+																		codeValue matches {"en"}
+																		codingSchemeName matches {"ISO_639-1"}
+																	}
+																}
+															}
+														}
+													}
+													ELEMENT[id251] occurrences matches {0..1} matches {	-- PHYSIOLOGICAL_MODE_REST
+														value matches {
+															SIMPLE_TEXT[id63] occurrences matches {0..1} matches {	-- SIMPLE_TEXT
+																originalText matches {"0", "1"; "1"}
+															}
+														}
+													}
+												}
+												structure_type matches {
+													CS[id248] occurrences matches {1} matches {
+														codeValue matches {"STRC01"}
+														codingSchemeName matches {"CEN/TC251/EN13606-3:STRUCTURE_TYPE"}
+													}
+												}
+											}
+											ELEMENT[id252] occurrences matches {0..1} matches {	-- OTHER_FACTORS
+												value matches {
+													SIMPLE_TEXT[id253] occurrences matches {1} matches {	-- OTHER_FACTORS_VALUE
+														originalText matches {/.*/}
+														charset matches {
+															CS[id83] occurrences matches {0..1} matches {
+																codeValue matches {"UTF-16"}
+																codingSchemeName matches {"IANA::CHARACTER_SET"}
+															}
+														}
+														language matches {
+															CS[id84] occurrences matches {0..1} matches {
+																codeValue matches {"bg"}
+																codingSchemeName matches {"ISO_639-1"}
+															}
+															CS[id85] occurrences matches {0..1} matches {
+																codeValue matches {"en"}
+																codingSchemeName matches {"ISO_639-1"}
+															}
+														}
+													}
+												}
+											}
+										}
+										structure_type matches {
+											CS[id171] occurrences matches {1} matches {
+												codeValue matches {"STRC01"}
+												codingSchemeName matches {"CEN/TC251/EN13606-3:STRUCTURE_TYPE"}
+											}
+										}
+									}
+								}
+							}
+							ENTRY[id286] matches {	-- PRELIMINARY_MEDICAL_EXAMS
+								items cardinality matches {0..*; ordered; unique} matches {
+									ELEMENT[id287] occurrences matches {1} matches {	-- HAS_PASSED_EXAMINATION
+										value matches {
+											SIMPLE_TEXT[id292] occurrences matches {1} matches {	-- HAS_PASSED_EXAMINATION_VALUE
+												originalText matches {"0", "1"; "0"}
+											}
+										}
+									}
+									CLUSTER[id293] matches {	-- CARD_PRELIMINARY_EXAM_DATA
+										parts cardinality matches {1..*; ordered; unique} matches {
+											ELEMENT[id295] occurrences matches {1} matches {	-- CARD_ISSUED_BY_DOCTOR
+												value matches {
+													SIMPLE_TEXT[id296] occurrences matches {1} matches {	-- CARD_ISSUED_BY_DOCTOR_VALUE
+														originalText matches {/.*/}
+														charset matches {
+															CS[id379] occurrences matches {0..1} matches {
+																codeValue matches {"UTF-16"}
+																codingSchemeName matches {"IANA::CHARACTER_SET"}
+															}
+														}
+														language matches {
+															CS[id380] occurrences matches {0..1} matches {
+																codeValue matches {"en"}
+																codingSchemeName matches {"ISO_639-1"}
+															}
+															CS[id381] occurrences matches {0..1} matches {
+																codeValue matches {"bg"}
+																codingSchemeName matches {"ISO_639-1"}
+															}
+														}
+													}
+												}
+											}
+											ELEMENT[id344] occurrences matches {1} matches {	-- CARD_ISSUED_DATE
+												value matches {
+													DATE[id345] occurrences matches {1} matches {	-- CARD_ISSUED_DATE_VALUE
+														date existence matches {1} matches {/[0-9]{4}-[0-9]{2}-[0-9]{2}/}
+													}
+												}
+											}
+											ELEMENT[id346] occurrences matches {1} matches {	-- CARD_FOR_PROFESSION
+												value matches {
+													SIMPLE_TEXT[id347] occurrences matches {1} matches {	-- CARD_FOR_PROFESSION_VALUE
+														originalText matches {/.*/}
+														charset matches {
+															CS[id366] occurrences matches {0..1} matches {
+																codeValue matches {"UTF-16"}
+																codingSchemeName matches {"IANA::CHARACTER_SET"}
+															}
+														}
+														language matches {
+															CS[id367] occurrences matches {0..1} matches {
+																codeValue matches {"bg"}
+																codingSchemeName matches {"ISO_639-1"}
+															}
+															CS[id368] occurrences matches {0..1} matches {
+																codeValue matches {"en"}
+																codingSchemeName matches {"ISO_639-1"}
+															}
+														}
+													}
+												}
+											}
+											ELEMENT[id360] occurrences matches {1} matches {	-- EXAM_DATE
+												value matches {
+													DATE[id361] occurrences matches {1} matches {	-- EXAM_DATE_VALUE
+														date existence matches {1} matches {/[0-9]{4}-[0-9]{2}-[0-9]{2}/}
+													}
+												}
+											}
+											ELEMENT[id362] matches {	-- DIAGNOSIS
+												value matches {
+													CV[id369] occurrences matches {1} matches {	-- DIAGNOSIS_VALUE
+														codeValue matches {/.*/}
+														codingSchemeName matches {"ICD10_1998"}
+													}
+												}
+											}
+											ELEMENT[id41] matches {	-- EXAMINATION
+												value matches {
+													SIMPLE_TEXT[id43] occurrences matches {1} matches {	-- EXAMINATION_VALUE
+														originalText matches {/.*/}
+													}
+												}
+											}
+											ELEMENT[id382] occurrences matches {1} matches {	-- DOCTOR_CONCLUSION
+												value matches {
+													SIMPLE_TEXT[id383] occurrences matches {1} matches {	-- DOCTOR_CONCLUSION_VALUE
+														originalText matches {/.*/}
+														charset matches {
+															CS[id489] occurrences matches {0..1} matches {
+																codeValue matches {"UTF-16"}
+																codingSchemeName matches {"IANA::CHARACTER_SET"}
+															}
+														}
+														language matches {
+															CS[id490] occurrences matches {0..1} matches {
+																codeValue matches {"en"}
+																codingSchemeName matches {"ISO_639-1"}
+															}
+															CS[id491] occurrences matches {0..1} matches {
+																codeValue matches {"bg"}
+																codingSchemeName matches {"ISO_639-1"}
+															}
+														}
+													}
+												}
+											}
+										}
+										structure_type matches {
+											CS[id294] occurrences matches {1} matches {
+												codeValue matches {"STRC01"}
+												codingSchemeName matches {"CEN/TC251/EN13606-3:STRUCTURE_TYPE"}
+											}
+										}
+									}
+								}
+							}
+							ENTRY[id123] matches {	-- PRELIMINARY_OBLIGATORY_EXAM
+								items cardinality matches {0..*; unordered; unique} matches {
+									CLUSTER[id403] occurrences matches {1} matches {	-- COMMISSION
+										parts cardinality matches {0..*; ordered; unique} matches {
+											ELEMENT[id405] occurrences matches {1} matches {	-- ADDRESS
+												value matches {
+													SIMPLE_TEXT[id406] occurrences matches {1} matches {	-- ADDRESS_VALUE
+														originalText matches {/.*/}
+														charset matches {
+															CS[id188] occurrences matches {0..1} matches {
+																codeValue matches {"UTF-16"}
+																codingSchemeName matches {"IANA::CHARACTER_SET"}
+															}
+														}
+														language matches {
+															CS[id189] occurrences matches {0..1} matches {
+																codeValue matches {"bg"}
+																codingSchemeName matches {"ISO_639-1"}
+															}
+															CS[id190] occurrences matches {0..1} matches {
+																codeValue matches {"en"}
+																codingSchemeName matches {"ISO_639-1"}
+															}
+														}
+													}
+												}
+											}
+											ELEMENT[id413] occurrences matches {1} matches {	-- TITLE
+												value matches {
+													SIMPLE_TEXT[id414] occurrences matches {1} matches {	-- TITLE_VALUE
+														originalText matches {/.*/}
+														charset matches {
+															CS[id147] occurrences matches {0..1} matches {
+																codeValue matches {"UTF-16"}
+																codingSchemeName matches {"IANA::CHARACTER_SET"}
+															}
+														}
+														language matches {
+															CS[id148] occurrences matches {0..1} matches {
+																codeValue matches {"en"}
+																codingSchemeName matches {"ISO_639-1"}
+															}
+															CS[id153] occurrences matches {0..1} matches {
+																codeValue matches {"bg"}
+																codingSchemeName matches {"ISO_639-1"}
+															}
+														}
+													}
+												}
+											}
+											ELEMENT[id421] occurrences matches {1} matches {	-- DATE
+												value matches {
+													DATE[id422] occurrences matches {1} matches {	-- DATE_VALUE
+														date existence matches {1} matches {/[0-9]{4}-[0-9]{2}-[0-9]{2}/}
+													}
+												}
+											}
+											CLUSTER[id429] occurrences matches {1} matches {	-- CONCLUSION_CONCLUSION
+												parts cardinality matches {1..*; ordered; unique} matches {
+													ELEMENT[id431] occurrences matches {1} matches {	-- PROFESSION_OK
+														value matches {
+															SIMPLE_TEXT[id432] occurrences matches {1} matches {	-- PROFESSION_OK_VALUE
+																originalText matches {/.*/}
+																charset matches {
+																	CS[id53] occurrences matches {0..1} matches {
+																		codeValue matches {"UTF-16"}
+																		codingSchemeName matches {"IANA::CHARACTER_SET"}
+																	}
+																}
+																language matches {
+																	CS[id54] occurrences matches {0..1} matches {
+																		codeValue matches {"en"}
+																		codingSchemeName matches {"ISO_639-1"}
+																	}
+																	CS[id55] occurrences matches {0..1} matches {
+																		codeValue matches {"bg"}
+																		codingSchemeName matches {"ISO_639-1"}
+																	}
+																}
+															}
+														}
+													}
+													ELEMENT[id445] occurrences matches {1} matches {	-- WORKPLACE_OK
+														value matches {
+															SIMPLE_TEXT[id446] occurrences matches {1} matches {	-- WORKPLACE_OK_VALUE
+																originalText matches {/.*/}
+																charset matches {
+																	CS[id211] occurrences matches {0..1} matches {
+																		codeValue matches {"UTF-16"}
+																		codingSchemeName matches {"IANA::CHARACTER_SET"}
+																	}
+																}
+																language matches {
+																	CS[id230] occurrences matches {0..1} matches {
+																		codeValue matches {"bg"}
+																		codingSchemeName matches {"ISO_639-1"}
+																	}
+																	CS[id231] occurrences matches {0..1} matches {
+																		codeValue matches {"en"}
+																		codingSchemeName matches {"ISO_639-1"}
+																	}
+																}
+															}
+														}
+													}
+													CLUSTER[id235] matches {	-- CONDITIONS
+														parts cardinality matches {0..*; unordered; unique} matches {
+															ELEMENT[id240] occurrences matches {1..*} matches {	-- CONDITION
+																value matches {
+																	SIMPLE_TEXT[id258] occurrences matches {1} matches {	-- CONDITION_VALUE
+																		originalText matches {/.*/}
+																		charset matches {
+																			CS[id315] occurrences matches {0..1} matches {
+																				codeValue matches {"UTF-16"}
+																				codingSchemeName matches {"IANA::CHARACTER_SET"}
+																			}
+																		}
+																		language matches {
+																			CS[id316] occurrences matches {0..1} matches {
+																				codeValue matches {"en"}
+																				codingSchemeName matches {"ISO_639-1"}
+																			}
+																			CS[id327] occurrences matches {0..1} matches {
+																				codeValue matches {"bg"}
+																				codingSchemeName matches {"ISO_639-1"}
+																			}
+																		}
+																	}
+																}
+															}
+														}
+														structure_type matches {
+															CS[id239] occurrences matches {1} matches {
+																codeValue matches {"STRC01"}
+																codingSchemeName matches {"CEN/TC251/EN13606-3:STRUCTURE_TYPE"}
+															}
+														}
+													}
+													CLUSTER[id69] matches {	-- PROFESSION_EXCEPTIONS
+														parts cardinality matches {0..*; ordered; unique} matches {
+															ELEMENT[id71] occurrences matches {1..*} matches {	-- PROFESSION
+																value matches {
+																	SIMPLE_TEXT[id72] occurrences matches {0..1} matches {	-- PROFESSION_VALUE
+																		originalText matches {/.*/}
+																		charset matches {
+																			CS[id76] occurrences matches {0..1} matches {
+																				codeValue matches {"UTF-16"}
+																				codingSchemeName matches {"IANA::CHARACTER_SET"}
+																			}
+																		}
+																		language matches {
+																			CS[id77] occurrences matches {0..1} matches {
+																				codeValue matches {"en"}
+																				codingSchemeName matches {"ISO_639-1"}
+																			}
+																			CS[id78] occurrences matches {0..1} matches {
+																				codeValue matches {"bg"}
+																				codingSchemeName matches {"ISO_639-1"}
+																			}
+																		}
+																	}
+																}
+															}
+															ELEMENT[id79] occurrences matches {1..*} matches {	-- INDUSTRY
+																value matches {
+																	SIMPLE_TEXT[id80] occurrences matches {0..1} matches {	-- INDUSTRY_VALUE
+																		originalText matches {/.*/}
+																		charset matches {
+																			CS[id120] occurrences matches {0..1} matches {
+																				codeValue matches {"UTF-16"}
+																				codingSchemeName matches {"IANA::CHARACTER_SET"}
+																			}
+																		}
+																		language matches {
+																			CS[id121] occurrences matches {0..1} matches {
+																				codeValue matches {"en"}
+																				codingSchemeName matches {"ISO_639-1"}
+																			}
+																			CS[id122] occurrences matches {0..1} matches {
+																				codeValue matches {"bg"}
+																				codingSchemeName matches {"ISO_639-1"}
+																			}
+																		}
+																	}
+																}
+															}
+														}
+														structure_type matches {
+															CS[id70] occurrences matches {1} matches {
+																codeValue matches {"STRC01"}
+																codingSchemeName matches {"CEN/TC251/EN13606-3:STRUCTURE_TYPE"}
+															}
+														}
+													}
+												}
+												structure_type matches {
+													CS[id430] occurrences matches {1} matches {
+														codeValue matches {"STRC01"}
+														codingSchemeName matches {"CEN/TC251/EN13606-3:STRUCTURE_TYPE"}
+													}
+												}
+											}
+										}
+										structure_type matches {
+											CS[id404] occurrences matches {1} matches {	-- 
+												codeValue matches {"STRC01"}
+												codingSchemeName matches {"CEN/TC251/EN13606-3:STRUCTURE_TYPE"}
+											}
+										}
+									}
+								}
+							}
+							ENTRY[id513] matches {	-- PERIODIC_MEDICAL_EXAMS
+								items cardinality matches {0..*; ordered; unique} matches {
+									ELEMENT[id514] occurrences matches {1} matches {	-- EXAM_WORKPLACE
+										value matches {
+											SIMPLE_TEXT[id520] occurrences matches {1} matches {	-- EXAM_WORKPLACE_VALUE
+												originalText matches {/.*/}
+											}
+										}
+									}
+									ELEMENT[id527] occurrences matches {1} matches {	-- EXAM_FOR_PROFESSION
+										value matches {
+											SIMPLE_TEXT[id528] occurrences matches {1} matches {	-- EXAM_FOR_PROFESSION_VALUE
+												originalText matches {/.*/}
+												charset matches {
+													CS[id557] occurrences matches {0..1} matches {
+														codeValue matches {"UTF-16"}
+														codingSchemeName matches {"IANA::CHARACTER_SET"}
+													}
+												}
+												language matches {
+													CS[id558] occurrences matches {0..1} matches {
+														codeValue matches {"en"}
+														codingSchemeName matches {"ISO_639-1"}
+													}
+													CS[id559] occurrences matches {0..1} matches {
+														codeValue matches {"bg"}
+														codingSchemeName matches {"ISO_639-1"}
+													}
+												}
+											}
+										}
+									}
+									ELEMENT[id553] occurrences matches {1} matches {	-- EXAM_DATE
+										value matches {
+											DATE[id560] occurrences matches {1} matches {	-- EXAM_DATE_VALUE
+												date existence matches {1} matches {/[0-9]{4}-[0-9]{2}-[0-9]{2}/}
+											}
+										}
+									}
+									ELEMENT[id561] occurrences matches {1} matches {	-- EXAM_AUTHORITY
+										value matches {
+											SIMPLE_TEXT[id562] occurrences matches {1} matches {	-- EXAM_AUTHORITY_VALUE
+												originalText matches {/.*/}
+											}
+										}
+									}
+									ELEMENT[id563] occurrences matches {1} matches {	-- DOCTOR_SPECIALTY
+										value matches {
+											SIMPLE_TEXT[id564] occurrences matches {1} matches {	-- DOCTOR_SPECIALTY_VALUE
+												originalText matches {/.*/}
+												charset matches {
+													CS[id574] occurrences matches {0..1} matches {
+														codeValue matches {"UTF-16"}
+														codingSchemeName matches {"IANA::CHARACTER_SET"}
+													}
+												}
+												language matches {
+													CS[id575] occurrences matches {0..1} matches {
+														codeValue matches {"en"}
+														codingSchemeName matches {"ISO_639-1"}
+													}
+													CS[id576] occurrences matches {0..1} matches {
+														codeValue matches {"bg"}
+														codingSchemeName matches {"ISO_639-1"}
+													}
+												}
+											}
+										}
+									}
+									ELEMENT[id577] occurrences matches {1} matches {	-- EXAM_DESCRIPTION
+										value matches {
+											SIMPLE_TEXT[id578] occurrences matches {1} matches {	-- EXAM_DESCRIPTION_VALUE
+												originalText matches {/.*/}
+												charset matches {
+													CS[id582] occurrences matches {0..1} matches {
+														codeValue matches {"UTF-16"}
+														codingSchemeName matches {"IANA::CHARACTER_SET"}
+													}
+												}
+												language matches {
+													CS[id583] occurrences matches {0..1} matches {
+														codeValue matches {"en"}
+														codingSchemeName matches {"ISO_639-1"}
+													}
+													CS[id584] occurrences matches {0..1} matches {
+														codeValue matches {"bg"}
+														codingSchemeName matches {"ISO_639-1"}
+													}
+												}
+											}
+										}
+									}
+									CLUSTER[id614] matches {	-- BIOLOGICAL_MONITORING
+										parts cardinality matches {0..*; unordered; unique} matches {
+											ELEMENT[id615] occurrences matches {1} matches {	-- AGENT
+												value matches {
+													CV[id616] occurrences matches {1} matches {	-- AGENT_VALUE
+														codeValue matches {/[0-9]{2,7}-[0-9]{2}-[0-9]/}
+														codingSchemeName matches {"CAS"}
+													}
+												}
+											}
+											ELEMENT[id617] occurrences matches {1} matches {	-- SPECIMEN
+												value matches {
+													SIMPLE_TEXT[id618] occurrences matches {1} matches {	-- SPECIMEN_VALUE
+														originalText matches {"кръв", "урина", "blood", "urine"}
+													}
+												}
+											}
+											ELEMENT[id619] occurrences matches {1} matches {	-- RESULT
+												value matches {
+													PQ[id620] occurrences matches {1} matches {	-- RESULT_VALUE
+														units existence matches {1} matches {
+															CS[id621] occurrences matches {1} matches {
+																codeValue matches {"ug/dL", "umol/L"}
+																codingSchemeName matches {"UCUM"}
+															}
+														}
+														value existence matches {1} matches {|>=0.0|}
+													}
+												}
+											}
+											ELEMENT[id622] occurrences matches {0..1} matches {	-- REFERENCE_RANGE
+												value matches {
+													IVLPQ[id623] occurrences matches {1} matches {	-- REFERENCE_RANGE_VALUE
+														low matches {
+															PQ[id624] occurrences matches {0..1} matches {
+																units existence matches {1} matches {
+																	CS[id625] occurrences matches {1} matches {
+																		codeValue matches {"ug/dL", "umol/L"}
+																		codingSchemeName matches {"UCUM"}
+																	}
+																}
+																value existence matches {1} 
+															}
+														}
+														high matches {
+															PQ[id626] occurrences matches {0..1} matches {
+																units existence matches {1} matches {
+																	CS[id627] occurrences matches {1} matches {
+																		codeValue matches {"ug/dL", "umol/L"}
+																		codingSchemeName matches {"UCUM"}
+																	}
+																}
+																value existence matches {1} 
+															}
+														}
+														lowClosed matches {True, False}
+														highClosed matches {True, False}
+													}
+												}
+											}
+										}
+										structure_type matches {
+											CS[id628] occurrences matches {1} matches {
+												codeValue matches {"STRC01"}
+												codingSchemeName matches {"CEN/TC251/EN13606-3:STRUCTURE_TYPE"}
+											}
+										}
+									}
+									CLUSTER[id585] occurrences matches {1} matches {	-- CONCLUSION
+										parts cardinality matches {0..*; ordered; unique} matches {
+											ELEMENT[id587] occurrences matches {1} matches {	-- CLINICALLY_FIT
+												value matches {
+													SIMPLE_TEXT[id588] occurrences matches {1} matches {	-- CLINICALLY_FIT_VALUE
+														originalText matches {"0", "1"; "0"}
+													}
+												}
+											}
+											CLUSTER[id590] occurrences matches {0..1} matches {	-- ILLNESSES
+												parts cardinality matches {0..*; ordered; unique} matches {
+													ELEMENT[id592] occurrences matches {1..*} matches {	-- ILLNESS
+														value matches {
+															CV[id593] occurrences matches {1} matches {	-- ILLNESS_VALUE
+																codeValue matches {/.*/}
+																codingSchemeName matches {"ICD10_1998"}
+															}
+														}
+													}
+												}
+												structure_type matches {
+													CS[id591] occurrences matches {1} matches {
+														codeValue matches {"STRC01"}
+														codingSchemeName matches {"CEN/TC251/EN13606-3:STRUCTURE_TYPE"}
+													}
+												}
+											}
+											ELEMENT[id594] occurrences matches {1} matches {	-- DISPENSARIZATION_YESNO
+												value matches {
+													SIMPLE_TEXT[id595] occurrences matches {1} matches {	-- DISPENSARIZATION_YESNO_VALUE
+														originalText matches {"0", "1"; "0"}
+													}
+												}
+											}
+											ELEMENT[id596] occurrences matches {1} matches {	-- HOSPITALIZATION_YESNO
+												value matches {
+													SIMPLE_TEXT[id597] occurrences matches {1} matches {	-- HOSPITALIZATION_YESNO_VALUE
+														originalText matches {"0", "1"; "0"}
+													}
+												}
+											}
+											ELEMENT[id598] occurrences matches {1} matches {	-- NEEDS_EMPLOYMENT
+												value matches {
+													SIMPLE_TEXT[id599] occurrences matches {1} matches {	-- NEEDS_EMPLOYMENT_VALUE
+														originalText matches {"0", "1", "2"; "0"}
+													}
+												}
+											}
+										}
+										structure_type matches {
+											CS[id586] occurrences matches {1} matches {
+												codeValue matches {"STRC01"}
+												codingSchemeName matches {"CEN/TC251/EN13606-3:STRUCTURE_TYPE"}
+											}
+										}
+									}
+								}
+							}
+							ENTRY[id124] matches {	-- PERIODIC_OBLIGATORY_EXAM
+								items cardinality matches {0..*; ordered; unique} matches {
+									CLUSTER[id175] matches {	-- COMMISSION
+										parts cardinality matches {0..*; ordered; unique} matches {
+											ELEMENT[id177] occurrences matches {1} matches {	-- ADDRESS
+												value matches {
+													SIMPLE_TEXT[id184] occurrences matches {1} matches {	-- ADDRESS_VALUE
+														originalText matches {/.*/}
+													}
+												}
+											}
+											ELEMENT[id191] occurrences matches {1} matches {	-- TITLE
+												value matches {
+													SIMPLE_TEXT[id192] occurrences matches {1} matches {	-- TITLE_VALUE
+														originalText matches {/.*/}
+													}
+												}
+											}
+											ELEMENT[id193] occurrences matches {1} matches {	-- DATE
+												value matches {
+													DATE[id194] occurrences matches {1} matches {	-- DATE
+														date existence matches {1} matches {/[0-9]{4}-[0-9]{2}-[0-9]{2}/}
+													}
+												}
+											}
+											CLUSTER[id600] occurrences matches {1} matches {	-- COMMISSION_CONCLUSION
+												parts cardinality matches {0..*; ordered; unique} matches {
+													ELEMENT[id602] occurrences matches {1} matches {	-- PROFESSION_OK
+														value matches {
+															SIMPLE_TEXT[id603] occurrences matches {1} matches {	-- PROFESSION_OK_VALUE
+																originalText matches {"0", "1"; "0"}
+															}
+														}
+													}
+													ELEMENT[id195] occurrences matches {1} matches {	-- WORKPLACE_OK
+														value matches {
+															SIMPLE_TEXT[id196] occurrences matches {1} matches {	-- WORKPLACE_OK_VALUE
+																originalText matches {/.*/}
+															}
+														}
+													}
+													CLUSTER[id605] matches {	-- CONDITIONS
+														parts cardinality matches {0..*; ordered; unique} matches {
+															ELEMENT[id607] occurrences matches {1..*} matches {	-- CONDITION
+																value matches {
+																	SIMPLE_TEXT[id608] occurrences matches {1} matches {	-- CONDITION_VALUE
+																		originalText matches {/.*/}
+																		charset matches {
+																			CS[id290] occurrences matches {0..1} matches {
+																				codeValue matches {"UTF-16"}
+																				codingSchemeName matches {"IANA::CHARACTER_SET"}
+																			}
+																		}
+																		language matches {
+																			CS[id297] occurrences matches {0..1} matches {
+																				codeValue matches {"en"}
+																				codingSchemeName matches {"ISO_639-1"}
+																			}
+																			CS[id305] occurrences matches {0..1} matches {
+																				codeValue matches {"bg"}
+																				codingSchemeName matches {"ISO_639-1"}
+																			}
+																		}
+																	}
+																}
+															}
+														}
+														structure_type matches {
+															CS[id606] occurrences matches {1} matches {
+																codeValue matches {"STRC01"}
+																codingSchemeName matches {"CEN/TC251/EN13606-3:STRUCTURE_TYPE"}
+															}
+														}
+													}
+													CLUSTER[id2] matches {	-- PROFESSION_EXCEPTIONS
+														parts cardinality matches {0..*; ordered; unique} matches {
+															ELEMENT[id11] occurrences matches {1..*} matches {	-- PROFESSION
+																value matches {
+																	SIMPLE_TEXT[id34] occurrences matches {0..1} matches {	-- PROFESSION_VALUE
+																		originalText matches {/.*/}
+																		charset matches {
+																			CS[id73] occurrences matches {0..1} matches {
+																				codeValue matches {"UTF-16"}
+																				codingSchemeName matches {"IANA::CHARACTER_SET"}
+																			}
+																		}
+																		language matches {
+																			CS[id74] occurrences matches {0..1} matches {
+																				codeValue matches {"en"}
+																				codingSchemeName matches {"ISO_639-1"}
+																			}
+																			CS[id75] occurrences matches {0..1} matches {
+																				codeValue matches {"bg"}
+																				codingSchemeName matches {"ISO_639-1"}
+																			}
+																		}
+																	}
+																}
+															}
+															ELEMENT[id33] occurrences matches {1..*} matches {	-- INDUSTRY_TITLE
+																value matches {
+																	SIMPLE_TEXT[id42] occurrences matches {0..1} matches {	-- INDUSTRY_TITLE_VALUE
+																		originalText matches {/.*/}
+																		charset matches {
+																			CS[id87] occurrences matches {0..1} matches {
+																				codeValue matches {"UTF-16"}
+																				codingSchemeName matches {"IANA::CHARACTER_SET"}
+																			}
+																		}
+																		language matches {
+																			CS[id88] occurrences matches {0..1} matches {
+																				codeValue matches {"bg"}
+																				codingSchemeName matches {"ISO_639-1"}
+																			}
+																			CS[id89] occurrences matches {0..1} matches {
+																				codeValue matches {"en"}
+																				codingSchemeName matches {"ISO_639-1"}
+																			}
+																		}
+																	}
+																}
+															}
+														}
+														structure_type matches {
+															CS[id10] occurrences matches {1} matches {
+																codeValue matches {"STRC01"}
+																codingSchemeName matches {"CEN/TC251/EN13606-3:STRUCTURE_TYPE"}
+															}
+														}
+													}
+												}
+												structure_type matches {
+													CS[id601] occurrences matches {1} matches {
+														codeValue matches {"STRC01"}
+														codingSchemeName matches {"CEN/TC251/EN13606-3:STRUCTURE_TYPE"}
+													}
+												}
+											}
+										}
+										structure_type matches {
+											CS[id176] occurrences matches {1} matches {
+												codeValue matches {"STRC01"}
+												codingSchemeName matches {"CEN/TC251/EN13606-3:STRUCTURE_TYPE"}
+											}
+										}
+									}
+								}
+							}
+							ENTRY[id332] matches {	-- CONCLUSION
+								items cardinality matches {0..*; ordered; unique} matches {
+									CLUSTER[id333] matches {	-- COMMISSION
+										parts cardinality matches {0..*; ordered; unique} matches {
+											ELEMENT[id335] occurrences matches {1} matches {	-- ADDRESS
+												value matches {
+													SIMPLE_TEXT[id336] occurrences matches {1} matches {	-- ADDRESS_VALUE
+														originalText matches {/.*/}
+													}
+												}
+											}
+											ELEMENT[id337] occurrences matches {1} matches {	-- TITLE
+												value matches {
+													SIMPLE_TEXT[id338] occurrences matches {1} matches {	-- TITLE_VALUE
+														originalText matches {/.*/}
+													}
+												}
+											}
+											ELEMENT[id339] occurrences matches {1} matches {	-- DATE
+												value matches {
+													DATE[id340] occurrences matches {1} matches {	-- DATE_VALUE
+														date existence matches {1} matches {/[0-9]{4}-[0-9]{2}-[0-9]{2}/}
+													}
+												}
+											}
+											ELEMENT[id341] occurrences matches {0..1} matches {	-- POSITIVE_CONC
+												value matches {
+													SIMPLE_TEXT[id342] occurrences matches {0..1} matches {	-- POSITIVE_VALUE
+														originalText matches {/.*/}
+													}
+												}
+											}
+											ELEMENT[id343] occurrences matches {0..1} matches {	-- NEGATIVE_CONC
+												value matches {
+													SIMPLE_TEXT[id348] occurrences matches {1} matches {	-- NEGATIVE_VALUE
+														originalText matches {"1", "2", "0"; "0"}
+													}
+												}
+											}
+										}
+										structure_type matches {
+											CS[id334] occurrences matches {1} matches {
+												codeValue matches {"STRC01"}
+												codingSchemeName matches {"CEN/TC251/EN13606-3:STRUCTURE_TYPE"}
+											}
+										}
+									}
+								}
+							}
+							ENTRY[id349] matches {	-- INDIVIDUAL_EXAMS
+								items cardinality matches {0..*; ordered; unique} matches {
+									CLUSTER[id350] matches {	-- EXAM_DATA
+										parts cardinality matches {0..*; ordered; unique} matches {
+											ELEMENT[id352] occurrences matches {1} matches {	-- OFFICE_TITLE
+												value matches {
+													SIMPLE_TEXT[id353] occurrences matches {1} matches {	-- TITLE_VALUE
+														originalText matches {/.*/}
+														charset matches {
+															CS[id357] occurrences matches {0..1} matches {
+																codeValue matches {"UTF-16"}
+																codingSchemeName matches {"IANA::CHARACTER_SET"}
+															}
+														}
+														language matches {
+															CS[id358] occurrences matches {0..1} matches {
+																codeValue matches {"bg"}
+																codingSchemeName matches {"ISO_639-1"}
+															}
+															CS[id359] occurrences matches {0..1} matches {
+																codeValue matches {"en"}
+																codingSchemeName matches {"ISO_639-1"}
+															}
+														}
+													}
+												}
+											}
+											ELEMENT[id363] occurrences matches {1} matches {	-- OFFICE_ADDRESS
+												value matches {
+													SIMPLE_TEXT[id364] occurrences matches {1} matches {	-- ADDRESS_VALUE
+														originalText matches {/.*/}
+														charset matches {
+															CS[id372] occurrences matches {0..1} matches {
+																codeValue matches {"UTF-16"}
+																codingSchemeName matches {"IANA::CHARACTER_SET"}
+															}
+														}
+														language matches {
+															CS[id373] occurrences matches {0..1} matches {
+																codeValue matches {"bg"}
+																codingSchemeName matches {"ISO_639-1"}
+															}
+															CS[id374] occurrences matches {0..1} matches {
+																codeValue matches {"en"}
+																codingSchemeName matches {"ISO_639-1"}
+															}
+														}
+													}
+												}
+											}
+											ELEMENT[id375] occurrences matches {1} matches {	-- OFFICE_SERVES
+												value matches {
+													SIMPLE_TEXT[id376] occurrences matches {1} matches {	-- SERVES_VALUE
+														originalText matches {/.*/}
+														charset matches {
+															CS[id397] occurrences matches {0..1} matches {
+																codeValue matches {"UTF-16"}
+																codingSchemeName matches {"IANA::CHARACTER_SET"}
+															}
+														}
+														language matches {
+															CS[id398] occurrences matches {0..1} matches {
+																codeValue matches {"bg"}
+																codingSchemeName matches {"ISO_639-1"}
+															}
+															CS[id399] occurrences matches {0..1} matches {
+																codeValue matches {"en"}
+																codingSchemeName matches {"ISO_639-1"}
+															}
+														}
+													}
+												}
+											}
+											ELEMENT[id400] occurrences matches {1} matches {	-- VISIT_DATE
+												value matches {
+													DATE[id401] occurrences matches {1} matches {	-- DATE_VALUE
+														date existence matches {1} matches {/[0-9]{4}-[0-9]{2}-[0-9]{2}/}
+													}
+												}
+											}
+											ELEMENT[id402] occurrences matches {1} matches {	-- VISIT_DESC
+												value matches {
+													SIMPLE_TEXT[id407] occurrences matches {1} matches {	-- VISIT_DESC_VALUE
+														originalText matches {/.*/}
+													}
+												}
+											}
+											ELEMENT[id408] occurrences matches {1} matches {	-- ACTION_DESC
+												value matches {
+													SIMPLE_TEXT[id409] occurrences matches {1} matches {	-- ACTION_VALUE
+														originalText matches {/.*/}
+														charset matches {
+															CS[id418] occurrences matches {0..1} matches {
+																codeValue matches {"UTF-16"}
+																codingSchemeName matches {"IANA::CHARACTER_SET"}
+															}
+														}
+														language matches {
+															CS[id419] occurrences matches {0..1} matches {
+																codeValue matches {"bg"}
+																codingSchemeName matches {"ISO_639-1"}
+															}
+															CS[id420] occurrences matches {0..1} matches {
+																codeValue matches {"en"}
+																codingSchemeName matches {"ISO_639-1"}
+															}
+														}
+													}
+												}
+											}
+											ELEMENT[id423] occurrences matches {1} matches {	-- OTHER_COMMENTS
+												value matches {
+													SIMPLE_TEXT[id424] occurrences matches {1} matches {	-- OTHERS_VALUE
+														originalText matches {/.*/}
+													}
+												}
+											}
+										}
+										structure_type matches {
+											CS[id351] occurrences matches {1} matches {
+												codeValue matches {"STRC01"}
+												codingSchemeName matches {"CEN/TC251/EN13606-3:STRUCTURE_TYPE"}
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+terminology
+	term_definitions = <
+		["en"] = <
+			["id1"] = <
+				text = <"OccupationalHealthAssessmentSummary">
+				description = <"EmployeeMedicalSummary">
+			>
+			["id3"] = <
+				text = <"PERSONAL DATA">
+				description = <"PERSONAL DATA OF THE EMPLOYEE">
+				comment = <"I. Паспортна част">
+			>
+			["id4"] = <
+				text = <"FIRST NAME">
+				description = <"FIRST NAME of employee">
+			>
+			["id5"] = <
+				text = <"MIDDLE NAME">
+				description = <"MIDDLE NAME of employee">
+			>
+			["id6"] = <
+				text = <"FAMILY NAME">
+				description = <"FAMILY NAME of employee">
+			>
+			["id7"] = <
+				text = <"FIRST_NAME_VALUE">
+				description = <"">
+				comment = <"SIMPLE_TEXT">
+			>
+			["id8"] = <
+				text = <"MIDDLE_NAME_VALUE">
+				description = <"">
+				comment = <"SIMPLE_TEXT">
+			>
+			["id9"] = <
+				text = <"FAMILY_NAME_VALUE">
+				description = <"">
+				comment = <"SIMPLE_TEXT">
+			>
+			["id16"] = <
+				text = <"EGN">
+				description = <"Unique employee ID">
+			>
+			["id19"] = <
+				text = <"EGN_VALUE">
+				description = <"The 10 digits of EGN">
+				comment = <"SIMPLE_TEXT (10 digits)">
+			>
+			["id67"] = <
+				text = <"EMPLOYMENT_SECTION">
+				description = <"Structured data about the medical status of a single EMPLOYMENT">
+			>
+			["id93"] = <
+				text = <"LABOR_EXEMPTIONS">
+				description = <"3. Трудоустрояване по данни на работещия и/или работодателя:
+Диагноза, продължителност, място на трудоустрояване (предприятие, цех/отдел/сектор, длъжност).
+">
+				comment = <"CLUSTER">
+			>
+			["id95"] = <
+				text = <"EXEMPTION_DIAGNOSIS">
+				description = <"Diagnosis, reason for exemption">
+			>
+			["id96"] = <
+				text = <"PERMANENT_ADDRESS">
+				description = <"PERMANENT_ADDRESS_OF_EMPLOYEE">
+				comment = <"CLUSTER">
+			>
+			["id97"] = <
+				text = <"EXEMPTION_DIAGNOSIS_VALUE">
+				description = <"Diagnosis allowing labor exemption">
+				comment = <"CV">
+			>
+			["id98"] = <
+				text = <"WORKPLACE_RELOCATION">
+				description = <"Change of original workplace due to Labor exemption. Description
+място на трудоустрояване. 
+Име на предприятие, цех/отдел/сектор">
+			>
+			["id101"] = <
+				text = <"WORKPLACE_RELOCATION_VALUE">
+				description = <"Description of place for workplace relocation due to Labor exemption">
+				comment = <"SIMPLE_TEXT">
+			>
+			["id102"] = <
+				text = <"EXEMPTION_DURATION">
+				description = <"Duration for labor exemption">
+				comment = <"CLUSTER">
+			>
+			["id104"] = <
+				text = <"START_DATE">
+				description = <"START_DATE of exemption">
+			>
+			["id105"] = <
+				text = <"START_DATE_VALUE">
+				description = <"">
+			>
+			["id106"] = <
+				text = <"END_DATE">
+				description = <"">
+			>
+			["id107"] = <
+				text = <"END_DATE_VALUE">
+				description = <"">
+			>
+			["id108"] = <
+				text = <"DISTRICT">
+				description = <"OBLAST(DISTRICT)">
+			>
+			["id109"] = <
+				text = <"EXEMPTION_PROFESSION">
+				description = <"Duty at the relocated workplace">
+			>
+			["id110"] = <
+				text = <"EXEMPTION_PROFESSION_VALUE">
+				description = <"Job position at relocated job place">
+				comment = <" SIMPLE_TEXT">
+			>
+			["id113"] = <
+				text = <"DISTRICT_VALUE">
+				description = <"OBLAST ">
+				comment = <"SIMPLE_TEXT">
+			>
+			["id128"] = <
+				text = <"MUNICIPALITY">
+				description = <"MUNICIPALITY (OBSTINA) ">
+			>
+			["id131"] = <
+				text = <"MUNICIPALITY_VALUE">
+				description = <"">
+				comment = <"SIMPLE_TEXT">
+			>
+			["id138"] = <
+				text = <"PERMANENT_WORK_DISABILITY">
+				description = <"4. Трайно намалена работоспособност по данни на работещия и/или работодателя: № на експертното решение на ТЕЛК/НЕЛК и диагноза
+">
+				comment = <"CLUSTER">
+			>
+			["id140"] = <
+				text = <"NUMBER_DOCUMENT_DISABILITY">
+				description = <"Number of document for disability
+№ на експертното решение на ТЕЛК/НЕЛК ">
+			>
+			["id141"] = <
+				text = <"NUMBER_DOCUMENT_DISABILITY_VALUE">
+				description = <"The number of the document for disability">
+				comment = <"SIMPLE_TEXT ">
+			>
+			["id142"] = <
+				text = <"DISABILITY_REASON_DIAGNOSIS">
+				description = <"The diagnosis reason for disability">
+			>
+			["id143"] = <
+				text = <"DISABILITY_REASON_DIAGNOSIS_VALUE">
+				description = <"SNOMED_CT code for diagnosis">
+				comment = <"CV">
+			>
+			["id144"] = <
+				text = <"DISABILITY_LEVEL">
+				description = <"Percentage of lost disability">
+			>
+			["id145"] = <
+				text = <"DISABILITY_LEVEL_LEVEL">
+				description = <"">
+				comment = <"SIMPLE_TEXT">
+			>
+			["id152"] = <
+				text = <"WORKPLACE">
+				description = <"Conditions at workplace
+IV. Условия на труд  ">
+			>
+			["id156"] = <
+				text = <"WORKPLACE_ACTIVITY_DESCRIPTION">
+				description = <"Short description of workplace activity for the Employee profession(see EMPLOYMENT data for PROFESSION)
+1.3.1. Кратко описание на извършваната дейност:">
+			>
+			["id157"] = <
+				text = <"WORKPLACE_ACTIVITY_DESCRIPTION_VALUE">
+				description = <"">
+				comment = <" SIMPLE_TEXT">
+			>
+			["id170"] = <
+				text = <"WORKPLACE_FACTORS">
+				description = <"1.3.2. Фактори на работната среда и трудовия процес">
+				comment = <"CLUSTER">
+			>
+			["id172"] = <
+				text = <"WORKPLACE_DESCRIPTION">
+				description = <"1.2. Работно място ">
+				comment = <"1.2. Работно място ">
+			>
+			["id173"] = <
+				text = <"WORKPLACE_DESCRIPTION_VALUE">
+				description = <"">
+				comment = <" SIMPLE_TEXT">
+			>
+			["id201"] = <
+				text = <"MICROCLIMATE">
+				description = <"1.3.2.1. Микроклимат">
+			>
+			["id202"] = <
+				text = <"CITY_TOWN">
+				description = <"City or Town of living">
+			>
+			["id204"] = <
+				text = <"TEMPERATURE">
+				description = <"1.3.2.1.1. температура">
+			>
+			["id205"] = <
+				text = <"CITY_TOWN_VALUE">
+				description = <"">
+				comment = <"SIMPLE_TEXT">
+			>
+			["id206"] = <
+				text = <"HUMIDITY">
+				description = <"1.3.2.1.2. относителна влажност; ">
+			>
+			["id207"] = <
+				text = <"WIND_SPEED">
+				description = <"1.3.2.1.3. скорост на движение на въздуха">
+			>
+			["id208"] = <
+				text = <"LIGHTING">
+				description = <"1.3.2.2. Осветление 
+TS EN  12 464">
+			>
+			["id212"] = <
+				text = <"NOISE">
+				description = <"1.3.2.3. Шум">
+			>
+			["id213"] = <
+				text = <"VIBRATIONS">
+				description = <"1.3.2.4. Вибрации
+Hand-arm vibration exposure (HAV), besides being a known contributing factor to carpal tunnel syndrome and other ergonomic-related injuries, causes direct injury to the fingers and hand, affecting feeling, dexterity, and grip. These injuries are debilitating and compensable. Whole-body vibration (WBV) is a consideration when dealing with higher than expected levels of low back pain and injury in the workforce and is one of the most pervasive causes of lost time and production output, according to the Journal of the American Medical Association.
+https://ohsonline.com/Articles/2015/02/02/Vibration-Hazards.aspx
+If the levels of vibration are above the \\\\\"action level\\\\\" of 2.5 m/s2 (meters per second per second, a measure of acceleration) for HAV or above .5 m/s2 for WBV, and the expected duration of exposure is close to a full work shift, then it is recommended that an exposure model be constructed by taking the average time on task per day with that tool and computing the expected vibration \\\\\"dose\\\\\" contribution (sometimes called \\\\\"exposure points\\\\\") for that task.">
+			>
+			["id214"] = <
+				text = <"STREET_BLVD_NUM">
+				description = <"">
+			>
+			["id216"] = <
+				text = <"COMMON_VIBRATIONS">
+				description = <"1.3.2.4.1. общи
+Code 2201
+Critical
+above .5 m/s2 for WBV">
+			>
+			["id217"] = <
+				text = <"STREET_BLVD_NUM_VALUE">
+				description = <"">
+				comment = <"SIMPLE_TEXT">
+			>
+			["id218"] = <
+				text = <"LOCAL_VIBRATIONS">
+				description = <"1.3.2.4.2. локални 
+Critical
+ 2.5 m/s2 (meters per second per second, a measure of acceleration) for HAV">
+			>
+			["id219"] = <
+				text = <"IONIZING_RADIATION">
+				description = <"1.3.2.6. Йонизиращи лъчения">
+			>
+			["id220"] = <
+				text = <"GENERAL_PRACTITIONER">
+				description = <"GENERAL_PRACTITIONER of Employee">
+				comment = <"CLUSTER">
+			>
+			["id221"] = <
+				text = <"NONIONIZING_RADIATION">
+				description = <"1.3.2.5. Нейонизиращи лъчения">
+			>
+			["id222"] = <
+				text = <"DUST_TYPE">
+				description = <"1.3.2.7. Прах - вид">
+			>
+			["id224"] = <
+				text = <"GP_NAMES">
+				description = <"">
+			>
+			["id225"] = <
+				text = <"GP_NAMES_VALUE">
+				description = <"">
+				comment = <"SIMPLE_TEXT">
+			>
+			["id226"] = <
+				text = <"GP_PRACTICE_ADDRESS">
+				description = <"">
+			>
+			["id227"] = <
+				text = <"GP_PRACTICE_ADDRESS_VALUE">
+				description = <"The address of the GP practice">
+				comment = <"SIMPLE_TEXT">
+			>
+			["id228"] = <
+				text = <"GP_PHONE">
+				description = <"Phone to contact GP">
+			>
+			["id229"] = <
+				text = <"GP_PHONE_VALUE">
+				description = <"">
+				comment = <"SIMPLE_TEXT">
+			>
+			["id232"] = <
+				text = <"CHEMICAL_AGENTS">
+				description = <"1.3.2.8. Химични агенти - вкл сложен състав">
+				comment = <"CLUSTER">
+			>
+			["id234"] = <
+				text = <"CHEMICAL_AGENT">
+				description = <"Type of chemical agent">
+			>
+			["id236"] = <
+				text = <"BIOLOGICAL_AGENTS">
+				description = <"1.3.2.9. Биологични агенти">
+				comment = <"CLUSTER">
+			>
+			["id238"] = <
+				text = <"BIO_CODE">
+				description = <"Type of Biological agent">
+			>
+			["id242"] = <
+				text = <"WORK_POSTURE">
+				description = <"1.3.2.10. Работна поза
+Static posture- the body and its segments are aligned and maintained in certain positions. Examples include standing, sitting, lying, and kneeling.
+Dynamic posture- the body or its segments are moving—walking, running, jumping, throwing, and lifting">
+			>
+			["id243"] = <
+				text = <"MANUAL_HEAVYLOAD_LIFTING">
+				description = <"1.3.2.11. Ръчна работа с тежести">
+			>
+			["id244"] = <
+				text = <"MONOTONOUS_WORK_ACTIVITY">
+				description = <"1.3.2.12. Двигателна монотонна работа">
+			>
+			["id246"] = <
+				text = <"NEURO_PSY_TENSION">
+				description = <"1.3.2.13. Нервно-психично напрежение">
+			>
+			["id247"] = <
+				text = <"WORK_ACTIVITY_ORGANIZATION">
+				description = <"">
+			>
+			["id249"] = <
+				text = <"OPERATION_MODE">
+				description = <"1.3.2.14.1. режим на работа;">
+			>
+			["id250"] = <
+				text = <"WORKTIME_DURATION">
+				description = <"1.3.2.14.2. продължителност на работното време;">
+			>
+			["id251"] = <
+				text = <"PHYSIOLOGICAL_MODE_REST">
+				description = <"1.3.2.14.3. физиологични режими на труд и почивка.">
+			>
+			["id252"] = <
+				text = <"OTHER_FACTORS">
+				description = <"1.3.2.15. Други">
+			>
+			["id253"] = <
+				text = <"OTHER_FACTORS_VALUE">
+				description = <"">
+				comment = <"SIMPLE_TEXT">
+			>
+			["id266"] = <
+				text = <"EMPLOYMENT_HISTORY">
+				description = <"Summary of medical status evaluations during employment
+">
+				comment = <"II. Професионален маршрут
+Data about each one employment is in a separate ENTRY of this SECTION">
+			>
+			["id267"] = <
+				text = <"EMPLOYMENT_DATA">
+				description = <"II. A General description of an employment
+Общо описание на  конкретното работно място">
+				comment = <"General data about a given EMPLOYMENT">
+			>
+			["id268"] = <
+				text = <"EMPLOYER">
+				description = <"Title of company, organization, business">
+			>
+			["id269"] = <
+				text = <"EMPLOYMENT_DURATION">
+				description = <"Duration of employment">
+				comment = <"Collects start$end date of employment">
+			>
+			["id271"] = <
+				text = <"START_EMPLOYMENT">
+				description = <"">
+			>
+			["id272"] = <
+				text = <"START_EMPLOYMENT_DATE">
+				description = <"">
+				comment = <"DATE">
+			>
+			["id275"] = <
+				text = <"END_EMPLOYMENT">
+				description = <"">
+			>
+			["id276"] = <
+				text = <"END_EMPLOYMENT_DATE">
+				description = <"">
+				comment = <"DATE">
+			>
+			["id277"] = <
+				text = <"PROFESSION">
+				description = <"Name of profession, job place occupation">
+			>
+			["id278"] = <
+				text = <"PROFESSION_VALUE">
+				description = <"">
+				comment = <"SIMPLE_TEXT">
+			>
+			["id286"] = <
+				text = <"PRELIMINARY_MEDICAL_EXAMS">
+				description = <"2. Данни за предварителен медицински преглед">
+			>
+			["id287"] = <
+				text = <"HAS_PASSED_EXAMINATION">
+				description = <"2.1 Има налични данни за проведен предварителен преглед">
+				comment = <"BOOLEAN">
+			>
+			["id291"] = <
+				text = <"EMPLOYER_VALUE">
+				description = <"">
+				comment = <"SIMPLE_TEXT">
+			>
+			["id292"] = <
+				text = <"HAS_PASSED_EXAMINATION_VALUE">
+				description = <"Passed- true(1)
+Not passed -false(0)">
+				comment = <" SIMPLE_TEXT">
+			>
+			["id293"] = <
+				text = <"CARD_PRELIMINARY_EXAM_DATA">
+				description = <"2.1.1. Данни от картата за предварителен медицински преглед">
+				comment = <"CLUSTER">
+			>
+			["id295"] = <
+				text = <"CARD_ISSUED_BY_DOCTOR">
+				description = <"Име на лекар, специалист, издал картата за предварителен мед.  преглед ">
+				comment = <"SIMPLE_TEXT">
+			>
+			["id296"] = <
+				text = <"CARD_ISSUED_BY_DOCTOR_VALUE">
+				description = <"Описание на издателя на картата за предварителен преглед">
+				comment = <"SIMPLE_TEXT">
+			>
+			["id298"] = <
+				text = <"ILLNESS_DISABILITY_INCIDENT_REGISTRATIONS">
+				description = <"III. Данни за регистрирани професионални болести, трудови злополуки, трудоустрояване и за трайно намалена работоспособност на конкретното работно място">
+				comment = <"III. Данни за регистрирани професионални болести, трудови злополуки, трудоустрояване и за трайно намалена работоспособност">
+			>
+			["id299"] = <
+				text = <"PROFESSIONAL_ILLNESSES">
+				description = <"1. Регистрирани професионални болести по данни на работещия и/или работодателя: № на експертното решение на ТЕЛК/НЕЛК и диагноза.">
+				comment = <"CLUSTER">
+			>
+			["id301"] = <
+				text = <"NUMBER_OF_DOCUMENT">
+				description = <"TELK, NELK number of document">
+			>
+			["id302"] = <
+				text = <"NUMBER_OF_DOCUMENT_VALUE">
+				description = <"The number of TELK,NELK document for professional illness
+Simple text">
+			>
+			["id303"] = <
+				text = <"PROFESSIONAL_ILLNESS_DIAGNOSIS">
+				description = <"The diagnosis for a professional illness">
+			>
+			["id304"] = <
+				text = <"PROFESSIONAL_ILLNESS_DIAGNOSIS_VALUE">
+				description = <"Coded Value for occupational disease">
+			>
+			["id317"] = <
+				text = <"LABOR_INCIDENTS">
+				description = <"2. Трудови злополуки по данни на работещия и/или работодателя:
+№ на акта за трудова злополука, диагнозата, датата, на която е настъпила трудовата злополука, и наименованието на предприятието, в което е станала трудовата злополука.
+">
+				comment = <"CLUSTER">
+			>
+			["id319"] = <
+				text = <"NUMBER_DOCUMENT_INCIDENT">
+				description = <"The number of the act for labor incident">
+			>
+			["id320"] = <
+				text = <"NUMBER_DOCUMENT_INCIDENT_VALUE">
+				description = <"">
+				comment = <"SIMPLE_TEXT">
+			>
+			["id321"] = <
+				text = <"LABOR_INCIDENT_DIAGNOSIS">
+				description = <"Diagnosis for labor incident reported by the employer/employee">
+			>
+			["id322"] = <
+				text = <"LABOR_INCIDENT_DIAGNOSIS_VALUE">
+				description = <"Diagnosis of labor incident by SNOMED_CT code">
+				comment = <"CODE_VALUE by SNOMED_CT">
+			>
+			["id323"] = <
+				text = <"DATE_OF_LABOR_INCIDENT">
+				description = <"">
+			>
+			["id324"] = <
+				text = <"DATE_OF_LABOR_INCIDENT_VALUE">
+				description = <"The date when the incident occurred">
+				comment = <"DATE">
+			>
+			["id325"] = <
+				text = <"INCIDENT_LOCATION">
+				description = <"The name of the organization, workplace where the incident occurred">
+			>
+			["id326"] = <
+				text = <"INCIDENT_LOCATION_VALUE">
+				description = <"Simple text description of location">
+				comment = <"SIMPLE_TEXT">
+			>
+			["id344"] = <
+				text = <"CARD_ISSUED_DATE">
+				description = <"Картата е издадена на дата ...">
+				comment = <"DATE">
+			>
+			["id345"] = <
+				text = <"CARD_ISSUED_DATE_VALUE">
+				description = <"Date of card issue.">
+			>
+			["id346"] = <
+				text = <"CARD_FOR_PROFESSION">
+				description = <"Job title,  Profession.">
+			>
+			["id347"] = <
+				text = <"CARD_FOR_PROFESSION_VALUE">
+				description = <"The profession for which the card is issued">
+				comment = <"SIMPLE_TEXT">
+			>
+			["id360"] = <
+				text = <"EXAM_DATE">
+				description = <"The date of the preliminary medical examination">
+			>
+			["id361"] = <
+				text = <"EXAM_DATE_VALUE">
+				description = <"The value of the exam date">
+			>
+			["id362"] = <
+				text = <"DIAGNOSIS">
+				description = <"Diagnosis from medical examination">
+			>
+			["id369"] = <
+				text = <"DIAGNOSIS_VALUE">
+				description = <"Diagnosis code from ICD-10">
+				comment = <"CV">
+			>
+			["id382"] = <
+				text = <"DOCTOR_CONCLUSION">
+				description = <"Conclusion of doctor after the preliminary exam medical exam (fit/unfit) for profession">
+			>
+			["id383"] = <
+				text = <"DOCTOR_CONCLUSION_VALUE">
+				description = <"">
+				comment = <"SIMPLE_TEXT">
+			>
+			["id403"] = <
+				text = <"COMMISSION">
+				description = <"Заключение на комисията">
+				comment = <"CLUSTER">
+			>
+			["id405"] = <
+				text = <"ADDRESS">
+				description = <"Address of commission">
+			>
+			["id406"] = <
+				text = <"ADDRESS_VALUE">
+				description = <"Address of commission">
+				comment = <" SIMPLE_TEXT">
+			>
+			["id413"] = <
+				text = <"TITLE">
+				description = <"Title of commission">
+			>
+			["id414"] = <
+				text = <"TITLE_VALUE">
+				description = <"Descriptive title of commission">
+				comment = <" SIMPLE_TEXT">
+			>
+			["id421"] = <
+				text = <"DATE">
+				description = <"Date of Conclusion issue">
+			>
+			["id422"] = <
+				text = <"DATE_VALUE">
+				description = <"">
+				comment = <"DATE">
+			>
+			["id429"] = <
+				text = <"CONCLUSION_CONCLUSION">
+				description = <"Statement structure">
+			>
+			["id431"] = <
+				text = <"PROFESSION_OK">
+				description = <"Specify statement for profession">
+			>
+			["id432"] = <
+				text = <"PROFESSION_OK_VALUE">
+				description = <"Profession, job position">
+				comment = <"SIMPLE_TEXT">
+			>
+			["id445"] = <
+				text = <"WORKPLACE_OK">
+				description = <"Specify job workplace">
+			>
+			["id446"] = <
+				text = <"WORKPLACE_OK_VALUE">
+				description = <"Specify job workplace text">
+				comment = <"SIMPLE_TEXT">
+			>
+			["id513"] = <
+				text = <"PERIODIC_MEDICAL_EXAMS">
+				description = <"Data about periodic medical exam at
+3. Данни за извършените периодични медицински прегледи
+">
+				comment = <"ENTRY">
+			>
+			["id514"] = <
+				text = <"EXAM_WORKPLACE">
+				description = <"The workplace where the medical exam is performed
+Работно място">
+			>
+			["id520"] = <
+				text = <"EXAM_WORKPLACE_VALUE">
+				description = <"">
+				comment = <"SIMPLE_TEXT">
+			>
+			["id527"] = <
+				text = <"EXAM_FOR_PROFESSION">
+				description = <"Exam for profession, job position
+Професия">
+			>
+			["id528"] = <
+				text = <"EXAM_FOR_PROFESSION_VALUE">
+				description = <"Profession, job position">
+				comment = <"SIMPLE_TEXT">
+			>
+			["id553"] = <
+				text = <"EXAM_DATE">
+				description = <"Date of medical examination 
+Дата за извършване на прегледа">
+			>
+			["id560"] = <
+				text = <"EXAM_DATE_VALUE">
+				description = <"">
+				comment = <"DATE">
+			>
+			["id561"] = <
+				text = <"EXAM_AUTHORITY">
+				description = <"Medical authority performed the exam (hospital, lab..)
+3.1.2. Наименование на лечебното заведение, провело прегледа.
+">
+			>
+			["id562"] = <
+				text = <"EXAM_AUTHORITY_VALUE">
+				description = <"Title of authority that performed the exam">
+				comment = <"SIMPLE_TEXT">
+			>
+			["id563"] = <
+				text = <"DOCTOR_SPECIALTY">
+				description = <"3.1.3. Вид на медицинските специалисти, извършили прегледите">
+			>
+			["id564"] = <
+				text = <"DOCTOR_SPECIALTY_VALUE">
+				description = <"3.1.3. Вид на медицинските специалисти, извършили прегледите">
+				comment = <" SIMPLE_TEXT">
+			>
+			["id577"] = <
+				text = <"EXAM_DESCRIPTION">
+				description = <"3.1.4. Вид на извършените функционални и лабораторни изследвания.">
+			>
+			["id578"] = <
+				text = <"EXAM_DESCRIPTION_VALUE">
+				description = <"">
+				comment = <"SIMPLE_TEXT">
+			>
+			["id585"] = <
+				text = <"CONCLUSION">
+				description = <"3.1.5. Заключение на лекаря/лекарите, провели прегледите:">
+			>
+			["id587"] = <
+				text = <"CLINICALLY_FIT">
+				description = <"Клинично здрав(а) ">
+			>
+			["id588"] = <
+				text = <"CLINICALLY_FIT_VALUE">
+				description = <"Клинично здрав(а) 
+true(1)
+false(0)">
+				comment = <" SIMPLE_TEXT">
+			>
+			["id590"] = <
+				text = <"ILLNESSES">
+				description = <"Заболявания">
+			>
+			["id592"] = <
+				text = <"ILLNESS">
+				description = <"Заболяване/ Illness">
+			>
+			["id593"] = <
+				text = <"ILLNESS_VALUE">
+				description = <"Заболяване">
+				comment = <"CV">
+			>
+			["id594"] = <
+				text = <"DISPENSARIZATION_YESNO">
+				description = <"Подлежи на диспансеризация
+true(1)
+false(0)">
+				comment = <"SIMPLE_TEXT">
+			>
+			["id595"] = <
+				text = <"DISPENSARIZATION_YESNO_VALUE">
+				description = <"true(1)
+false(0)">
+				comment = <"SIMPLE_TEXT">
+			>
+			["id596"] = <
+				text = <"HOSPITALIZATION_YESNO">
+				description = <"true(1)
+false(0)">
+			>
+			["id597"] = <
+				text = <"HOSPITALIZATION_YESNO_VALUE">
+				description = <"true(1)
+false(0)">
+				comment = <"SIMPLE_TEXT">
+			>
+			["id598"] = <
+				text = <"NEEDS_EMPLOYMENT">
+				description = <"Нуждае се от трудоустрояване
+temporarily 2
+permanent  1
+no need      0">
+			>
+			["id599"] = <
+				text = <"NEEDS_EMPLOYMENT_VALUE">
+				description = <"Нуждае се от трудоустрояване
+temporarily 2
+permanent  1
+no need       0">
+				comment = <"SIMPLE_TEXT">
+			>
+			["id600"] = <
+				text = <"COMMISSION_CONCLUSION">
+				description = <"3.1.6. Заключение на службата по трудова медицина за пригодността на работещия да изпълнява даден вид дейност въз основа на задължителния периодичен медицински преглед">
+			>
+			["id602"] = <
+				text = <"PROFESSION_OK">
+				description = <"Fit for the profession, job position in EXAM_FOR_PROFESSION">
+			>
+			["id603"] = <
+				text = <"PROFESSION_OK_VALUE">
+				description = <"Може да изпълнява посочената длъжност/професия EXAM_FOR_PROFESSION
+true (1)
+false(0)">
+				comment = <"SIMPLE_TEXT">
+			>
+			["id605"] = <
+				text = <"CONDITIONS">
+				description = <"може да изпълнява посочената длъжност/професия при следните условия">
+			>
+			["id607"] = <
+				text = <"CONDITION">
+				description = <"Condition to execute profession
+може да изпълнява посочената длъжност/професия при условие">
+				comment = <"SIMPLE_TEXT">
+			>
+			["id608"] = <
+				text = <"CONDITION_VALUE">
+				description = <"Can execute job on condition">
+				comment = <"SIMPLE_TEXT">
+			>
+			["id2"] = <
+				text = <"PROFESSION_EXCEPTIONS">
+				description = <" не може да изпълнява посочената длъжност/професия
+(посочва се наименованието на предприятието)
+">
+				comment = <"CLUSTER">
+			>
+			["id11"] = <
+				text = <"PROFESSION">
+				description = <"Не може да изпълнява посочената длъжност/професия">
+			>
+			["id33"] = <
+				text = <"INDUSTRY_TITLE">
+				description = <"(посочва се наименованието на предприятието)">
+			>
+			["id34"] = <
+				text = <"PROFESSION_VALUE">
+				description = <"Текст или код на професия(по каталог)">
+				comment = <"SIMPLE_TEXT">
+			>
+			["id42"] = <
+				text = <"INDUSTRY_TITLE_VALUE">
+				description = <"наименованието на предприятието">
+				comment = <"SIMPLE_TEXT">
+			>
+			["id69"] = <
+				text = <"PROFESSION_EXCEPTIONS">
+				description = <"">
+			>
+			["id71"] = <
+				text = <"PROFESSION">
+				description = <"Не може да изпълнява посочената длъжност/професия">
+			>
+			["id72"] = <
+				text = <"PROFESSION_VALUE">
+				description = <"Текст или код на професия(по каталог)">
+				comment = <"SIMPLE_TEXT">
+			>
+			["id79"] = <
+				text = <"INDUSTRY">
+				description = <"(посочва се наименованието на предприятието)">
+			>
+			["id80"] = <
+				text = <"INDUSTRY_VALUE">
+				description = <"наименованието на предприятието">
+				comment = <"SIMPLE_TEXT">
+			>
+			["id123"] = <
+				text = <"PRELIMINARY_OBLIGATORY_EXAM">
+				description = <"задължителния предварителен медицински преглед">
+			>
+			["id404"] = <
+				text = <"">
+				description = <"">
+			>
+			["id124"] = <
+				text = <"PERIODIC_OBLIGATORY_EXAM">
+				description = <"задължителния периодичен медицински преглед">
+			>
+			["id175"] = <
+				text = <"COMMISSION">
+				description = <"Комисия на службата по трудова медицина ">
+				comment = <"CLUSTER">
+			>
+			["id177"] = <
+				text = <"ADDRESS">
+				description = <"Address of commission">
+			>
+			["id184"] = <
+				text = <"ADDRESS_VALUE">
+				description = <"Address of commission">
+			>
+			["id191"] = <
+				text = <"TITLE">
+				description = <"Title of commission">
+			>
+			["id192"] = <
+				text = <"TITLE_VALUE">
+				description = <"Title of commission">
+			>
+			["id193"] = <
+				text = <"DATE">
+				description = <"Date of Conclusion issue">
+			>
+			["id194"] = <
+				text = <"DATE">
+				description = <"Date of Conclusion issue">
+			>
+			["id195"] = <
+				text = <"WORKPLACE_OK">
+				description = <"">
+			>
+			["id196"] = <
+				text = <"WORKPLACE_OK_VALUE">
+				description = <"Specify job workplace text">
+			>
+			["id235"] = <
+				text = <"CONDITIONS">
+				description = <"може да изпълнява посочената длъжност/професия при следните условия">
+			>
+			["id240"] = <
+				text = <"CONDITION">
+				description = <"Condition to execute profession
+може да изпълнява посочената длъжност/професия при условие">
+			>
+			["id258"] = <
+				text = <"CONDITION_VALUE">
+				description = <"Can execute job on condition">
+			>
+			["id328"] = <
+				text = <"MISSED_PERIODIC_EXAM">
+				description = <"3.3.Работещият не се е явил на периодичен медицински преглед">
+			>
+			["id329"] = <
+				text = <"MISSED_PERIODIC">
+				description = <"True 1
+False 0">
+			>
+			["id330"] = <
+				text = <"MISSED_EXAM">
+				description = <"3.2. Работещият се е явил на периодични медицински прегледи, но е отказал определен преглед и/или изследвания.">
+			>
+			["id331"] = <
+				text = <"MISSED_EXAM_VALUE">
+				description = <"3.2. Работещият се е явил на периодични медицински прегледи, но е отказал определен преглед и/или изследвания.">
+			>
+			["id332"] = <
+				text = <"CONCLUSION">
+				description = <"3.2.1. Заключение на службата по трудова медицина за пригодността на работещия да изпълнява даден вид дейност">
+			>
+			["id333"] = <
+				text = <"COMMISSION">
+				description = <"Комисия на службата по трудова медицина ">
+			>
+			["id335"] = <
+				text = <"ADDRESS">
+				description = <"Address of commission">
+			>
+			["id336"] = <
+				text = <"ADDRESS_VALUE">
+				description = <"Address of commission">
+			>
+			["id337"] = <
+				text = <"TITLE">
+				description = <"Title of commission">
+			>
+			["id338"] = <
+				text = <"TITLE_VALUE">
+				description = <"Title of commission">
+			>
+			["id339"] = <
+				text = <"DATE">
+				description = <"Date of Conclusion issue">
+			>
+			["id340"] = <
+				text = <"DATE_VALUE">
+				description = <"Date of Conclusion issue">
+			>
+			["id341"] = <
+				text = <"POSITIVE_CONC">
+				description = <"APPROVAL FOR PROFESSION">
+			>
+			["id342"] = <
+				text = <"POSITIVE_VALUE">
+				description = <"APPROVAL FOR PROFESSION">
+			>
+			["id343"] = <
+				text = <"NEGATIVE_CONC">
+				description = <"DISAGREE CONCLUSION FOR PROFESSION">
+			>
+			["id348"] = <
+				text = <"NEGATIVE_VALUE">
+				description = <"REASON FOR NEGATIVE CONCLUSION FOR PROFESSION
+не може да се прецени пригодността на работещия да изпълнява длъжност/професия -> 1
+поради отказ за провеждане на определен преглед и/или изследване ->2
+No info ->0">
+			>
+			["id349"] = <
+				text = <"INDIVIDUAL_EXAMS">
+				description = <"V. Данни за посещенията на работещия в службата по трудова медицина по негова инициатива">
+			>
+			["id350"] = <
+				text = <"EXAM_DATA">
+				description = <"Извършено посещение на работещия в службата по трудова медицина ">
+			>
+			["id352"] = <
+				text = <"OFFICE_TITLE">
+				description = <" наименованието на службата по трудова медицина">
+			>
+			["id353"] = <
+				text = <"TITLE_VALUE">
+				description = <"наименованието на службата по трудова медицина)">
+			>
+			["id363"] = <
+				text = <"OFFICE_ADDRESS">
+				description = <" адрес на службата по трудова медицина">
+			>
+			["id364"] = <
+				text = <"ADDRESS_VALUE">
+				description = <" адрес на службата по трудова медицина">
+			>
+			["id375"] = <
+				text = <"OFFICE_SERVES">
+				description = <"посочва се наименованието на предприятието, обслужвано от службата по трудова медицина
+">
+			>
+			["id376"] = <
+				text = <"SERVES_VALUE">
+				description = <"посочва се наименованието на предприятието, обслужвано от службата по трудова медицина">
+			>
+			["id400"] = <
+				text = <"VISIT_DATE">
+				description = <"2. Дата на извършеното посещение">
+			>
+			["id401"] = <
+				text = <"DATE_VALUE">
+				description = <"2. Дата на извършеното посещение">
+			>
+			["id402"] = <
+				text = <"VISIT_DESC">
+				description = <"3. Кратко описание на целта на посещението">
+			>
+			["id407"] = <
+				text = <"VISIT_DESC_VALUE">
+				description = <"3. Кратко описание на целта на посещението">
+			>
+			["id408"] = <
+				text = <"ACTION_DESC">
+				description = <"4. Описание на предприети мерки от службата по трудова медицина във връзка с поставени въпроси, проблеми и други, когато е необходимо. ">
+			>
+			["id409"] = <
+				text = <"ACTION_VALUE">
+				description = <"4. Описание на предприети мерки от службата по трудова медицина във връзка с поставени въпроси, проблеми и други, когато е необходимо. ">
+			>
+			["id423"] = <
+				text = <"OTHER_COMMENTS">
+				description = <"5. Други.">
+			>
+			["id424"] = <
+				text = <"OTHERS_VALUE">
+				description = <"5. Други.">
+			>
+			["id425"] = <
+				text = <"HUMIDITY_VALUE">
+				description = <"Percent of humidity">
+			>
+			["id436"] = <
+				text = <"TEMPERATURE_VALUE">
+				description = <"">
+			>
+			["id443"] = <
+				text = <"WIND_SPEED_VALUE">
+				description = <"Wind speed in m/s">
+			>
+			["id454"] = <
+				text = <"LIGHTING_VALUE">
+				description = <"1.3.2.2. Осветление 
+TS EN  12 464">
+			>
+			["id455"] = <
+				text = <"NOISE_VALUE">
+				description = <"1.3.2.3. Шум
+The indicators of potentially hazardous noise level include:
+1. Noise is louder than busy city traffic.
+2. People have to raise their voice to talk to someone at one metre (3 feet) away.
+3. At the end of work shift people have to increase the volume of their radio or TV to a level too loud for others.
+4. After working for a few years at that workplace, employees find it difficult to communicate in a crowd or party situation where there are other sounds or many voices.
+5. People hear a ringing or humming noise when they leave work.
+Canadian Standard CSA Z107.56-13 (R2018) or the standard that applies in your jurisdiction.
+
+">
+			>
+			["id463"] = <
+				text = <"COMMON_VIB_VALUE">
+				description = <"whole Body Vibration exposure the Root Mean Square RMS values should ideally be less than 0.4 m/s2 as the warning or caution zone and 0.85 m/s2 as the exposure limit value.
+https://www.noisetesting.info/vibration-exposure/">
+			>
+			["id466"] = <
+				text = <"LOCAL_VIB_VALUE">
+				description = <"whole Body Vibration exposure the Root Mean Square RMS values should ideally be less than 0.4 m/s2 as the warning or caution zone and 0.85 m/s2 as the exposure limit value.
+https://www.noisetesting.info/vibration-exposure/">
+			>
+			["id41"] = <
+				text = <"EXAMINATION">
+				description = <"Results from examinations (not part of the law requirements)
+Allows multiple examination descriptions">
+			>
+			["id43"] = <
+				text = <"EXAMINATION_VALUE">
+				description = <"Description of examination results in natural text
+Sample: повишени стойности на олово (Pb) в кръв - 55  μg/dL  (норма до 25 μg/dL) ">
+				comment = <"SIMPLE_TEXT">
+			>
+			["id44"] = <
+				text = <"CODE_VALUE">
+				description = <"Code of ionizing radiation, if observed">
+			>
+			["id45"] = <
+				text = <"CODE_VALUE">
+				description = <"Code of non-ionizing radiation, if observed">
+			>
+			["id49"] = <
+				text = <"CHEMICAL_AGENT_VALUE">
+				description = <"Description of chemical agent ">
+			>
+			["id50"] = <
+				text = <"CODE_VALUE">
+				description = <"Code of bio agent/hazard ">
+			>
+			["id51"] = <
+				text = <"WORK_POSTURE_VALUE">
+				description = <"WORK_POSTURE">
+			>
+			["id52"] = <
+				text = <"CODE_VALUE">
+				description = <"Heavy load lifting true (1)
+Heavy load lifting false(0)">
+			>
+			["id56"] = <
+				text = <"MONOTONOUS_WORK_VALUE">
+				description = <"Monotonous work True(1)
+Monotonous work false(0)
+">
+			>
+			["id57"] = <
+				text = <"CODE_VALUE">
+				description = <"420x
+">
+			>
+			["id61"] = <
+				text = <"WORKTIME_VALUE">
+				description = <"Нормално/ намалено/ненормирано  работно време">
+			>
+			["id62"] = <
+				text = <"OPERATION_MODE_VALUE">
+				description = <"">
+			>
+			["id63"] = <
+				text = <"SIMPLE_TEXT">
+				description = <"има разработен режим за труд и почивка за съответния вид труд (1)
+няма разработен режим за труд и почивка за съответния вид труд (0)">
+			>
+			["id68"] = <
+				text = <"DUST_VALUE">
+				description = <"Concentration of dust particles
+>= 10 mg/m3 HAZARD едри частици
+>= 4 mg / m³  за летливи частици
+https://www.denetim.com/bg/muayene/calisma-ortami/toz-olcumu/">
+				comment = <"Зы">
+			>
+			["id81"] = <
+				text = <"CODE">
+				description = <"Code of agents/hazard">
+			>
+			["id86"] = <
+				text = <"CODE_VALUE">
+				description = <"Code of agent/hazard">
+			>
+			["id100"] = <
+				text = <"CODE_VALUE">
+				description = <"Code of noise agent/hazard">
+			>
+			["id111"] = <
+				text = <"CODE_VALUE">
+				description = <"">
+			>
+			["id112"] = <
+				text = <"CODE_VALUE">
+				description = <"Code of local vibrations">
+			>
+			["id114"] = <
+				text = <"ATM_PRESSURE">
+				description = <"Hazard caused by atm. pressure">
+			>
+			["id115"] = <
+				text = <"CODE_VALUE">
+				description = <"Code of hazard caused by atm pressure">
+			>
+			["id116"] = <
+				text = <"CODE_VALUE">
+				description = <"Code of dust hazard">
+			>
+			["id64"] = <
+				text = <"COUNTRY">
+				description = <"Country of permanent stay">
+			>
+			["id129"] = <
+				text = <"COUNTRY_VALUE">
+				description = <"SIMPLE_TEXT">
+			>
+			["id137"] = <
+				text = <"OH_SERVICE">
+				description = <"Occupational Health Service data">
+			>
+			["id154"] = <
+				text = <"OH_SERVICE_NAME">
+				description = <"Name of Service (company)">
+			>
+			["id158"] = <
+				text = <"OH_SERVICE_NAME_VALUE">
+				description = <"SIMPLE_TEXT">
+			>
+			["id183"] = <
+				text = <"OH_SERVICE_ADDR">
+				description = <"Address of Occupational health service">
+			>
+			["id185"] = <
+				text = <"Address of Occupational health service">
+				description = <"">
+			>
+			["id245"] = <
+				text = <"OH_PHONE">
+				description = <"Phone of Occupational Health Service">
+			>
+			["id254"] = <
+				text = <"OH_PHONE_VALUE">
+				description = <"SIMPLE_TEXT">
+			>
+			["id255"] = <
+				text = <"OH_REGISTRY_ID">
+				description = <"ID of Occupational Health Service">
+			>
+			["id256"] = <
+				text = <"OH_REGISTRY_ID_VALUE">
+				description = <"SIMPLE_TEXT">
+			>
+			["id257"] = <
+				text = <"OH_SERVICE_VAT">
+				description = <"VAT of Occupational Health service">
+			>
+			["id259"] = <
+				text = <"OH_SERVICE_VAT_VALUE">
+				description = <"SIMPLE_TEXT">
+			>
+			["id260"] = <
+				text = <"GP_PRACTICE_ID">
+				description = <"ID of GP practice">
+			>
+			["id261"] = <
+				text = <"GP practice code">
+				description = <"SIMPLE_TEXT">
+			>
+			["id262"] = <
+				text = <"GP_UIN">
+				description = <"Unique identifier of GP">
+			>
+			["id263"] = <
+				text = <"GP_UIN_VALUE">
+				description = <"SIMPLE_TEXT">
+			>
+			["id609"] = <
+				text = <"CAS_NUMBER">
+				description = <"CAS Registry Number of the chemical agent">
+				comment = <"ELEMENT">
+			>
+			["id610"] = <
+				text = <"CAS_NUMBER_VALUE">
+				description = <"">
+				comment = <"CV">
+			>
+			["id611"] = <
+				text = <"AIR_CONCENTRATION">
+				description = <"Time-weighted average concentration of the chemical agent in the workplace air">
+				comment = <"ELEMENT">
+			>
+			["id612"] = <
+				text = <"AIR_CONCENTRATION_VALUE">
+				description = <"">
+				comment = <"PQ">
+			>
+			["id614"] = <
+				text = <"BIOLOGICAL_MONITORING">
+				description = <"Level of a chemical agent measured in a biological specimen, with its reference range">
+				comment = <"CLUSTER">
+			>
+			["id615"] = <
+				text = <"AGENT">
+				description = <"Chemical agent measured, by its CAS Registry Number">
+				comment = <"ELEMENT">
+			>
+			["id616"] = <
+				text = <"AGENT_VALUE">
+				description = <"">
+				comment = <"CV">
+			>
+			["id617"] = <
+				text = <"SPECIMEN">
+				description = <"Biological specimen in which the agent is measured">
+				comment = <"ELEMENT">
+			>
+			["id618"] = <
+				text = <"SPECIMEN_VALUE">
+				description = <"">
+				comment = <"SIMPLE_TEXT">
+			>
+			["id619"] = <
+				text = <"RESULT">
+				description = <"Measured level of the agent">
+				comment = <"ELEMENT">
+			>
+			["id620"] = <
+				text = <"RESULT_VALUE">
+				description = <"">
+				comment = <"PQ">
+			>
+			["id622"] = <
+				text = <"REFERENCE_RANGE">
+				description = <"Reference range for the measured level">
+				comment = <"ELEMENT">
+			>
+			["id623"] = <
+				text = <"REFERENCE_RANGE_VALUE">
+				description = <"">
+				comment = <"IVLPQ">
+			>
+		>
+	>
+

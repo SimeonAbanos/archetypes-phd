@@ -1,0 +1,157 @@
+Разлики между първото и второто издание на EN ISO 13606: референтният модел и наборът за здравното досие на работещия
+
+Описанието сравнява XML схемата на първото издание от набора за здравното досие (EN13606-RM.xsd с
+TS14796-dataTypes.xsd, v20150312) със схемата на изданието от 2019 г. от en13606.org (ISO13606-2018-RM.xsd,
+версия 20171110-FDIS). Втората е схемата на окончателния проект, а не на публикуваното издание.
+Сравнението е направено програмно и обхваща класовете, атрибутите им (елементи и XML атрибути) с
+кардиналността им и базовите класове. Накрая е описано какво се губи при прехода на архетипа и
+инстанциите към второто издание и какво изпуска или променя ADL Workbench, когато преобразува архетипа от
+ADL 1.4 в ADL 2.
+
+Наборът описва референтния модел на второто издание с два файла, а трети го свързва с обектния модел на
+архетипите. XML схемата ISO13606-2018-RM.xsd проверява структурата на инстанциите. Файлът
+iso_EN13606_2019.0.0.bmm описва същите класове, атрибути и типове по основния метамодел на openEHR (Basic
+Meta-Model - BMM). В този вид ADL Workbench и Archie четат референтния модел, спрямо който проверяват
+архетипа. В хранилището reference-models на openEHR такива файлове за EN ISO 13606 има само за изданието от
+2008 г., затова файлът на набора е генериран от XML схемата със скрипта xsd2bmm_13606_2019.py. Примитивните
+типове на файла са наречени по вградените типове на XML Schema (Xsd_string и подобните). Иначе класовете
+STRING, INTEGER, REAL и BOOLEAN на референтния модел биха съвпаднали с примитивните типове на openEHR, защото
+в BMM имената се сравняват без оглед на главни и малки букви. Профилът iso13606_2019_aom_profile.arp съпоставя
+вградените типове на обектния модел на архетипите (AOM) с типовете на референтния модел. Оперативният шаблон в
+JSON е генериран от архетипа с Archie 4.1.0 и по шаблона стъпка 2 проверява инстанциите.
+
+Основните разлики в схемата на второто издание:
+- няма пространство от имена (targetNamespace), а единственият коренен елемент е EHR_EXTRACT, затова
+  композицията не е самостоятелен документ, а е в извадката (compositions);
+- простите стойности са XML атрибути (value, code, code_system, root, extension), а не елементи;
+- RECORD_COMPONENT вече няма name, synthesised и meaning, затова името на възела се дава само в архетипа;
+- archetype_id е задължителен идентификатор (INSTANCE_IDENTIFIER с root и extension), а не незадължителен низ;
+- няма интервали (IVL, IVLPQ, IVLTS), затова в набора референтният интервал става CLUSTER с два ELEMENT;
+- CLUSTER няма structure_type, ITEM няма item_category и obs_time, ENTRY няма uncertainty_expressed;
+- AUDIT_INFO е преработен, а композицията няма committal. Записите за одит са в audits.
+
+Съответствие на типовете данни (първо издание -> схемата на второто):
+  SIMPLE_TEXT (originalText, language, charset) -> SIMPLE_TEXT (value, language; без charset)
+  CODED_TEXT -> CODED_VALUE с original_text
+  CS -> CODED_SIMPLE (value)
+  CV, CE, CD (codeValue, codingSchemeName, displayName) -> CODED_VALUE (code, code_system, display_name)
+  PQ (value, units) -> PHYSICAL_QUANTITY (value, unit)
+  IVLPQ, IVLTS -> няма тип; CLUSTER с ELEMENT за долната и за горната граница
+  DATE (date) -> DATE (value);  TS (time) -> DATE_TIME или POINT_IN_TIME (value)
+  BL -> BOOLEAN;  INT -> INTEGER;  REAL -> REAL;  II -> INSTANCE_IDENTIFIER;  ED -> ATTACHMENT;  URI -> URI
+  ORD, RTO, EIVL, PIVL -> няма съответствие в схемата
+
+Подробно по класове:
+"Отпадат" и "нови" се отнасят до собствените атрибути на класа. Част от атрибутите не изчезват, а се местят:
+rc_id, version_status, reason_for_revision, previous_version и version_set_id в BASE_COMPONENT, links и
+attestations в STRUCTURE_COMPONENT, policy_ids и sensitivity в COMPOSITION.
+Класове само във второто издание: ATTACHMENT, BASE_COMPONENT, BOOLEAN, CODED_SIMPLE, CODED_VALUE, DATE_TIME,
+    DEMOGRAPHIC_CLUSTER, DEMOGRAPHIC_ELEMENT, DEMOGRAPHIC_ENTITY, DEMOGRAPHIC_EXTRACT, DEMOGRAPHIC_FOLDER,
+    DEMOGRAPHIC_ITEM, EHR_EXTRACT, EXTERNAL_LINK, EXTRACTED_COMPONENT_SET, INSTANCE_IDENTIFIER, INTEGER,
+    PHYSICAL_QUANTITY, POINT_IN_TIME, STRING, STRUCTURE_COMPONENT, TIME
+Класове само в първото издание: BL, CD, CE, CODED_TEXT, CR, CS, CV, ED, EIVL, FUNCTIONAL_ROLE, II, INT, IVL, IVLPQ,
+    IVLTS, OID, ORD, PIVL, PQ, QUANTITY, RELATED_PARTY, RTO, TEXT, TS
+
+EHR_EXTRACT: база - -> FOLDER
+  нови: ehr_system (INSTANCE_IDENTIFIER [1..1]), ehr_id (INSTANCE_IDENTIFIER [1..1]), time_created (DATE_TIME [1..1]),
+      authorising_party (INSTANCE_IDENTIFIER [0..1]), access_policy_id (STRING [0..*]),
+      components (EXTRACTED_COMPONENT_SET [0..1]), demographics (DEMOGRAPHIC_EXTRACT [0..1]), rm_id (xs:string [1..1])
+
+FOLDER: база RECORD_COMPONENT -> STRUCTURE_COMPONENT
+  отпадат: attestations (ATTESTATION_INFO [0..*])
+  нови: subject_of_care (INSTANCE_IDENTIFIER [0..1])
+  сменени: compositions: II [0..*] -> COMPOSITION [0..*]
+
+COMPOSITION: база RECORD_COMPONENT -> STRUCTURE_COMPONENT
+  отпадат: session_time (IVLTS [0..1]), territory (CS [0..1]), contribution_id (II [0..1]),
+      committal (AUDIT_INFO [1..1]), other_participation (FUNCTIONAL_ROLE [0..*]),
+      attestations (ATTESTATION_INFO [0..*])
+  нови: policy_ids (INSTANCE_IDENTIFIER [0..*]), sensitivity (xs:integer [0..1])
+  сменени: composer: FUNCTIONAL_ROLE [0..1] -> INSTANCE_IDENTIFIER [0..1]
+
+SECTION: база CONTENT -> CONTENT
+
+ENTRY: база CONTENT -> CONTENT
+  отпадат: act_id (xs:string [0..1]), act_status (CS [0..1]), uncertainty_expressed (xs:boolean [1..1]),
+      info_provider (FUNCTIONAL_ROLE [0..1]), subject_of_information (RELATED_PARTY [0..1]),
+      other_participations (FUNCTIONAL_ROLE [0..*])
+  нови: information_provider (INSTANCE_IDENTIFIER [0..1]), demographic_items (DEMOGRAPHIC_ITEM [0..*])
+  сменени: subject_of_information_category: CS [0..1] -> CODED_VALUE [0..1]
+
+CLUSTER: база ITEM -> ITEM
+  отпадат: structure_type (CS [1..1])
+
+ELEMENT: база ITEM -> ITEM
+
+RECORD_COMPONENT: база - -> BASE_COMPONENT
+  отпадат: name (TEXT [1..1]), rc_id (II [1..1]), meaning (CV [0..1]), synthesised (xs:boolean [1..1]),
+      policy_ids (II [0..*]), sensitivity (xs:integer [0..1]), orig_parent_ref (II [0..1]), links (LINK [0..*]),
+      feeder_audit (AUDIT_INFO [0..1])
+  сменени: archetype_id: xs:string [0..1] -> INSTANCE_IDENTIFIER [1..1]
+
+BASE_COMPONENT: база - -> -
+  нови: rc_id (INSTANCE_IDENTIFIER [1..1]), previous_version (INSTANCE_IDENTIFIER [0..1]),
+      version_set_id (INSTANCE_IDENTIFIER [0..1]), version_status (CODED_VALUE [0..1]),
+      reason_for_revision (CODED_VALUE [0..1]), audits (AUDIT_INFO [0..*])
+
+STRUCTURE_COMPONENT: база - -> RECORD_COMPONENT
+  нови: links (LINK [0..*]), attestations (ATTESTATION_INFO [0..*])
+
+CONTENT: база RECORD_COMPONENT -> STRUCTURE_COMPONENT
+
+ITEM: база RECORD_COMPONENT -> STRUCTURE_COMPONENT
+  отпадат: obs_time (IVLTS [0..1]), item_category (CS [0..1])
+  сменени: emphasis: CV [0..1] -> CODED_VALUE [0..1]
+
+AUDIT_INFO: база - -> -
+  отпадат: ehr_system (II [1..1]), time_committed (TS [1..1]), version_status (CS [0..1]),
+      reason_for_revision (CV [0..1]), previous_version (II [0..1]), version_set_id (II [0..1])
+  нови: audit_event_id (CODED_VALUE [1..1]), audit_event_action_code (CODED_SIMPLE [1..1]),
+      audit_event_timestamp (DATE_TIME [1..1]), audit_source_id (INSTANCE_IDENTIFIER [1..1])
+  сменени: committer: II [1..1] -> INSTANCE_IDENTIFIER [1..1]
+
+ATTESTATION_INFO: база - -> BASE_COMPONENT
+  отпадат: target (II [1..*])
+  нови: target_component (INSTANCE_IDENTIFIER [1..*]), attestation_means (CODED_SIMPLE [0..1])
+  сменени: time: TS [1..1] -> DATE_TIME [1..1], proof: ED [0..1] -> ATTACHMENT [0..1],
+      attested_view: ED [0..1] -> ATTACHMENT [0..1], reason_for_attestation: CV [1..1] -> CODED_VALUE [1..1],
+      attester: FUNCTIONAL_ROLE [1..1] -> INSTANCE_IDENTIFIER [1..1]
+
+LINK: база - -> BASE_COMPONENT
+  отпадат: nature (CS [1..1]), role (CV [0..1]), follow_link (xs:boolean [1..1])
+  нови: link_description (CODED_VALUE [1..1]), source (INSTANCE_IDENTIFIER [0..1])
+  сменени: target: II [1..*] -> INSTANCE_IDENTIFIER [1..1]
+
+FUNCTIONAL_ROLE: база - -> -
+  отпадат: function (CV [0..1]), performer (II [1..1]), mode (CS [0..1]), healthcare_facillity (II [0..1]),
+      service_setting (CV [0..1])
+
+RELATED_PARTY: база - -> -
+  отпадат: party (II [0..1]), relationship (TEXT [1..1])
+
+Какво се губи при прехода на набора за здравното досие:
+- кодовите системи на езика (ISO_639-1) и на мерните единици (UCUM), защото във второто издание езикът и
+  мерната единица са прости кодове (CODED_SIMPLE) без кодова система;
+- кодировката на текстовете (charset), видът на структурата на групите (structure_type), категорията на
+  елемента (item_category) и флаговете synthesised и uncertainty_expressed;
+- дали краищата на референтния интервал са затворени (lowClosed, highClosed), защото интервалът става група
+  от два елемента;
+- стойностите с null flavor NI (без информация), защото второто издание няма null flavor. Елементът остава
+  без стойност, което проверката в набора допуска, защото стойността на елемента не е задължителна (седем
+  кодирани стойности в инстанцията ...v3EN.xml);
+- имената на възлите в инстанциите (name), защото второто издание няма такъв атрибут. Губят се и имената,
+  които инстанцията дава на свой възел, например "Employment data (Job 1)", и българските имена. Архетипът
+  не може да ги върне, защото има само английски термини. XML коментарите с имената на възлите остават;
+- лицето, записало композицията (committer), защото записът за одит (AUDIT_INFO) на второто издание изисква кодове,
+  които източникът няма. Системата и времето на записа стават ehr_system и time_created на извадката.
+В текстовете празното място в началото и в края отпада, а всяка поредица от интервали и нови редове вътре
+става един интервал. Така отпадат новите редове и отстъпите от форматирането на изходните файлове.
+
+Какво изпуска или променя ADL Workbench 2.1.0.3251, когато преобразува архетипа от ADL 1.4 в ADL 2:
+- изпуска кардиналността на 35 контейнера и коментарите на 96 термина и променя една предполагаема стойност
+  (4.9E-324 става 0.0). Скриптът restore_from_adl14.py ги връща от изходния архетип;
+- заменя ограничението /.*/ със заместител (STRING[id9999]). Скриптът fix2008_adl2.py връща ограничението и записва
+  формата на датата yyyy-mm-dd като регулярен израз, защото в ADL 2 тази форма важи само за тип дата, а в
+  модела от 2008 г. датата е низ (String).
+Програмата не приема ограничение вътре във възел от клас DATE, затова за нея има вариант на архетипа без
+формата на датите (awb_compat_dates.py). Archie приема и двата варианта.
