@@ -1,17 +1,25 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<EHR_EXTRACT xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" rm_id="ISO 13606-1:2019">
-    <rc_id root="oid_value"/>
-    <archetype_id root="oid_value"/>
+<EHR_EXTRACT xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" rm_id="ISO 13606">
+    <rc_id root="2.25.2097557206923930075076323816439874700"/>
+    <archetype_id root="2.25.298231871918032661173942426631066373058"/>
+    <subject_of_care root="2.25.39020578925620287141914168425051103346"/>
     <compositions xsi:type="COMPOSITION">
-        <rc_id root="oid_value"/>
+        <rc_id root="2.25.33800903902537892273323309802790371918"/>
+        <audits>
+            <committer root="2.25.336430466072727519198068362669059722772"/>
+            <audit_event_id code="110110" code_system="1.2.840.10008.2.16.4" display_name="Patient Record"/>
+            <audit_event_action_code value="C"/>
+            <audit_event_timestamp value="2023-03-02T20:25:25Z"/>
+            <audit_source_id root="2.25.224044097094446614888687877949606446750"/>
+        </audits>
         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id1"/>
         <!--PERSONAL DATA-->
         <content xsi:type="ENTRY">
-            <rc_id root="oid_value"/>
+            <rc_id root="2.25.103527699696933481617537499412806452951"/>
             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id3"/>
             <!--FIRST NAME-->
             <items xsi:type="ELEMENT">
-                <rc_id root="oid_value"/>
+                <rc_id root="2.25.325140435906819474794945225180559625071"/>
                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id4"/>
                 <!--FIRST_NAME_VALUE-->
                 <value xsi:type="SIMPLE_TEXT" value="Petar">
@@ -20,7 +28,7 @@
             </items>
             <!--MIDDLE NAME-->
             <items xsi:type="ELEMENT">
-                <rc_id root="oid_value"/>
+                <rc_id root="2.25.87263993937482342365402591622792919759"/>
                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id5"/>
                 <!--MIDDLE_NAME_VALUE-->
                 <value xsi:type="SIMPLE_TEXT" value="Georgiev">
@@ -29,7 +37,7 @@
             </items>
             <!--FAMILY NAME-->
             <items xsi:type="ELEMENT">
-                <rc_id root="oid_value"/>
+                <rc_id root="2.25.130649316948916403384369166696465452865"/>
                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id6"/>
                 <!--FAMILY_NAME_VALUE-->
                 <value xsi:type="SIMPLE_TEXT" value="Ivanov">
@@ -38,7 +46,7 @@
             </items>
             <!--EGN-->
             <items xsi:type="ELEMENT">
-                <rc_id root="oid_value"/>
+                <rc_id root="2.25.17468806858101964056248792970480188770"/>
                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id16"/>
                 <!--EGN_VALUE-->
                 <value xsi:type="SIMPLE_TEXT" value="8010126654">
@@ -47,11 +55,11 @@
             </items>
             <!--PERMANENT_ADDRESS-->
             <items xsi:type="CLUSTER">
-                <rc_id root="oid_value"/>
+                <rc_id root="2.25.311951893933635057808113728667315975520"/>
                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id96"/>
                 <!--DISTRICT-->
                 <parts xsi:type="ELEMENT">
-                    <rc_id root="oid_value"/>
+                    <rc_id root="2.25.158182657247960173144979303699715370116"/>
                     <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id108"/>
                     <!--DISTRICT_VALUE-->
                     <value xsi:type="SIMPLE_TEXT" value="Sofia city">
@@ -60,7 +68,7 @@
                 </parts>
                 <!--MUNICIPALITY-->
                 <parts xsi:type="ELEMENT">
-                    <rc_id root="oid_value"/>
+                    <rc_id root="2.25.188376852399342390864757572339029860098"/>
                     <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id128"/>
                     <!--MUNICIPALITY_VALUE-->
                     <value xsi:type="SIMPLE_TEXT" value="Sofia city">
@@ -69,7 +77,7 @@
                 </parts>
                 <!--CITY_TOWN-->
                 <parts xsi:type="ELEMENT">
-                    <rc_id root="oid_value"/>
+                    <rc_id root="2.25.137121519067882073296365073935549034077"/>
                     <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id202"/>
                     <!--CITY_TOWN_VALUE-->
                     <value xsi:type="SIMPLE_TEXT" value="Sofia city">
@@ -78,14 +86,14 @@
                 </parts>
                 <!--STREET_BLVD_NUM-->
                 <parts xsi:type="ELEMENT">
-                    <rc_id root="oid_value"/>
+                    <rc_id root="2.25.50316259801033707813300114623870532352"/>
                     <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id214"/>
                     <!--STREET_BLVD_NUM_VALUE-->
                     <value xsi:type="SIMPLE_TEXT" value="22, Central street"/>
                 </parts>
                 <!--COUNTRY-->
                 <parts xsi:type="ELEMENT">
-                    <rc_id root="oid_value"/>
+                    <rc_id root="2.25.59260015898209801441064545640626222862"/>
                     <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id64"/>
                     <!--COUNTRY_VALUE-->
                     <value xsi:type="SIMPLE_TEXT" value="Bulgaria">
@@ -95,32 +103,32 @@
             </items>
             <!--GENERAL_PRACTITIONER-->
             <items xsi:type="CLUSTER">
-                <rc_id root="oid_value"/>
+                <rc_id root="2.25.277372859773327777137586241246492617454"/>
                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id220"/>
                 <!--GP_NAMES-->
                 <parts xsi:type="ELEMENT">
-                    <rc_id root="oid_value"/>
+                    <rc_id root="2.25.219349418377402729474138232052652923592"/>
                     <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id224"/>
                     <!--GP_NAMES_VALUE-->
                     <value xsi:type="SIMPLE_TEXT" value="Dimitar Todorov Popov"/>
                 </parts>
                 <!--GP_PRACTICE_ADDRESS-->
                 <parts xsi:type="ELEMENT">
-                    <rc_id root="oid_value"/>
+                    <rc_id root="2.25.81667354788899542793491740821110766196"/>
                     <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id226"/>
                     <!--GP_PRACTICE_ADDRESS_VALUE-->
                     <value xsi:type="SIMPLE_TEXT" value="303, Slivnitza blvd."/>
                 </parts>
                 <!--GP_PHONE-->
                 <parts xsi:type="ELEMENT">
-                    <rc_id root="oid_value"/>
+                    <rc_id root="2.25.143679354819004959707057114372919964399"/>
                     <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id228"/>
                     <!--GP_PHONE_VALUE-->
                     <value xsi:type="SIMPLE_TEXT" value="02989123456"/>
                 </parts>
                 <!--GP_PRACTICE_ID-->
                 <parts xsi:type="ELEMENT">
-                    <rc_id root="oid_value"/>
+                    <rc_id root="2.25.135792893519447144036199620680692201163"/>
                     <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id260"/>
                     <!--Data value xxx!!!!-->
                     <!--GP practice code-->
@@ -128,7 +136,7 @@
                 </parts>
                 <!--GP_UIN-->
                 <parts xsi:type="ELEMENT">
-                    <rc_id root="oid_value"/>
+                    <rc_id root="2.25.325067006299478250947835388439613745828"/>
                     <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id262"/>
                     <!--GP_UIN_VALUE-->
                     <value xsi:type="SIMPLE_TEXT" value="2300003052"/>
@@ -136,11 +144,11 @@
             </items>
             <!--OH_SERVICE-->
             <items xsi:type="CLUSTER">
-                <rc_id root="oid_value"/>
+                <rc_id root="2.25.216141628123345104295642038426450990097"/>
                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id137"/>
                 <!--OH_SERVICE_NAME-->
                 <parts xsi:type="ELEMENT">
-                    <rc_id root="oid_value"/>
+                    <rc_id root="2.25.135862213266423596038329190584167576600"/>
                     <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id154"/>
                     <!--OH_SERVICE_NAME_VALUE-->
                     <value xsi:type="SIMPLE_TEXT" value="Health Ltd.">
@@ -149,7 +157,7 @@
                 </parts>
                 <!--OH_SERVICE_ADDR-->
                 <parts xsi:type="ELEMENT">
-                    <rc_id root="oid_value"/>
+                    <rc_id root="2.25.28016238724718295256747372551369094615"/>
                     <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id183"/>
                     <!--Address of Occupational health service-->
                     <value xsi:type="SIMPLE_TEXT" value="Stara planina str. No. 22">
@@ -158,21 +166,21 @@
                 </parts>
                 <!--OH_PHONE-->
                 <parts xsi:type="ELEMENT">
-                    <rc_id root="oid_value"/>
+                    <rc_id root="2.25.335266110079048710294818487170266257882"/>
                     <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id245"/>
                     <!--OH_PHONE_VALUE-->
                     <value xsi:type="SIMPLE_TEXT" value="+359878123456"/>
                 </parts>
                 <!--OH_REGISTRY_ID-->
                 <parts xsi:type="ELEMENT">
-                    <rc_id root="oid_value"/>
+                    <rc_id root="2.25.154246153908330414764812757626450337664"/>
                     <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id255"/>
                     <!--OH_REGISTRY_ID_VALUE-->
                     <value xsi:type="SIMPLE_TEXT" value="681-1"/>
                 </parts>
                 <!--OH_SERVICE_VAT-->
                 <parts xsi:type="ELEMENT">
-                    <rc_id root="oid_value"/>
+                    <rc_id root="2.25.333243169101681779188626260888669396175"/>
                     <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id257"/>
                     <!--OH_SERVICE_VAT_VALUE-->
                     <value xsi:type="SIMPLE_TEXT" value="BG000520640"/>
@@ -181,19 +189,19 @@
         </content>
         <!--EMPLOYMENT_HISTORY-->
         <content xsi:type="SECTION">
-            <rc_id root="oid_value"/>
+            <rc_id root="2.25.132208686406731536957215324310596841312"/>
             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id266"/>
             <!--EMPLOYMENT_SECTION-->
             <members xsi:type="SECTION">
-                <rc_id root="oid_value"/>
+                <rc_id root="2.25.51733624740212370181651501577568865448"/>
                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id67"/>
                 <!--EMPLOYMENT_DATA-->
                 <members xsi:type="ENTRY">
-                    <rc_id root="oid_value"/>
+                    <rc_id root="2.25.101218866725411714479785819694924993654"/>
                     <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id267"/>
                     <!--EMPLOYER-->
                     <items xsi:type="ELEMENT">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.331852706243709189794421535872861213682"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id268"/>
                         <!--EMPLOYER_VALUE-->
                         <value xsi:type="SIMPLE_TEXT" value="Factory for producing and processing lead–acid batteries">
@@ -202,7 +210,7 @@
                     </items>
                     <!--PROFESSION-->
                     <items xsi:type="ELEMENT">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.46326482351995089747481729735427279737"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id277"/>
                         <!--PROFESSION_VALUE-->
                         <value xsi:type="SIMPLE_TEXT" value="Stock worker">
@@ -211,18 +219,18 @@
                     </items>
                     <!--EMPLOYMENT_DURATION-->
                     <items xsi:type="CLUSTER">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.209052144192136511534698094338902134501"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id269"/>
                         <!--START_EMPLOYMENT-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.237885949095831586214645137971665865625"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id271"/>
                             <!--START_EMPLOYMENT_DATE-->
                             <value xsi:type="DATE" value="2017-03-30"/>
                         </parts>
                         <!--END_EMPLOYMENT-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.118237079691711802380243386540948611787"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id275"/>
                             <!--END_EMPLOYMENT_DATE-->
                             <value xsi:type="DATE" value="2021-12-25"/>
@@ -230,14 +238,14 @@
                     </items>
                     <!--MISSED_PERIODIC_EXAM-->
                     <items xsi:type="ELEMENT">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.101012507397867567434412334598010295786"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id328"/>
                         <!--MISSED_PERIODIC-->
                         <value xsi:type="SIMPLE_TEXT" value="0"/>
                     </items>
                     <!--MISSED_EXAM-->
                     <items xsi:type="ELEMENT">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.31782945552717412765605593345708480143"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id330"/>
                         <!--MISSED_EXAM_VALUE-->
                         <value xsi:type="SIMPLE_TEXT" value="0"/>
@@ -245,76 +253,76 @@
                 </members>
                 <!--ILLNESS_DISABILITY_INCIDENT_REGISTRATIONS-->
                 <members xsi:type="ENTRY">
-                    <rc_id root="oid_value"/>
+                    <rc_id root="2.25.236724735996822437419513140204686577867"/>
                     <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id298"/>
                     <!--PROFESSIONAL_ILLNESSES-->
                     <!-- Start data for first professional illness -->
                     <items xsi:type="CLUSTER">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.326202026174145419090019741692743114773"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id299"/>
                         <!--NUMBER_OF_DOCUMENT-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.66061458776162089387678007827298851347"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id301"/>
                             <!--NUMBER_OF_DOCUMENT_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="1122/065 от 11.02.2021"/>
                         </parts>
                         <!--PROFESSIONAL_ILLNESS_DIAGNOSIS-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.30088122292230143113312353575390621122"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id303"/>
                             <!--PROFESSIONAL_ILLNESS_DIAGNOSIS_VALUE-->
-                            <value xsi:type="CODED_VALUE" code_system="ICD10_1998" code="G62.2" display_name="Polyneuropathy due to other toxic agents"/>
+                            <value xsi:type="CODED_VALUE" code_system="2.16.840.1.113883.6.3" code="G62.2" display_name="Polyneuropathy due to other toxic agents"/>
                         </parts>
                     </items>
                     <!-- End data for first professional illness -->
                     <!-- Start data for second professional illness -->
                     <items xsi:type="CLUSTER">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.309231409730107209336285589377186288026"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id299"/>
                         <!--NUMBER_OF_DOCUMENT-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.132679713531447938043129377983997314648"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id301"/>
                             <!--NUMBER_OF_DOCUMENT_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="1011/065 от 09.04.2021"/>
                         </parts>
                         <!--PROFESSIONAL_ILLNESS_DIAGNOSIS-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.285466910216035430004399021368338046107"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id303"/>
                             <!--PROFESSIONAL_ILLNESS_DIAGNOSIS_VALUE-->
-                            <value xsi:type="CODED_VALUE" code_system="ICD10_1998" code="N14.3" display_name="Nephropathy induced by heavy metals"/>
+                            <value xsi:type="CODED_VALUE" code_system="2.16.840.1.113883.6.3" code="N14.3" display_name="Nephropathy induced by heavy metals"/>
                         </parts>
                     </items>
                     <!-- End data for second professional illness -->
                     <!--LABOR_INCIDENTS-->
                     <items xsi:type="CLUSTER">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.273237249399038811307645462518424009302"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id317"/>
                         <!-- skip -->
                         <!--NUMBER_DOCUMENT_INCIDENT-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.30034082718626002383639061477904985359"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id319"/>
                             <!--NUMBER_DOCUMENT_INCIDENT_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="NI"/>
                         </parts>
                         <!--LABOR_INCIDENT_DIAGNOSIS-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.211573377960587909996599849815068492727"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id321"/>
                         </parts>
                         <!--DATE_OF_LABOR_INCIDENT-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.134312785004086466549287053397113248059"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id323"/>
                             <!--DATE_OF_LABOR_INCIDENT_VALUE-->
                             <value xsi:type="DATE" value="2020-05-31"/>
                         </parts>
                         <!--INCIDENT_LOCATION-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.192448292474787984926257976371818754640"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id325"/>
                             <!--INCIDENT_LOCATION_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="originalText_value">
@@ -324,35 +332,35 @@
                     </items>
                     <!--LABOR_EXEMPTIONS-->
                     <items xsi:type="CLUSTER">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.177237924117847769298174828385377174737"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id93"/>
                         <!-- skip -->
                         <!--EXEMPTION_DIAGNOSIS-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.39116572816870832562795511742583006516"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id95"/>
                         </parts>
                         <!--WORKPLACE_RELOCATION-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.216800951194376415557339259341134048060"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id98"/>
                             <!--WORKPLACE_RELOCATION_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="originalText_value"/>
                         </parts>
                         <!--EXEMPTION_DURATION-->
                         <parts xsi:type="CLUSTER">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.122259061428408687387436847840096502214"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id102"/>
                             <!--START_DATE-->
                             <parts xsi:type="ELEMENT">
-                                <rc_id root="oid_value"/>
+                                <rc_id root="2.25.185301876428908919043719670522458491027"/>
                                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id104"/>
                                 <!--START_DATE_VALUE-->
                                 <value xsi:type="DATE" value="1924-10-07"/>
                             </parts>
                             <!--END_DATE-->
                             <parts xsi:type="ELEMENT">
-                                <rc_id root="oid_value"/>
+                                <rc_id root="2.25.130868913419890719841875576361390237523"/>
                                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id106"/>
                                 <!--END_DATE_VALUE-->
                                 <value xsi:type="DATE" value="2020-09-08"/>
@@ -360,7 +368,7 @@
                         </parts>
                         <!--EXEMPTION_PROFESSION-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.230768790549709863123051515554619887837"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id109"/>
                             <!--EXEMPTION_PROFESSION_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="originalText_value">
@@ -370,23 +378,23 @@
                     </items>
                     <!--PERMANENT_WORK_DISABILITY-->
                     <items xsi:type="CLUSTER">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.128548541747467140092936280074692853145"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id138"/>
                         <!--NUMBER_DOCUMENT_DISABILITY-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.170612563721385735583808529890987291127"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id140"/>
                             <!--NUMBER_DOCUMENT_DISABILITY_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="originalText_value"/>
                         </parts>
                         <!--DISABILITY_REASON_DIAGNOSIS-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.18973543208692158694844571924943855137"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id142"/>
                         </parts>
                         <!--DISABILITY_LEVEL-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.189158115157096626657080205263813154495"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id144"/>
                             <!--DISABILITY_LEVEL_LEVEL-->
                             <value xsi:type="SIMPLE_TEXT" value="Above 90%">
@@ -396,11 +404,11 @@
                     </items>
                 </members>
                 <members xsi:type="ENTRY">
-                    <rc_id root="oid_value"/>
+                    <rc_id root="2.25.166580871556371193002778076344979661624"/>
                     <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id152"/>
                     <!--WORKPLACE_DESCRIPTION-->
                     <items xsi:type="ELEMENT">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.203828298894948779797158346783410964755"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id172"/>
                         <!--WORKPLACE_DESCRIPTION_VALUE-->
                         <value xsi:type="SIMPLE_TEXT" value="Склад за акумулатори">
@@ -409,7 +417,7 @@
                     </items>
                     <!--WORKPLACE_ACTIVITY_DESCRIPTION-->
                     <items xsi:type="ELEMENT">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.262343956237363920427361804887660382565"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id156"/>
                         <!--WORKPLACE_ACTIVITY_DESCRIPTION_VALUE-->
                         <value xsi:type="SIMPLE_TEXT" value="Складов работник">
@@ -418,15 +426,15 @@
                     </items>
                     <!--WORKPLACE_FACTORS-->
                     <items xsi:type="CLUSTER">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.85784160555215396298837709201631578792"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id170"/>
                         <!--MICROCLIMATE-->
                         <parts xsi:type="CLUSTER">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.202447981046736641345186212654767373869"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id201"/>
                             <!--TEMPERATURE-->
                             <parts xsi:type="ELEMENT">
-                                <rc_id root="oid_value"/>
+                                <rc_id root="2.25.293414681105113808032056355745925187166"/>
                                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id204"/>
                                 <!--TEMPERATURE_VALUE-->
                                 <value xsi:type="PHYSICAL_QUANTITY" value="18.0">
@@ -435,7 +443,7 @@
                             </parts>
                             <!--HUMIDITY-->
                             <parts xsi:type="ELEMENT">
-                                <rc_id root="oid_value"/>
+                                <rc_id root="2.25.190428491310959442922309503766138839275"/>
                                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id206"/>
                                 <!--HUMIDITY_VALUE-->
                                 <value xsi:type="PHYSICAL_QUANTITY" value="80.0">
@@ -444,7 +452,7 @@
                             </parts>
                             <!--WIND_SPEED-->
                             <parts xsi:type="ELEMENT">
-                                <rc_id root="oid_value"/>
+                                <rc_id root="2.25.160722732214236448677039405337865920107"/>
                                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id207"/>
                                 <!--WIND_SPEED_VALUE-->
                                 <value xsi:type="PHYSICAL_QUANTITY" value="0">
@@ -453,7 +461,7 @@
                             </parts>
                             <!--ATM_PRESSURE-->
                             <parts xsi:type="ELEMENT">
-                                <rc_id root="oid_value"/>
+                                <rc_id root="2.25.205708215955928352092775314963599882198"/>
                                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id114"/>
                                 <!--CODE_VALUE-->
                                 <value xsi:type="SIMPLE_TEXT" value="2301"/>
@@ -461,25 +469,25 @@
                         </parts>
                         <!--LIGHTING-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.312846723520079856101621041261264927407"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id208"/>
                             <!--LIGHTING_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="originalText_value"/>
                         </parts>
                         <!--NOISE-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.59527050294024848801153224317755528012"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id212"/>
                             <!--CODE_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="2101"/>
                         </parts>
                         <!--VIBRATIONS-->
                         <parts xsi:type="CLUSTER">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.33138455379655205643198769057997880423"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id213"/>
                             <!--COMMON_VIBRATIONS-->
                             <parts xsi:type="ELEMENT">
-                                <rc_id root="oid_value"/>
+                                <rc_id root="2.25.238223374643153780749936033707391593092"/>
                                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id216"/>
                                 <!--COMMON_VIB_VALUE-->
                                 <!--CODE_VALUE-->
@@ -487,7 +495,7 @@
                             </parts>
                             <!--LOCAL_VIBRATIONS-->
                             <parts xsi:type="ELEMENT">
-                                <rc_id root="oid_value"/>
+                                <rc_id root="2.25.146839189143414345548491722088216149035"/>
                                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id218"/>
                                 <!--CODE_VALUE-->
                                 <value xsi:type="SIMPLE_TEXT" value="2202"/>
@@ -495,52 +503,52 @@
                         </parts>
                         <!--IONIZING_RADIATION-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.284482680850328684070495955026203021902"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id219"/>
                             <!--CODE_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="2601"/>
                         </parts>
                         <!--NONIONIZING_RADIATION-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.41461337740935951693580141464413298052"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id221"/>
                             <!--CODE_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="2501"/>
                         </parts>
                         <!--DUST_TYPE-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.262538778777040726513938725227767698503"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id222"/>
                             <!--CODE_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="5101"/>
                         </parts>
                         <!--CHEMICAL_AGENTS-->
                         <parts xsi:type="CLUSTER">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.288787791456163528671970750849680833566"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id232"/>
                             <!--CHEMICAL_AGENT 1-->
                             <parts xsi:type="ELEMENT">
-                                <rc_id root="oid_value"/>
+                                <rc_id root="2.25.78442906929911479888619633551774968614"/>
                                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id234"/>
                                 <!--CHEMICAL_AGENT_VALUE-->
                                 <value xsi:type="SIMPLE_TEXT" value="Олово и съединенията му"/>
                             </parts>
                             <!--CODE-->
                             <parts xsi:type="ELEMENT">
-                                <rc_id root="oid_value"/>
+                                <rc_id root="2.25.179000985256635640295292971054866086273"/>
                                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id81"/>
                                 <!--CODE_VALUE-->
                                 <value xsi:type="SIMPLE_TEXT" value="1101"/>
                             </parts>
                             <!--CAS_NUMBER-->
                             <parts xsi:type="ELEMENT">
-                                <rc_id root="oid_value"/>
+                                <rc_id root="2.25.103113764638420413729107000713000196219"/>
                                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id609"/>
-                                <value xsi:type="CODED_VALUE" code_system="CAS" code="7439-92-1"/>
+                                <value xsi:type="CODED_VALUE" code_system="2.16.840.1.113883.6.61" code="7439-92-1"/>
                             </parts>
                             <!--AIR_CONCENTRATION-->
                             <parts xsi:type="ELEMENT">
-                                <rc_id root="oid_value"/>
+                                <rc_id root="2.25.279673181478822378335570575567642349384"/>
                                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id611"/>
                                 <value xsi:type="PHYSICAL_QUANTITY" value="120.0">
                                     <unit value="ug/m3"/>
@@ -549,18 +557,18 @@
                         </parts>
                         <!-- Chemical agent 2 -->
                         <parts xsi:type="CLUSTER">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.152977396540526767851007520259935323747"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id232"/>
                             <!--CHEMICAL_AGENT 1-->
                             <parts xsi:type="ELEMENT">
-                                <rc_id root="oid_value"/>
+                                <rc_id root="2.25.123930950395066893249521325772318949508"/>
                                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id234"/>
                                 <!--CHEMICAL_AGENT_VALUE-->
                                 <value xsi:type="SIMPLE_TEXT" value="Органични съединения на оловото: тетраетилолово, тетраметилолово и др."/>
                             </parts>
                             <!--CODE-->
                             <parts xsi:type="ELEMENT">
-                                <rc_id root="oid_value"/>
+                                <rc_id root="2.25.272093265362154338438865867554400073121"/>
                                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id81"/>
                                 <!--CODE_VALUE-->
                                 <value xsi:type="SIMPLE_TEXT" value="1224"/>
@@ -568,11 +576,11 @@
                         </parts>
                         <!--BIOLOGICAL_AGENTS-->
                         <parts xsi:type="CLUSTER">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.306686695619814815180615015476154254688"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id236"/>
                             <!--BIO_CODE-->
                             <parts xsi:type="ELEMENT">
-                                <rc_id root="oid_value"/>
+                                <rc_id root="2.25.54324923587564862004140515326016999815"/>
                                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id238"/>
                                 <!--CODE_VALUE-->
                                 <value xsi:type="SIMPLE_TEXT" value="3101"/>
@@ -580,39 +588,39 @@
                         </parts>
                         <!--WORK_POSTURE-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.142768517350265665215483434840676700953"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id242"/>
                             <!--WORK_POSTURE_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="Dynamic"/>
                         </parts>
                         <!--MANUAL_HEAVYLOAD_LIFTING-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.25370584665186393838916287728379668671"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id243"/>
                             <!--CODE_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="4101"/>
                         </parts>
                         <!--MONOTONOUS_WORK_ACTIVITY-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.32008890108057236466252874584704413852"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id244"/>
                             <!--MONOTONOUS_WORK_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="0"/>
                         </parts>
                         <!--NEURO_PSY_TENSION-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.311287132332780007191183121072487583934"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id246"/>
                             <!--CODE_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="4201"/>
                         </parts>
                         <!--WORK_ACTIVITY_ORGANIZATION-->
                         <parts xsi:type="CLUSTER">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.298306350957737020980912534636961636628"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id247"/>
                             <!--OPERATION_MODE-->
                             <parts xsi:type="ELEMENT">
-                                <rc_id root="oid_value"/>
+                                <rc_id root="2.25.181514439402739297487975966835960409507"/>
                                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id249"/>
                                 <!--OPERATION_MODE_VALUE-->
                                 <value xsi:type="SIMPLE_TEXT" value="discontinuous mode of work">
@@ -621,7 +629,7 @@
                             </parts>
                             <!--WORKTIME_DURATION-->
                             <parts xsi:type="ELEMENT">
-                                <rc_id root="oid_value"/>
+                                <rc_id root="2.25.69503720035623675374302974246715644922"/>
                                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id250"/>
                                 <!--WORKTIME_VALUE-->
                                 <value xsi:type="SIMPLE_TEXT" value="нормално работно време">
@@ -630,7 +638,7 @@
                             </parts>
                             <!--PHYSIOLOGICAL_MODE_REST-->
                             <parts xsi:type="ELEMENT">
-                                <rc_id root="oid_value"/>
+                                <rc_id root="2.25.120137404651155010658852768164888377221"/>
                                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id251"/>
                                 <!--SIMPLE_TEXT-->
                                 <value xsi:type="SIMPLE_TEXT" value="1"/>
@@ -638,7 +646,7 @@
                         </parts>
                         <!--OTHER_FACTORS-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.191045250142603747333207006065943511173"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id252"/>
                             <!--OTHER_FACTORS_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="няма">
@@ -650,22 +658,22 @@
                 </members>
                 <!--PRELIMINARY_MEDICAL_EXAMS No. 1 start-->
                 <members xsi:type="ENTRY">
-                    <rc_id root="oid_value"/>
+                    <rc_id root="2.25.283119931077213386137256560980262579168"/>
                     <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id286"/>
                     <!--HAS_PASSED_EXAMINATION-->
                     <items xsi:type="ELEMENT">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.96682566925827816029735174626108952232"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id287"/>
                         <!--HAS_PASSED_EXAMINATION_VALUE-->
                         <value xsi:type="SIMPLE_TEXT" value="1"/>
                     </items>
                     <!--CARD_PRELIMINARY_EXAM_DATA-->
                     <items xsi:type="CLUSTER">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.242260363060683885386856673456293622370"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id293"/>
                         <!--CARD_ISSUED_BY_DOCTOR-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.78275603887142100291257360905861621391"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id295"/>
                             <!--CARD_ISSUED_BY_DOCTOR_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="Георги Иванов">
@@ -674,14 +682,14 @@
                         </parts>
                         <!--CARD_ISSUED_DATE-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.258287181338328301640365428599003073478"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id344"/>
                             <!--CARD_ISSUED_DATE_VALUE-->
                             <value xsi:type="DATE" value="2017-03-22"/>
                         </parts>
                         <!--CARD_FOR_PROFESSION-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.90515024017176834994542424493223380131"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id346"/>
                             <!--CARD_FOR_PROFESSION_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="Складов работник">
@@ -690,14 +698,14 @@
                         </parts>
                         <!--EXAM_DATE-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.64225818059804402683948467804427076034"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id360"/>
                             <!--EXAM_DATE_VALUE-->
                             <value xsi:type="DATE" value="2017-03-20"/>
                         </parts>
                         <!--DOCTOR_CONCLUSION-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.283890356843021723935701808362549127456"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id382"/>
                             <!--DOCTOR_CONCLUSION_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="Може да упражнява професията Складов работник до 3 год след назначението">
@@ -709,15 +717,15 @@
                 <!--PRELIMINARY_MEDICAL_EXAMS No. 1 end-->
                 <!--PRELIMINARY_OBLIGATORY_EXAM-->
                 <members xsi:type="ENTRY">
-                    <rc_id root="oid_value"/>
+                    <rc_id root="2.25.234448446931790354189917547088006367087"/>
                     <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id123"/>
                     <!--COMMISSION-->
                     <items xsi:type="CLUSTER">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.231027639675647612270361509529039195125"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id403"/>
                         <!--ADDRESS-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.236986121634358909105834152707389807802"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id405"/>
                             <!--ADDRESS_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="originalText_value">
@@ -726,7 +734,7 @@
                         </parts>
                         <!--TITLE-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.184210506352252142886857111895733773840"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id413"/>
                             <!--TITLE_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="originalText_value">
@@ -735,18 +743,18 @@
                         </parts>
                         <!--DATE-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.243246288130362253885221409156930546948"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id421"/>
                             <!--DATE_VALUE-->
                             <value xsi:type="DATE" value="2082-05-04"/>
                         </parts>
                         <!--CONCLUSION_CONCLUSION-->
                         <parts xsi:type="CLUSTER">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.217802158828832313172899839374935610938"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id429"/>
                             <!--PROFESSION_OK-->
                             <parts xsi:type="ELEMENT">
-                                <rc_id root="oid_value"/>
+                                <rc_id root="2.25.241793665582398520629157495271705373134"/>
                                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id431"/>
                                 <!--PROFESSION_OK_VALUE-->
                                 <value xsi:type="SIMPLE_TEXT" value="originalText_value">
@@ -755,7 +763,7 @@
                             </parts>
                             <!--WORKPLACE_OK-->
                             <parts xsi:type="ELEMENT">
-                                <rc_id root="oid_value"/>
+                                <rc_id root="2.25.1613656315376690536969499973448865845"/>
                                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id445"/>
                                 <!--WORKPLACE_OK_VALUE-->
                                 <value xsi:type="SIMPLE_TEXT" value="originalText_value">
@@ -764,11 +772,11 @@
                             </parts>
                             <!--CONDITIONS-->
                             <parts xsi:type="CLUSTER">
-                                <rc_id root="oid_value"/>
+                                <rc_id root="2.25.150119948605438105868229370945919079087"/>
                                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id235"/>
                                 <!--CONDITION-->
                                 <parts xsi:type="ELEMENT">
-                                    <rc_id root="oid_value"/>
+                                    <rc_id root="2.25.81220661934392696114520426814366522839"/>
                                     <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id240"/>
                                     <!--CONDITION_VALUE-->
                                     <value xsi:type="SIMPLE_TEXT" value="originalText_value">
@@ -778,11 +786,11 @@
                             </parts>
                             <!--PROFESSION_EXCEPTIONS-->
                             <parts xsi:type="CLUSTER">
-                                <rc_id root="oid_value"/>
+                                <rc_id root="2.25.245523703368316993110989349349863012368"/>
                                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id69"/>
                                 <!--PROFESSION-->
                                 <parts xsi:type="ELEMENT">
-                                    <rc_id root="oid_value"/>
+                                    <rc_id root="2.25.290526139017701415491764245938507696269"/>
                                     <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id71"/>
                                     <!--PROFESSION_VALUE-->
                                     <value xsi:type="SIMPLE_TEXT" value="originalText_value">
@@ -791,7 +799,7 @@
                                 </parts>
                                 <!--INDUSTRY-->
                                 <parts xsi:type="ELEMENT">
-                                    <rc_id root="oid_value"/>
+                                    <rc_id root="2.25.192804999764577255660225661851972999867"/>
                                     <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id79"/>
                                     <!--INDUSTRY_VALUE-->
                                     <value xsi:type="SIMPLE_TEXT" value="originalText_value">
@@ -804,18 +812,18 @@
                 </members>
                 <!--PERIODIC_MEDICAL_EXAMS No. 1-->
                 <members xsi:type="ENTRY">
-                    <rc_id root="oid_value"/>
+                    <rc_id root="2.25.32994713204645729959165608860575047604"/>
                     <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id513"/>
                     <!--EXAM_WORKPLACE-->
                     <items xsi:type="ELEMENT">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.131610770774772400785723117629725557251"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id514"/>
                         <!--EXAM_WORKPLACE_VALUE-->
                         <value xsi:type="SIMPLE_TEXT" value="Склад за акумулатори"/>
                     </items>
                     <!--EXAM_FOR_PROFESSION-->
                     <items xsi:type="ELEMENT">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.336828455618333410946265533868177305582"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id527"/>
                         <!--EXAM_FOR_PROFESSION_VALUE-->
                         <value xsi:type="SIMPLE_TEXT" value="Складов работник">
@@ -824,21 +832,21 @@
                     </items>
                     <!--EXAM_DATE-->
                     <items xsi:type="ELEMENT">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.168056781973747811175826696217898777130"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id553"/>
                         <!--EXAM_DATE_VALUE-->
                         <value xsi:type="DATE" value="2020-07-21"/>
                     </items>
                     <!--EXAM_AUTHORITY-->
                     <items xsi:type="ELEMENT">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.256315013475975956455330915460699121352"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id561"/>
                         <!--EXAM_AUTHORITY_VALUE-->
                         <value xsi:type="SIMPLE_TEXT" value="Health Ltd."/>
                     </items>
                     <!--DOCTOR_SPECIALTY-->
                     <items xsi:type="ELEMENT">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.97907547920927032819138102325533561972"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id563"/>
                         <!--DOCTOR_SPECIALTY_VALUE-->
                         <value xsi:type="SIMPLE_TEXT" value="лекар по трудова медицина">
@@ -847,7 +855,7 @@
                     </items>
                     <!--EXAM_DESCRIPTION-->
                     <items xsi:type="ELEMENT">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.197523031820792546196134892070962334757"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id577"/>
                         <!--EXAM_DESCRIPTION_VALUE-->
                         <value xsi:type="SIMPLE_TEXT" value="Изследване на олово в кръвта">
@@ -856,23 +864,23 @@
                     </items>
                     <!--BIOLOGICAL_MONITORING-->
                     <items xsi:type="CLUSTER">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.37110221151279080188801036842684018522"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id614"/>
                         <!--AGENT-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.190558368623072003261972771836200630096"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id615"/>
-                            <value xsi:type="CODED_VALUE" code_system="CAS" code="7439-92-1"/>
+                            <value xsi:type="CODED_VALUE" code_system="2.16.840.1.113883.6.61" code="7439-92-1"/>
                         </parts>
                         <!--SPECIMEN-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.23066409575391444176812368535686358276"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id617"/>
                             <value xsi:type="SIMPLE_TEXT" value="кръв"/>
                         </parts>
                         <!--RESULT-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.331180047752206756391994585328854038723"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id619"/>
                             <value xsi:type="PHYSICAL_QUANTITY" value="55.0">
                                 <unit value="ug/dL"/>
@@ -880,10 +888,10 @@
                         </parts>
                         <!--REFERENCE_RANGE-->
                         <parts xsi:type="CLUSTER">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.228190436831571579540869465731729186549"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id622"/>
                             <parts xsi:type="ELEMENT">
-                                <rc_id root="oid_value"/>
+                                <rc_id root="2.25.17789124754048860130649307351789970279"/>
                                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id630"/>
                                 <value xsi:type="PHYSICAL_QUANTITY" value="25.0">
                                     <unit value="ug/dL"/>
@@ -893,32 +901,32 @@
                     </items>
                     <!--CONCLUSION-->
                     <items xsi:type="CLUSTER">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.97508863954970476419221235203917698320"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id585"/>
                         <!--CLINICALLY_FIT-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.197752771454916024219093853885021590699"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id587"/>
                             <!--CLINICALLY_FIT_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="1"/>
                         </parts>
                         <!--DISPENSARIZATION_YESNO-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.62811518955244574325917339399514118668"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id594"/>
                             <!--DISPENSARIZATION_YESNO_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="0"/>
                         </parts>
                         <!--HOSPITALIZATION_YESNO-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.149722029229227073556563181658642904769"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id596"/>
                             <!--HOSPITALIZATION_YESNO_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="0"/>
                         </parts>
                         <!--NEEDS_EMPLOYMENT-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.17705505389028263540884029440864377075"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id598"/>
                             <!--NEEDS_EMPLOYMENT_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="0"/>
@@ -927,18 +935,18 @@
                 </members>
                 <!--PERIODIC_MEDICAL_EXAMS No. 2-->
                 <members xsi:type="ENTRY">
-                    <rc_id root="oid_value"/>
+                    <rc_id root="2.25.302916185097506040224310109753328166357"/>
                     <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id513"/>
                     <!--EXAM_WORKPLACE-->
                     <items xsi:type="ELEMENT">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.86046158178767166931035707680378009462"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id514"/>
                         <!--EXAM_WORKPLACE_VALUE-->
                         <value xsi:type="SIMPLE_TEXT" value="Склад за акумулатори"/>
                     </items>
                     <!--EXAM_FOR_PROFESSION-->
                     <items xsi:type="ELEMENT">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.165701481287155509153179997666567952446"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id527"/>
                         <!--EXAM_FOR_PROFESSION_VALUE-->
                         <value xsi:type="SIMPLE_TEXT" value="Складов работник">
@@ -947,21 +955,21 @@
                     </items>
                     <!--EXAM_DATE-->
                     <items xsi:type="ELEMENT">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.31280833991245852151833224403545268803"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id553"/>
                         <!--EXAM_DATE_VALUE-->
                         <value xsi:type="DATE" value="2020-10-21"/>
                     </items>
                     <!--EXAM_AUTHORITY-->
                     <items xsi:type="ELEMENT">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.143096017058580800057898691222284461405"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id561"/>
                         <!--EXAM_AUTHORITY_VALUE-->
                         <value xsi:type="SIMPLE_TEXT" value="Health Ltd."/>
                     </items>
                     <!--DOCTOR_SPECIALTY-->
                     <items xsi:type="ELEMENT">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.271087289335851297186869762414652731891"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id563"/>
                         <!--DOCTOR_SPECIALTY_VALUE-->
                         <value xsi:type="SIMPLE_TEXT" value="лекар по трудова медицина">
@@ -970,7 +978,7 @@
                     </items>
                     <!--EXAM_DESCRIPTION-->
                     <items xsi:type="ELEMENT">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.307513904045846578692543727039504782840"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id577"/>
                         <!--EXAM_DESCRIPTION_VALUE-->
                         <value xsi:type="SIMPLE_TEXT" value="Изследване на олово в урината">
@@ -979,23 +987,23 @@
                     </items>
                     <!--BIOLOGICAL_MONITORING-->
                     <items xsi:type="CLUSTER">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.293954374381158041982598132152262083130"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id614"/>
                         <!--AGENT-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.153098880326945373645748731622782793361"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id615"/>
-                            <value xsi:type="CODED_VALUE" code_system="CAS" code="7439-92-1"/>
+                            <value xsi:type="CODED_VALUE" code_system="2.16.840.1.113883.6.61" code="7439-92-1"/>
                         </parts>
                         <!--SPECIMEN-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.304034714165842544424483165531702593779"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id617"/>
                             <value xsi:type="SIMPLE_TEXT" value="урина"/>
                         </parts>
                         <!--RESULT-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.110137222082605353184494440822497792846"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id619"/>
                             <value xsi:type="PHYSICAL_QUANTITY" value="0.25">
                                 <unit value="umol/L"/>
@@ -1003,10 +1011,10 @@
                         </parts>
                         <!--REFERENCE_RANGE-->
                         <parts xsi:type="CLUSTER">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.261268239677679702069336657804583372422"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id622"/>
                             <parts xsi:type="ELEMENT">
-                                <rc_id root="oid_value"/>
+                                <rc_id root="2.25.146418170479468478932263714744578222021"/>
                                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id630"/>
                                 <value xsi:type="PHYSICAL_QUANTITY" value="0.10">
                                     <unit value="umol/L"/>
@@ -1016,44 +1024,44 @@
                     </items>
                     <!--CONCLUSION-->
                     <items xsi:type="CLUSTER">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.293595405328587357711134568920584405340"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id585"/>
                         <!--CLINICALLY_FIT-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.92931742726508072131412046299135901702"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id587"/>
                             <!--CLINICALLY_FIT_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="0"/>
                         </parts>
                         <!--ILLNESSES-->
                         <parts xsi:type="CLUSTER">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.280717814547531523082579694802131252987"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id590"/>
                             <!--ILLNESS-->
                             <parts xsi:type="ELEMENT">
-                                <rc_id root="oid_value"/>
+                                <rc_id root="2.25.172347826636847303741960730253422150166"/>
                                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id592"/>
                                 <!--ILLNESS_VALUE-->
-                                <value xsi:type="CODED_VALUE" code_system="ICD10_1998" code="G62.2" display_name="Polyneuropathy due to other toxic agents"/>
+                                <value xsi:type="CODED_VALUE" code_system="2.16.840.1.113883.6.3" code="G62.2" display_name="Polyneuropathy due to other toxic agents"/>
                             </parts>
                         </parts>
                         <!--DISPENSARIZATION_YESNO-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.167010366266588702891655209145565167344"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id594"/>
                             <!--DISPENSARIZATION_YESNO_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="0"/>
                         </parts>
                         <!--HOSPITALIZATION_YESNO-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.231058355578597256809292911877271472079"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id596"/>
                             <!--HOSPITALIZATION_YESNO_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="0"/>
                         </parts>
                         <!--NEEDS_EMPLOYMENT-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.94741503008008951724481871787848774150"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id598"/>
                             <!--NEEDS_EMPLOYMENT_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="1"/>
@@ -1062,58 +1070,58 @@
                 </members>
                 <!--PERIODIC_OBLIGATORY_EXAM-->
                 <members xsi:type="ENTRY">
-                    <rc_id root="oid_value"/>
+                    <rc_id root="2.25.329394002002376858774697666439707478105"/>
                     <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id124"/>
                     <!--COMMISSION-->
                     <items xsi:type="CLUSTER">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.213667998575048810654486773568075147380"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id175"/>
                         <!--ADDRESS-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.257388683804418354073607903053708839957"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id177"/>
                             <!--ADDRESS_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="Stara planina str. No. 22"/>
                         </parts>
                         <!--TITLE-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.301473137636918376637447470551480894920"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id191"/>
                             <!--TITLE_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="Комисия на службата по трудова медицина Health Ltd."/>
                         </parts>
                         <!--DATE-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.56303828612822698891696933813777582056"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id193"/>
                             <!--DATE-->
                             <value xsi:type="DATE" value="2020-10-21"/>
                         </parts>
                         <!--COMMISSION_CONCLUSION-->
                         <parts xsi:type="CLUSTER">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.160902961069822019511317535169701585711"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id600"/>
                             <!--PROFESSION_OK-->
                             <parts xsi:type="ELEMENT">
-                                <rc_id root="oid_value"/>
+                                <rc_id root="2.25.328907428737503398511820045371746783530"/>
                                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id602"/>
                                 <!--PROFESSION_OK_VALUE-->
                                 <value xsi:type="SIMPLE_TEXT" value="0"/>
                             </parts>
                             <!--WORKPLACE_OK-->
                             <parts xsi:type="ELEMENT">
-                                <rc_id root="oid_value"/>
+                                <rc_id root="2.25.336528600950163138211283133476904475972"/>
                                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id195"/>
                                 <!--WORKPLACE_OK_VALUE-->
                                 <value xsi:type="SIMPLE_TEXT" value="Работната среда е неподходяща"/>
                             </parts>
                             <!--CONDITIONS-->
                             <parts xsi:type="CLUSTER">
-                                <rc_id root="oid_value"/>
+                                <rc_id root="2.25.320643977154271507296310117928407943155"/>
                                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id605"/>
                                 <!--CONDITION-->
                                 <parts xsi:type="ELEMENT">
-                                    <rc_id root="oid_value"/>
+                                    <rc_id root="2.25.221533182403984299040192692328783037330"/>
                                     <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id607"/>
                                     <!--CONDITION_VALUE-->
                                     <value xsi:type="SIMPLE_TEXT" value="Без опасни химични агенти">
@@ -1126,43 +1134,43 @@
                 </members>
                 <!--CONCLUSION-->
                 <members xsi:type="ENTRY">
-                    <rc_id root="oid_value"/>
+                    <rc_id root="2.25.319704890038733999422521538828961672215"/>
                     <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id332"/>
                     <!--COMMISSION-->
                     <items xsi:type="CLUSTER">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.248440201739357307471528199615563427085"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id333"/>
                         <!--ADDRESS-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.66399645336900708447008355028739457683"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id335"/>
                             <!--ADDRESS_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="originalText_value"/>
                         </parts>
                         <!--TITLE-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.222066979042783891952036399032651768473"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id337"/>
                             <!--TITLE_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="originalText_value"/>
                         </parts>
                         <!--DATE-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.120933057976779549181744325549424463370"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id339"/>
                             <!--DATE_VALUE-->
                             <value xsi:type="DATE" value="2071-09-30"/>
                         </parts>
                         <!--POSITIVE_CONC-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.322737129022757801570673790749727869218"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id341"/>
                             <!--POSITIVE_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="originalText_value"/>
                         </parts>
                         <!--NEGATIVE_CONC-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.23907721795344420202996239259553138417"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id343"/>
                             <!--NEGATIVE_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="1"/>
@@ -1171,15 +1179,15 @@
                 </members>
                 <!--INDIVIDUAL_EXAMS-->
                 <members xsi:type="ENTRY">
-                    <rc_id root="oid_value"/>
+                    <rc_id root="2.25.243303508752330125109023900863987040596"/>
                     <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id349"/>
                     <!--EXAM_DATA-->
                     <items xsi:type="CLUSTER">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.280092661455499358033063843694876651"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id350"/>
                         <!--OFFICE_TITLE-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.294515692568190895992362357986819641447"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id352"/>
                             <!--TITLE_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="originalText_value">
@@ -1188,7 +1196,7 @@
                         </parts>
                         <!--OFFICE_ADDRESS-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.82725034646892965021852164341889687875"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id363"/>
                             <!--ADDRESS_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="originalText_value">
@@ -1197,7 +1205,7 @@
                         </parts>
                         <!--OFFICE_SERVES-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.311752288117222788298904884043888696926"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id375"/>
                             <!--SERVES_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="originalText_value">
@@ -1206,21 +1214,21 @@
                         </parts>
                         <!--VISIT_DATE-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.333889468527921971471393469368509770302"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id400"/>
                             <!--DATE_VALUE-->
                             <value xsi:type="DATE" value="2020-04-08"/>
                         </parts>
                         <!--VISIT_DESC-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.109300827924496802479961315323243019105"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id402"/>
                             <!--VISIT_DESC_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="originalText_value"/>
                         </parts>
                         <!--ACTION_DESC-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.144171492371320864120278351189576507046"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id408"/>
                             <!--ACTION_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="originalText_value">
@@ -1229,7 +1237,7 @@
                         </parts>
                         <!--OTHER_COMMENTS-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.75171326794636625244874662595179232848"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id423"/>
                             <!--OTHERS_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="originalText_value"/>
@@ -1239,14 +1247,14 @@
             </members>
             <!--EMPLOYMENT_SECTION-->
             <members xsi:type="SECTION">
-                <rc_id root="oid_value"/>
+                <rc_id root="2.25.297241795630106497999460820904666858308"/>
                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id67"/>
                 <members xsi:type="ENTRY">
-                    <rc_id root="oid_value"/>
+                    <rc_id root="2.25.226532696972322801973702374491237599933"/>
                     <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id267"/>
                     <!--EMPLOYER-->
                     <items xsi:type="ELEMENT">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.161636182847095157103964312603768535954"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id268"/>
                         <!--EMPLOYER_VALUE-->
                         <value xsi:type="SIMPLE_TEXT" value="Factory One two for producing and processing lead–acid batteries">
@@ -1255,7 +1263,7 @@
                     </items>
                     <!--PROFESSION-->
                     <items xsi:type="ELEMENT">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.266820156771362333532569741283785491499"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id277"/>
                         <!--PROFESSION_VALUE-->
                         <value xsi:type="SIMPLE_TEXT" value="Stock worker">
@@ -1264,18 +1272,18 @@
                     </items>
                     <!--EMPLOYMENT_DURATION-->
                     <items xsi:type="CLUSTER">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.247454750181389685964425644148021457266"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id269"/>
                         <!--START_EMPLOYMENT-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.269938061817923873568010598372392660237"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id271"/>
                             <!--START_EMPLOYMENT_DATE-->
                             <value xsi:type="DATE" value="2017-03-30"/>
                         </parts>
                         <!--END_EMPLOYMENT-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.40361216392520430931654830733366247279"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id275"/>
                             <!--END_EMPLOYMENT_DATE-->
                             <value xsi:type="DATE" value="2021-12-25"/>
@@ -1283,14 +1291,14 @@
                     </items>
                     <!--MISSED_PERIODIC_EXAM-->
                     <items xsi:type="ELEMENT">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.30484270624745636587202344488670047729"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id328"/>
                         <!--MISSED_PERIODIC-->
                         <value xsi:type="SIMPLE_TEXT" value="0"/>
                     </items>
                     <!--MISSED_EXAM-->
                     <items xsi:type="ELEMENT">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.255989056166210423220807447707972250962"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id330"/>
                         <!--MISSED_EXAM_VALUE-->
                         <value xsi:type="SIMPLE_TEXT" value="0"/>
@@ -1298,35 +1306,35 @@
                 </members>
                 <!--ILLNESS_DISABILITY_INCIDENT_REGISTRATIONS-->
                 <members xsi:type="ENTRY">
-                    <rc_id root="oid_value"/>
+                    <rc_id root="2.25.319908191726197372803350020322560400239"/>
                     <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id298"/>
                     <!--LABOR_INCIDENTS-->
                     <items xsi:type="CLUSTER">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.241798267969966906447371326603942056906"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id317"/>
                         <!-- skip -->
                         <!--NUMBER_DOCUMENT_INCIDENT-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.13524134104882939025528465994721407746"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id319"/>
                             <!--NUMBER_DOCUMENT_INCIDENT_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="NI"/>
                         </parts>
                         <!--LABOR_INCIDENT_DIAGNOSIS-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.136145871651188922403193683105230818575"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id321"/>
                         </parts>
                         <!--DATE_OF_LABOR_INCIDENT-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.178810879577141244492252312028948223051"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id323"/>
                             <!--DATE_OF_LABOR_INCIDENT_VALUE-->
                             <value xsi:type="DATE" value="2020-05-31"/>
                         </parts>
                         <!--INCIDENT_LOCATION-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.151790794730181420787571049163326077781"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id325"/>
                             <!--INCIDENT_LOCATION_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="originalText_value">
@@ -1336,35 +1344,35 @@
                     </items>
                     <!--LABOR_EXEMPTIONS-->
                     <items xsi:type="CLUSTER">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.3542956477959626751113356685427813053"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id93"/>
                         <!-- skip -->
                         <!--EXEMPTION_DIAGNOSIS-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.81489527808828032097370306476166685853"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id95"/>
                         </parts>
                         <!--WORKPLACE_RELOCATION-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.285720387206637102104662533758167662137"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id98"/>
                             <!--WORKPLACE_RELOCATION_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="originalText_value"/>
                         </parts>
                         <!--EXEMPTION_DURATION-->
                         <parts xsi:type="CLUSTER">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.169897583416893853350957499624659071254"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id102"/>
                             <!--START_DATE-->
                             <parts xsi:type="ELEMENT">
-                                <rc_id root="oid_value"/>
+                                <rc_id root="2.25.19490946328437780208471291916903687669"/>
                                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id104"/>
                                 <!--START_DATE_VALUE-->
                                 <value xsi:type="DATE" value="1924-10-07"/>
                             </parts>
                             <!--END_DATE-->
                             <parts xsi:type="ELEMENT">
-                                <rc_id root="oid_value"/>
+                                <rc_id root="2.25.196751202517756157597048245609449412985"/>
                                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id106"/>
                                 <!--END_DATE_VALUE-->
                                 <value xsi:type="DATE" value="2020-09-08"/>
@@ -1372,7 +1380,7 @@
                         </parts>
                         <!--EXEMPTION_PROFESSION-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.227430630161151479945939479621461632824"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id109"/>
                             <!--EXEMPTION_PROFESSION_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="originalText_value">
@@ -1382,23 +1390,23 @@
                     </items>
                     <!--PERMANENT_WORK_DISABILITY-->
                     <items xsi:type="CLUSTER">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.222843148658140872356059327910594919953"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id138"/>
                         <!--NUMBER_DOCUMENT_DISABILITY-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.15962548314017524977054879124061592003"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id140"/>
                             <!--NUMBER_DOCUMENT_DISABILITY_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="originalText_value"/>
                         </parts>
                         <!--DISABILITY_REASON_DIAGNOSIS-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.226645026460730665386912288654173991980"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id142"/>
                         </parts>
                         <!--DISABILITY_LEVEL-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.9286055897555181910630555386733760367"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id144"/>
                             <!--DISABILITY_LEVEL_LEVEL-->
                             <value xsi:type="SIMPLE_TEXT" value="Above 90%">
@@ -1408,11 +1416,11 @@
                     </items>
                 </members>
                 <members xsi:type="ENTRY">
-                    <rc_id root="oid_value"/>
+                    <rc_id root="2.25.209351142880191642634766147909772075447"/>
                     <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id152"/>
                     <!--WORKPLACE_DESCRIPTION-->
                     <items xsi:type="ELEMENT">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.112080647025619179517008568967588119844"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id172"/>
                         <!--WORKPLACE_DESCRIPTION_VALUE-->
                         <value xsi:type="SIMPLE_TEXT" value="Склад за акумулатори">
@@ -1421,7 +1429,7 @@
                     </items>
                     <!--WORKPLACE_ACTIVITY_DESCRIPTION-->
                     <items xsi:type="ELEMENT">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.293090169897631007665495273475741135517"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id156"/>
                         <!--WORKPLACE_ACTIVITY_DESCRIPTION_VALUE-->
                         <value xsi:type="SIMPLE_TEXT" value="Складов работник">
@@ -1430,15 +1438,15 @@
                     </items>
                     <!--WORKPLACE_FACTORS-->
                     <items xsi:type="CLUSTER">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.53211832631456454090663470067459604234"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id170"/>
                         <!--MICROCLIMATE-->
                         <parts xsi:type="CLUSTER">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.51448643434763976567395859480476592408"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id201"/>
                             <!--TEMPERATURE-->
                             <parts xsi:type="ELEMENT">
-                                <rc_id root="oid_value"/>
+                                <rc_id root="2.25.320809538471035629059237650843674814480"/>
                                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id204"/>
                                 <!--TEMPERATURE_VALUE-->
                                 <value xsi:type="PHYSICAL_QUANTITY" value="18.0">
@@ -1447,7 +1455,7 @@
                             </parts>
                             <!--HUMIDITY-->
                             <parts xsi:type="ELEMENT">
-                                <rc_id root="oid_value"/>
+                                <rc_id root="2.25.210851786784038468529738727892314602619"/>
                                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id206"/>
                                 <!--HUMIDITY_VALUE-->
                                 <value xsi:type="PHYSICAL_QUANTITY" value="80.0">
@@ -1456,7 +1464,7 @@
                             </parts>
                             <!--WIND_SPEED-->
                             <parts xsi:type="ELEMENT">
-                                <rc_id root="oid_value"/>
+                                <rc_id root="2.25.74434168086383023906841307259154865519"/>
                                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id207"/>
                                 <!--WIND_SPEED_VALUE-->
                                 <value xsi:type="PHYSICAL_QUANTITY" value="0">
@@ -1465,7 +1473,7 @@
                             </parts>
                             <!--ATM_PRESSURE-->
                             <parts xsi:type="ELEMENT">
-                                <rc_id root="oid_value"/>
+                                <rc_id root="2.25.116787018240700591366784448629250514513"/>
                                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id114"/>
                                 <!--CODE_VALUE-->
                                 <value xsi:type="SIMPLE_TEXT" value="2301"/>
@@ -1473,25 +1481,25 @@
                         </parts>
                         <!--LIGHTING-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.168535849881917162589393410674900242857"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id208"/>
                             <!--LIGHTING_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="originalText_value"/>
                         </parts>
                         <!--NOISE-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.124994148094388774612933134002471637471"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id212"/>
                             <!--CODE_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="2101"/>
                         </parts>
                         <!--VIBRATIONS-->
                         <parts xsi:type="CLUSTER">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.234601551503087218618250754819490616834"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id213"/>
                             <!--COMMON_VIBRATIONS-->
                             <parts xsi:type="ELEMENT">
-                                <rc_id root="oid_value"/>
+                                <rc_id root="2.25.271099143794853591609028754388572496323"/>
                                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id216"/>
                                 <!--COMMON_VIB_VALUE-->
                                 <!--CODE_VALUE-->
@@ -1499,7 +1507,7 @@
                             </parts>
                             <!--LOCAL_VIBRATIONS-->
                             <parts xsi:type="ELEMENT">
-                                <rc_id root="oid_value"/>
+                                <rc_id root="2.25.235178735645888210684525237519249902108"/>
                                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id218"/>
                                 <!--CODE_VALUE-->
                                 <value xsi:type="SIMPLE_TEXT" value="2202"/>
@@ -1507,52 +1515,52 @@
                         </parts>
                         <!--IONIZING_RADIATION-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.167615193308580005902558238794946152081"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id219"/>
                             <!--CODE_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="2601"/>
                         </parts>
                         <!--NONIONIZING_RADIATION-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.28374026419111378346852287902000964351"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id221"/>
                             <!--CODE_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="2501"/>
                         </parts>
                         <!--DUST_TYPE-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.232918583215954165305747436827696987514"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id222"/>
                             <!--CODE_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="5101"/>
                         </parts>
                         <!--CHEMICAL_AGENTS-->
                         <parts xsi:type="CLUSTER">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.92813219759791755908892339052017692665"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id232"/>
                             <!--CHEMICAL_AGENT 1-->
                             <parts xsi:type="ELEMENT">
-                                <rc_id root="oid_value"/>
+                                <rc_id root="2.25.57689679889971457153381004414821554"/>
                                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id234"/>
                                 <!--CHEMICAL_AGENT_VALUE-->
                                 <value xsi:type="SIMPLE_TEXT" value="Олово и съединенията му"/>
                             </parts>
                             <!--CODE-->
                             <parts xsi:type="ELEMENT">
-                                <rc_id root="oid_value"/>
+                                <rc_id root="2.25.334064024786356723434965532530107891999"/>
                                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id81"/>
                                 <!--CODE_VALUE-->
                                 <value xsi:type="SIMPLE_TEXT" value="1101"/>
                             </parts>
                             <!--CAS_NUMBER-->
                             <parts xsi:type="ELEMENT">
-                                <rc_id root="oid_value"/>
+                                <rc_id root="2.25.52914800088080379207030735776604214123"/>
                                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id609"/>
-                                <value xsi:type="CODED_VALUE" code_system="CAS" code="7439-92-1"/>
+                                <value xsi:type="CODED_VALUE" code_system="2.16.840.1.113883.6.61" code="7439-92-1"/>
                             </parts>
                             <!--AIR_CONCENTRATION-->
                             <parts xsi:type="ELEMENT">
-                                <rc_id root="oid_value"/>
+                                <rc_id root="2.25.295744928568367122841719922526338736682"/>
                                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id611"/>
                                 <value xsi:type="PHYSICAL_QUANTITY" value="120.0">
                                     <unit value="ug/m3"/>
@@ -1561,18 +1569,18 @@
                         </parts>
                         <!-- Chemical agent 2 -->
                         <parts xsi:type="CLUSTER">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.176474649723874331365604934046409876016"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id232"/>
                             <!--CHEMICAL_AGENT 1-->
                             <parts xsi:type="ELEMENT">
-                                <rc_id root="oid_value"/>
+                                <rc_id root="2.25.17343418576357941876101771164809720203"/>
                                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id234"/>
                                 <!--CHEMICAL_AGENT_VALUE-->
                                 <value xsi:type="SIMPLE_TEXT" value="Органични съединения на оловото: тетраетилолово, тетраметилолово и др."/>
                             </parts>
                             <!--CODE-->
                             <parts xsi:type="ELEMENT">
-                                <rc_id root="oid_value"/>
+                                <rc_id root="2.25.303661199777662680703569404122013074621"/>
                                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id81"/>
                                 <!--CODE_VALUE-->
                                 <value xsi:type="SIMPLE_TEXT" value="1224"/>
@@ -1580,11 +1588,11 @@
                         </parts>
                         <!--BIOLOGICAL_AGENTS-->
                         <parts xsi:type="CLUSTER">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.296286864727052483575290691700871126733"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id236"/>
                             <!--BIO_CODE-->
                             <parts xsi:type="ELEMENT">
-                                <rc_id root="oid_value"/>
+                                <rc_id root="2.25.267266824491140721548284376968985813749"/>
                                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id238"/>
                                 <!--CODE_VALUE-->
                                 <value xsi:type="SIMPLE_TEXT" value="3101"/>
@@ -1592,39 +1600,39 @@
                         </parts>
                         <!--WORK_POSTURE-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.22635086974310651502953053614692020854"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id242"/>
                             <!--WORK_POSTURE_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="Dynamic"/>
                         </parts>
                         <!--MANUAL_HEAVYLOAD_LIFTING-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.238271114193789652317970380847195645550"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id243"/>
                             <!--CODE_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="4101"/>
                         </parts>
                         <!--MONOTONOUS_WORK_ACTIVITY-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.212074847719606694963627808992097734938"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id244"/>
                             <!--MONOTONOUS_WORK_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="0"/>
                         </parts>
                         <!--NEURO_PSY_TENSION-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.289168053443279217404628156840201958535"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id246"/>
                             <!--CODE_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="4201"/>
                         </parts>
                         <!--WORK_ACTIVITY_ORGANIZATION-->
                         <parts xsi:type="CLUSTER">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.333048262496071971430046256490747706964"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id247"/>
                             <!--OPERATION_MODE-->
                             <parts xsi:type="ELEMENT">
-                                <rc_id root="oid_value"/>
+                                <rc_id root="2.25.189283059978781952496300043501959765265"/>
                                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id249"/>
                                 <!--OPERATION_MODE_VALUE-->
                                 <value xsi:type="SIMPLE_TEXT" value="discontinuous mode of work">
@@ -1633,7 +1641,7 @@
                             </parts>
                             <!--WORKTIME_DURATION-->
                             <parts xsi:type="ELEMENT">
-                                <rc_id root="oid_value"/>
+                                <rc_id root="2.25.61961700821640879246329689293072588433"/>
                                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id250"/>
                                 <!--WORKTIME_VALUE-->
                                 <value xsi:type="SIMPLE_TEXT" value="нормално работно време">
@@ -1642,7 +1650,7 @@
                             </parts>
                             <!--PHYSIOLOGICAL_MODE_REST-->
                             <parts xsi:type="ELEMENT">
-                                <rc_id root="oid_value"/>
+                                <rc_id root="2.25.123278966900471396568935700414972407646"/>
                                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id251"/>
                                 <!--SIMPLE_TEXT-->
                                 <value xsi:type="SIMPLE_TEXT" value="1"/>
@@ -1650,7 +1658,7 @@
                         </parts>
                         <!--OTHER_FACTORS-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.44927393632016445761204355167686712386"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id252"/>
                             <!--OTHER_FACTORS_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="няма">
@@ -1662,22 +1670,22 @@
                 </members>
                 <!--PRELIMINARY_MEDICAL_EXAMS No. 1 start-->
                 <members xsi:type="ENTRY">
-                    <rc_id root="oid_value"/>
+                    <rc_id root="2.25.97420669255842071460763122892766906074"/>
                     <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id286"/>
                     <!--HAS_PASSED_EXAMINATION-->
                     <items xsi:type="ELEMENT">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.297797162512215957227153837176127183004"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id287"/>
                         <!--HAS_PASSED_EXAMINATION_VALUE-->
                         <value xsi:type="SIMPLE_TEXT" value="1"/>
                     </items>
                     <!--CARD_PRELIMINARY_EXAM_DATA-->
                     <items xsi:type="CLUSTER">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.37099564833199066204198534551472554984"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id293"/>
                         <!--CARD_ISSUED_BY_DOCTOR-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.333510035999648205746677152850693556108"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id295"/>
                             <!--CARD_ISSUED_BY_DOCTOR_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="Георги Иванов">
@@ -1686,14 +1694,14 @@
                         </parts>
                         <!--CARD_ISSUED_DATE-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.131586568045172363546331347781773959216"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id344"/>
                             <!--CARD_ISSUED_DATE_VALUE-->
                             <value xsi:type="DATE" value="2017-03-22"/>
                         </parts>
                         <!--CARD_FOR_PROFESSION-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.13851888019944168253965861402168980707"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id346"/>
                             <!--CARD_FOR_PROFESSION_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="Складов работник">
@@ -1702,14 +1710,14 @@
                         </parts>
                         <!--EXAM_DATE-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.298473711988227958474187795943794417777"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id360"/>
                             <!--EXAM_DATE_VALUE-->
                             <value xsi:type="DATE" value="2017-03-20"/>
                         </parts>
                         <!--DOCTOR_CONCLUSION-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.300816024753499379571279501046387878999"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id382"/>
                             <!--DOCTOR_CONCLUSION_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="Може да упражнява професията Складов работник до 3 год след назначението">
@@ -1721,15 +1729,15 @@
                 <!--PRELIMINARY_MEDICAL_EXAMS No. 1 end-->
                 <!--PRELIMINARY_OBLIGATORY_EXAM-->
                 <members xsi:type="ENTRY">
-                    <rc_id root="oid_value"/>
+                    <rc_id root="2.25.322977236263612969154581179295977233390"/>
                     <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id123"/>
                     <!--COMMISSION-->
                     <items xsi:type="CLUSTER">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.22912728650690355192721727864161814084"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id403"/>
                         <!--ADDRESS-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.264843334832690245037989173618226983063"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id405"/>
                             <!--ADDRESS_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="originalText_value">
@@ -1738,7 +1746,7 @@
                         </parts>
                         <!--TITLE-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.180216844632455449074340794043963853963"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id413"/>
                             <!--TITLE_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="originalText_value">
@@ -1747,18 +1755,18 @@
                         </parts>
                         <!--DATE-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.55229575035967920772351372719170423696"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id421"/>
                             <!--DATE_VALUE-->
                             <value xsi:type="DATE" value="2082-05-04"/>
                         </parts>
                         <!--CONCLUSION_CONCLUSION-->
                         <parts xsi:type="CLUSTER">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.93553975890413399854796985686936354193"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id429"/>
                             <!--PROFESSION_OK-->
                             <parts xsi:type="ELEMENT">
-                                <rc_id root="oid_value"/>
+                                <rc_id root="2.25.115676684800540217687506697381702883052"/>
                                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id431"/>
                                 <!--PROFESSION_OK_VALUE-->
                                 <value xsi:type="SIMPLE_TEXT" value="originalText_value">
@@ -1767,7 +1775,7 @@
                             </parts>
                             <!--WORKPLACE_OK-->
                             <parts xsi:type="ELEMENT">
-                                <rc_id root="oid_value"/>
+                                <rc_id root="2.25.261180665017512767175245948762728087649"/>
                                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id445"/>
                                 <!--WORKPLACE_OK_VALUE-->
                                 <value xsi:type="SIMPLE_TEXT" value="originalText_value">
@@ -1776,11 +1784,11 @@
                             </parts>
                             <!--CONDITIONS-->
                             <parts xsi:type="CLUSTER">
-                                <rc_id root="oid_value"/>
+                                <rc_id root="2.25.187363299678937860408173612271758167632"/>
                                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id235"/>
                                 <!--CONDITION-->
                                 <parts xsi:type="ELEMENT">
-                                    <rc_id root="oid_value"/>
+                                    <rc_id root="2.25.336752824209321201390170136665306467376"/>
                                     <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id240"/>
                                     <!--CONDITION_VALUE-->
                                     <value xsi:type="SIMPLE_TEXT" value="originalText_value">
@@ -1790,11 +1798,11 @@
                             </parts>
                             <!--PROFESSION_EXCEPTIONS-->
                             <parts xsi:type="CLUSTER">
-                                <rc_id root="oid_value"/>
+                                <rc_id root="2.25.51833410057379398330202649987693334449"/>
                                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id69"/>
                                 <!--PROFESSION-->
                                 <parts xsi:type="ELEMENT">
-                                    <rc_id root="oid_value"/>
+                                    <rc_id root="2.25.95357708155468609213603417179757565837"/>
                                     <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id71"/>
                                     <!--PROFESSION_VALUE-->
                                     <value xsi:type="SIMPLE_TEXT" value="originalText_value">
@@ -1803,7 +1811,7 @@
                                 </parts>
                                 <!--INDUSTRY-->
                                 <parts xsi:type="ELEMENT">
-                                    <rc_id root="oid_value"/>
+                                    <rc_id root="2.25.235442945284014799907967877517183756111"/>
                                     <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id79"/>
                                     <!--INDUSTRY_VALUE-->
                                     <value xsi:type="SIMPLE_TEXT" value="originalText_value">
@@ -1816,18 +1824,18 @@
                 </members>
                 <!--PERIODIC_MEDICAL_EXAMS-->
                 <members xsi:type="ENTRY">
-                    <rc_id root="oid_value"/>
+                    <rc_id root="2.25.97880434824042735586443111364991173569"/>
                     <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id513"/>
                     <!--EXAM_WORKPLACE-->
                     <items xsi:type="ELEMENT">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.129854700922129572157539980827702553101"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id514"/>
                         <!--EXAM_WORKPLACE_VALUE-->
                         <value xsi:type="SIMPLE_TEXT" value="originalText_value"/>
                     </items>
                     <!--EXAM_FOR_PROFESSION-->
                     <items xsi:type="ELEMENT">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.210698676762496667001753811622415529969"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id527"/>
                         <!--EXAM_FOR_PROFESSION_VALUE-->
                         <value xsi:type="SIMPLE_TEXT" value="originalText_value">
@@ -1836,21 +1844,21 @@
                     </items>
                     <!--EXAM_DATE-->
                     <items xsi:type="ELEMENT">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.53527775421315133654932820351476997834"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id553"/>
                         <!--EXAM_DATE_VALUE-->
                         <value xsi:type="DATE" value="1931-11-04"/>
                     </items>
                     <!--EXAM_AUTHORITY-->
                     <items xsi:type="ELEMENT">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.62703885177312831511868952061912011785"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id561"/>
                         <!--EXAM_AUTHORITY_VALUE-->
                         <value xsi:type="SIMPLE_TEXT" value="originalText_value"/>
                     </items>
                     <!--DOCTOR_SPECIALTY-->
                     <items xsi:type="ELEMENT">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.109973977086680894170302950998704839350"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id563"/>
                         <!--DOCTOR_SPECIALTY_VALUE-->
                         <value xsi:type="SIMPLE_TEXT" value="originalText_value">
@@ -1859,7 +1867,7 @@
                     </items>
                     <!--EXAM_DESCRIPTION-->
                     <items xsi:type="ELEMENT">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.338824306119938534233502644823742855038"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id577"/>
                         <!--EXAM_DESCRIPTION_VALUE-->
                         <value xsi:type="SIMPLE_TEXT" value="originalText_value">
@@ -1868,42 +1876,42 @@
                     </items>
                     <!--CONCLUSION-->
                     <items xsi:type="CLUSTER">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.127644396191932852191711990526192280515"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id585"/>
                         <!--CLINICALLY_FIT-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.225879982818977738832316724113153787091"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id587"/>
                             <!--CLINICALLY_FIT_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="1"/>
                         </parts>
                         <!--ILLNESSES-->
                         <parts xsi:type="CLUSTER">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.162911036619529780358691653118579824005"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id590"/>
                             <!--ILLNESS-->
                             <parts xsi:type="ELEMENT">
-                                <rc_id root="oid_value"/>
+                                <rc_id root="2.25.57639600487512446008600414795529583006"/>
                                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id592"/>
                             </parts>
                         </parts>
                         <!--DISPENSARIZATION_YESNO-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.14877229627007769398358671175337012166"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id594"/>
                             <!--DISPENSARIZATION_YESNO_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="0"/>
                         </parts>
                         <!--HOSPITALIZATION_YESNO-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.152428101840734825904016082562035047410"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id596"/>
                             <!--HOSPITALIZATION_YESNO_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="0"/>
                         </parts>
                         <!--NEEDS_EMPLOYMENT-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.27242979364838164402261047110639922532"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id598"/>
                             <!--NEEDS_EMPLOYMENT_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="1"/>
@@ -1912,58 +1920,58 @@
                 </members>
                 <!--PERIODIC_OBLIGATORY_EXAM-->
                 <members xsi:type="ENTRY">
-                    <rc_id root="oid_value"/>
+                    <rc_id root="2.25.333096561755588779864203907610500781374"/>
                     <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id124"/>
                     <!--COMMISSION-->
                     <items xsi:type="CLUSTER">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.172060929599880296858024367650246552662"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id175"/>
                         <!--ADDRESS-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.146523998775404707175566640541564060943"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id177"/>
                             <!--ADDRESS_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="originalText_value"/>
                         </parts>
                         <!--TITLE-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.116857709455235381268168986979987780892"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id191"/>
                             <!--TITLE_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="originalText_value"/>
                         </parts>
                         <!--DATE-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.274692666300057942046934538997134985359"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id193"/>
                             <!--DATE-->
                             <value xsi:type="DATE" value="1915-01-02"/>
                         </parts>
                         <!--COMMISSION_CONCLUSION-->
                         <parts xsi:type="CLUSTER">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.17125810478381081502562633043409908864"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id600"/>
                             <!--PROFESSION_OK-->
                             <parts xsi:type="ELEMENT">
-                                <rc_id root="oid_value"/>
+                                <rc_id root="2.25.7201379790345963087622365898659246223"/>
                                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id602"/>
                                 <!--PROFESSION_OK_VALUE-->
                                 <value xsi:type="SIMPLE_TEXT" value="1"/>
                             </parts>
                             <!--WORKPLACE_OK-->
                             <parts xsi:type="ELEMENT">
-                                <rc_id root="oid_value"/>
+                                <rc_id root="2.25.284473178190385141584884526358789414117"/>
                                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id195"/>
                                 <!--WORKPLACE_OK_VALUE-->
                                 <value xsi:type="SIMPLE_TEXT" value="originalText_value"/>
                             </parts>
                             <!--CONDITIONS-->
                             <parts xsi:type="CLUSTER">
-                                <rc_id root="oid_value"/>
+                                <rc_id root="2.25.45769896515672112720434705989745438364"/>
                                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id605"/>
                                 <!--CONDITION-->
                                 <parts xsi:type="ELEMENT">
-                                    <rc_id root="oid_value"/>
+                                    <rc_id root="2.25.48274571943995423635305642369488738296"/>
                                     <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id607"/>
                                     <!--CONDITION_VALUE-->
                                     <value xsi:type="SIMPLE_TEXT" value="originalText_value">
@@ -1973,11 +1981,11 @@
                             </parts>
                             <!--PROFESSION_EXCEPTIONS-->
                             <parts xsi:type="CLUSTER">
-                                <rc_id root="oid_value"/>
+                                <rc_id root="2.25.293343648788098250882915573730539396762"/>
                                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id2"/>
                                 <!--PROFESSION-->
                                 <parts xsi:type="ELEMENT">
-                                    <rc_id root="oid_value"/>
+                                    <rc_id root="2.25.10109713125166196071799991421488190539"/>
                                     <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id11"/>
                                     <!--PROFESSION_VALUE-->
                                     <value xsi:type="SIMPLE_TEXT" value="originalText_value">
@@ -1986,7 +1994,7 @@
                                 </parts>
                                 <!--INDUSTRY_TITLE-->
                                 <parts xsi:type="ELEMENT">
-                                    <rc_id root="oid_value"/>
+                                    <rc_id root="2.25.275362516597892939993136782063441320338"/>
                                     <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id33"/>
                                     <!--INDUSTRY_TITLE_VALUE-->
                                     <value xsi:type="SIMPLE_TEXT" value="originalText_value">
@@ -1999,43 +2007,43 @@
                 </members>
                 <!--CONCLUSION-->
                 <members xsi:type="ENTRY">
-                    <rc_id root="oid_value"/>
+                    <rc_id root="2.25.127107748077614824411154991866544460963"/>
                     <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id332"/>
                     <!--COMMISSION-->
                     <items xsi:type="CLUSTER">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.193303328672608269274566121651076765840"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id333"/>
                         <!--ADDRESS-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.319258942456469603321091986421229004469"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id335"/>
                             <!--ADDRESS_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="originalText_value"/>
                         </parts>
                         <!--TITLE-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.277020554769396975308614824356666197769"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id337"/>
                             <!--TITLE_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="originalText_value"/>
                         </parts>
                         <!--DATE-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.278290317935515232700191405966509042344"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id339"/>
                             <!--DATE_VALUE-->
                             <value xsi:type="DATE" value="2071-09-30"/>
                         </parts>
                         <!--POSITIVE_CONC-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.153281318206445725079869984601508734325"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id341"/>
                             <!--POSITIVE_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="originalText_value"/>
                         </parts>
                         <!--NEGATIVE_CONC-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.108796772603479168098039400560640213703"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id343"/>
                             <!--NEGATIVE_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="1"/>
@@ -2044,15 +2052,15 @@
                 </members>
                 <!--INDIVIDUAL_EXAMS-->
                 <members xsi:type="ENTRY">
-                    <rc_id root="oid_value"/>
+                    <rc_id root="2.25.19212362969044494559037720595226077039"/>
                     <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id349"/>
                     <!--EXAM_DATA-->
                     <items xsi:type="CLUSTER">
-                        <rc_id root="oid_value"/>
+                        <rc_id root="2.25.45921845357571450826502222759865027163"/>
                         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id350"/>
                         <!--OFFICE_TITLE-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.172261817389404429360911247383777694757"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id352"/>
                             <!--TITLE_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="originalText_value">
@@ -2061,7 +2069,7 @@
                         </parts>
                         <!--OFFICE_ADDRESS-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.35205838174352095483200950935594583384"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id363"/>
                             <!--ADDRESS_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="originalText_value">
@@ -2070,7 +2078,7 @@
                         </parts>
                         <!--OFFICE_SERVES-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.182793157392861715105058018538339512646"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id375"/>
                             <!--SERVES_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="originalText_value">
@@ -2079,21 +2087,21 @@
                         </parts>
                         <!--VISIT_DATE-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.206618237884446132720236607740683672369"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id400"/>
                             <!--DATE_VALUE-->
                             <value xsi:type="DATE" value="2020-04-08"/>
                         </parts>
                         <!--VISIT_DESC-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.107158502990409454178044977103708076117"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id402"/>
                             <!--VISIT_DESC_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="originalText_value"/>
                         </parts>
                         <!--ACTION_DESC-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.42799710678744648671495312713003654697"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id408"/>
                             <!--ACTION_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="originalText_value">
@@ -2102,7 +2110,7 @@
                         </parts>
                         <!--OTHER_COMMENTS-->
                         <parts xsi:type="ELEMENT">
-                            <rc_id root="oid_value"/>
+                            <rc_id root="2.25.2494979243148101337421217902069894171"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id423"/>
                             <!--OTHERS_VALUE-->
                             <value xsi:type="SIMPLE_TEXT" value="originalText_value"/>
@@ -2112,7 +2120,7 @@
             </members>
         </content>
     </compositions>
-    <ehr_system root="oid_value"/>
-    <ehr_id root="oid_value"/>
-    <time_created value="2023-03-02T22:25:25"/>
+    <ehr_system root="2.25.224044097094446614888687877949606446750"/>
+    <ehr_id root="2.25.167299344860567354735061307343493537680"/>
+    <time_created value="2023-03-02T22:25:25+02:00"/>
 </EHR_EXTRACT>

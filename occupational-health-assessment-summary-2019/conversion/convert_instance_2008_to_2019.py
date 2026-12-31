@@ -3,9 +3,14 @@ the first edition of EN ISO 13606 (EN13606-RM.xsd with TS14796-dataTypes.xsd) to
 2019 edition (ISO13606-2018-RM.xsd, version 20171110-FDIS), for the ADL 2 archetype
 ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0. Each rule follows a difference between the
 two schemas (see "Разлики между първото и второто издание.txt"):
-  root COMPOSITION                                  -> EHR_EXTRACT (rm_id) holding the composition in compositions
-  committal: ehr_system, time_committed             -> ehr_system and time_created of the extract
-  committal: committer                              -> dropped (AUDIT_INFO of 2019 needs codes the source lacks)
+  root COMPOSITION                                  -> EHR_EXTRACT (rm_id "ISO 13606", subject_of_care) holding the
+                                                       composition in compositions
+  committal: ehr_system, time_committed             -> ehr_system and time_created of the extract; a time without
+                                                       a time zone is read as Bulgarian time (EET/EEST) and gets
+                                                       its offset, and the audit record gets it in UTC
+  committal: committer, time_committed, ehr_system  -> AUDIT_INFO of the composition (audits): committer,
+                                                       audit_event_timestamp and audit_source_id, with the event
+                                                       "Patient Record" (110110, DICOM) and the action C (create)
   name, meaning, synthesised, uncertainty_expressed -> dropped (the 2019 schema has no such attributes)
   CLUSTER.structure_type, ITEM.item_category        -> dropped
   archetype_id atN                                  -> archetype_id root=<archetype id> extension=id(N+1)
@@ -13,21 +18,24 @@ two schemas (see "Разлики между първото и второто и�
   SIMPLE_TEXT originalText, language CS, charset    -> SIMPLE_TEXT value, language CODED_SIMPLE value; charset dropped;
                                                        leading and trailing white space of the text is removed and
                                                        each inner run becomes a single space
-  CV codeValue, codingSchemeName, displayName       -> CODED_VALUE code, code_system, display_name
+  CV codeValue, codingSchemeName, displayName       -> CODED_VALUE code, code_system, display_name; the code
+                                                       system becomes its OID (CODE_SYSTEM_UID)
   PQ value, units CS                                -> PHYSICAL_QUANTITY value, unit CODED_SIMPLE value
   DATE date                                         -> DATE value
   ELEMENT with an IVLPQ value (low, high)           -> CLUSTER with an ELEMENT for each bound present
   a data value with a null flavor                   -> dropped: the 2019 schema has no null flavor, and the
                                                        ELEMENT stays without a value, which the check of the set allows (the value is optional)
-The extract (rc_id, archetype_id, ehr_id) and the ELEMENT of each bound of an interval need identifiers the
-source does not have. When the rc_id of the source composition is the placeholder oid_value, they get it too;
-otherwise each is an OID under 2.25 from a UUID (version 5) of that rc_id and the role of the new identifier, so
-a run on the same file gives the same instance. Every element of the source must be handled by a rule or be in
-the list of dropped elements, and anything else, a processing instruction included, stops the run. The XML
-comments between the nodes are kept, except the one just before a dropped value; all other comments are
-dropped. Both are counted.
+The extract (rc_id, archetype_id, ehr_id, subject_of_care) and the ELEMENT of each bound of an interval need
+identifiers the source does not have, and the 2019 edition requires a UID where the source has the placeholder
+oid_value (in the rc_id of a component, the ehr_system or the committer). Each such identifier is an OID under
+2.25 from a UUID (version 5) of a seed and the role of the identifier: the role names the identifier, and for an
+rc_id also the place of the component. The seed is the rc_id of the source composition, or, when that rc_id is
+itself the placeholder, "oid_value:" and the name of the source file. A run on the same file therefore gives the
+same instance. Every element of the source must be handled by a rule or be in the list of dropped elements, and
+anything else, a processing instruction included, stops the run. The XML comments between the nodes are kept,
+except the one just before a dropped value; all other comments are dropped. Both are counted.
 Usage: python convert_instance_2008_to_2019.py IN_2008.xml OUT_2019.xml ARCHETYPE_2019.adls"""
-import re, sys, uuid, collections
+import datetime, os, re, sys, uuid, collections
 from lxml import etree
 
 src, dst, adl = sys.argv[1], sys.argv[2], sys.argv[3]
@@ -35,6 +43,18 @@ NS = 'http://EN13606-RM.xsd'
 XSI = 'http://www.w3.org/2001/XMLSchema-instance'
 XT = '{%s}type' % XSI
 PLACEHOLDER = 'oid_value'
+RM_ID = 'ISO 13606'      # the value EN ISO 13606-1:2019 (9.2) gives rm_id for this part
+# the code systems of the first-edition archetype as the OIDs of the HL7 registry (terminology.hl7.org);
+# the same table is in adl2_2008_to_2019.py
+CODE_SYSTEM_UID = {
+    'CAS': '2.16.840.1.113883.6.61',           # CAS Registry Number
+    'ICD10_1998': '2.16.840.1.113883.6.3',     # ICD-10 (WHO)
+    'ICD10AE_1998': '2.16.840.1.113883.6.3.1', # ICD-10 American English
+    'SNOMED-CT': '2.16.840.1.113883.6.96',     # SNOMED CT
+}
+# the audit event of the composition (DICOM PS3.15, A.5.3.14 Patient Record; DCM = 1.2.840.10008.2.16.4)
+AUDIT_EVENT = ('110110', '1.2.840.10008.2.16.4', 'Patient Record')
+AUDIT_ACTION = 'C'      # create
 
 a2 = open(adl, encoding='utf-8').read()
 ARCHETYPE_ID = re.search(r'^\s*(ISO-EN13606-[A-Z_]+\.[A-Za-z0-9_]+\.v\d+(?:\.\d+)*)\s*$', a2, re.M).group(1)
@@ -77,10 +97,13 @@ around = list(comp.itersiblings(preceding=True)) + list(comp.itersiblings())
 if any(isinstance(x, etree._ProcessingInstruction) for x in list(comp.iter()) + around): raise SystemExit('a processing instruction')
 comments_in = sum(1 for x in list(comp.iter()) + around if isinstance(x, etree._Comment))
 comp_rc = text(child(child(comp, 'rc_id'), 'root'), 'oid')
-placeholders = comp_rc == PLACEHOLDER
+SEED = comp_rc if comp_rc != PLACEHOLDER else PLACEHOLDER + ':' + os.path.basename(src)
 def new_oid(role):
-    if placeholders: return PLACEHOLDER
-    return '2.25.%d' % uuid.uuid5(uuid.NAMESPACE_OID, comp_rc + '/' + role).int
+    return '2.25.%d' % uuid.uuid5(uuid.NAMESPACE_OID, SEED + '/' + role).int
+def uid(root, role):
+    """a root of the source, or a new OID for the role where the source has the placeholder"""
+    if root != PLACEHOLDER: return root
+    count('placeholder oid_value -> OID (%s)' % role.split('/')[0]); return new_oid(role)
 
 def ii(parent, name, root, ext=None):
     e = etree.SubElement(parent, name); e.set('root', root)
@@ -142,7 +165,10 @@ def conv_value(v, out_parent, name):
         for c in kids(v):
             n = L(c)
             if n == 'codeValue': o.set('code', content(c, n).strip())
-            elif n == 'codingSchemeName': o.set('code_system', content(c, n).strip())
+            elif n == 'codingSchemeName':
+                cs = content(c, n).strip()
+                if cs not in CODE_SYSTEM_UID: raise SystemExit('no OID for the code system ' + cs)
+                o.set('code_system', CODE_SYSTEM_UID[cs]); count('code system %s -> OID' % cs)
             elif n == 'displayName': o.set('display_name', content(c, n).strip())
             else: raise SystemExit('CV child ' + n)
         count('CV -> CODED_VALUE'); return o
@@ -161,8 +187,9 @@ def conv_value(v, out_parent, name):
         count('DATE date -> value'); return o
     raise SystemExit('data value type ' + str(t))
 
-def conv_rc(e, out_parent, name):
-    """a record component (COMPOSITION, SECTION, ENTRY, CLUSTER, ELEMENT)"""
+def conv_rc(e, out_parent, name, path):
+    """a record component (COMPOSITION, SECTION, ENTRY, CLUSTER, ELEMENT) at path (the element names of
+    its place, with their positions)"""
     t = e.get(XT) or L(e)
     at = content(child(e, 'archetype_id'), 'archetype_id').strip()
     nid = at_to_id(at)
@@ -172,29 +199,34 @@ def conv_rc(e, out_parent, name):
     if NODES[nid] != out_t: raise SystemExit('%s (%s) is %s in the archetype, %s in the instance' % (nid, at, NODES[nid], out_t))
     o = etree.SubElement(out_parent, name)
     o.set(XT, out_t)
-    ii(o, 'rc_id', rc_root(e))
+    rc = uid(rc_root(e), 'rc_id' + path)
+    ii(o, 'rc_id', rc)
+    if t == 'COMPOSITION': audit(o)
     ii(o, 'archetype_id', ARCHETYPE_ID, nid)
     count('archetype_id atN -> root and extension idN+1')
+    pos = collections.Counter()
     for c in e:
         if not isinstance(c.tag, str):
             if isinstance(c, etree._Comment): o.append(etree.Comment(c.text))
             continue
         n = L(c)
+        pos[n] += 1
         if n in ('archetype_id', 'rc_id'): continue
         if n in DROPPED_RC:
             count('%s dropped' % n)
             continue
         if n == 'committal': continue      # moved to the extract
-        if n in ('content', 'members', 'items', 'parts'): conv_rc(c, o, n); continue
+        if n in ('content', 'members', 'items', 'parts'):
+            conv_rc(c, o, n, '%s/%s[%d]' % (path, n, pos[n])); continue
         if n == 'value':
-            if is_ivl: conv_ivl(e, c, o); continue
+            if is_ivl: conv_ivl(e, c, o, rc); continue
             if conv_value(c, o, 'value') is None and len(o) and isinstance(o[-1], etree._Comment):
                 o.remove(o[-1])
             continue
         raise SystemExit('%s child %s' % (t, n))
     return o
 
-def conv_ivl(el, v, o):
+def conv_ivl(el, v, o, rc):
     """the ELEMENT with the IVLPQ reference range becomes a CLUSTER with one ELEMENT per bound"""
     cl_id = at_to_id(content(child(el, 'archetype_id'), 'archetype_id').strip())
     # the two bound ELEMENTs of the cluster in the archetype, in the order low, high
@@ -211,7 +243,7 @@ def conv_ivl(el, v, o):
         if n in ('low', 'high'):
             only(c, ('value', 'units'), 'IVLPQ ' + n)
             pe = etree.SubElement(o, 'parts'); pe.set(XT, 'ELEMENT')
-            ii(pe, 'rc_id', new_oid('%s/%s/%s' % (rc_root(el), cl_id, n)))
+            ii(pe, 'rc_id', new_oid('%s/%s/%s' % (rc, cl_id, n)))
             ii(pe, 'archetype_id', ARCHETYPE_ID, role_id[n])
             q = etree.SubElement(pe, 'value'); q.set(XT, 'PHYSICAL_QUANTITY'); q.set('value', text(c, 'value'))
             etree.SubElement(q, 'unit').set('value', coded_simple(child(c, 'units'), 'UCUM', 'unit'))
@@ -220,21 +252,50 @@ def conv_ivl(el, v, o):
         else: raise SystemExit('IVLPQ child ' + n)
     count('ELEMENT with IVLPQ -> CLUSTER')
 
-out = etree.Element('EHR_EXTRACT', nsmap={'xsi': XSI})
-out.set('rm_id', 'ISO 13606-1:2019')
-ii(out, 'rc_id', new_oid('ehr_extract/rc_id'))
-ii(out, 'archetype_id', new_oid('ehr_extract/archetype_id'))
-conv_rc(comp, out, 'compositions')
 cm = child(comp, 'committal')
 only(cm, ('ehr_system', 'time_committed', 'committer'), 'committal')
 ehr_system, ehr_ext = ident(child(cm, 'ehr_system'), 'ehr_system')
+ehr_system = uid(ehr_system, 'ehr_system')
 only(child(cm, 'time_committed'), ('time',), 'time_committed')
 time_committed = text(child(cm, 'time_committed'), 'time')
-ident(child(cm, 'committer'), 'committer')
+
+def sofia(t):
+    """a time without a time zone as Bulgarian time: EET (+02:00), or EEST (+03:00) from 01:00 UTC on the last
+    Sunday of March to 01:00 UTC on the last Sunday of October, as in the European Union"""
+    def last_sunday(month):
+        d = datetime.datetime(t.year, month, 31 if month in (3, 10) else 30)
+        return d - datetime.timedelta(days=(d.weekday() + 1) % 7)
+    utc2 = t - datetime.timedelta(hours=2)
+    start = last_sunday(3).replace(hour=1); end = last_sunday(10).replace(hour=1)
+    off = 3 if start <= utc2 < end else 2
+    return t.replace(tzinfo=datetime.timezone(datetime.timedelta(hours=off)))
+tc = datetime.datetime.fromisoformat(time_committed)
+if tc.tzinfo is None: tc = sofia(tc); count('time without a time zone -> Bulgarian time')
+time_local = tc.isoformat()
+time_utc = tc.astimezone(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+committer, committer_ext = ident(child(cm, 'committer'), 'committer')
+committer = uid(committer, 'committer')
+
+def audit(o):
+    """the audit record of the composition, from the committal (EN ISO 13606-1:2019, 6.3; 8.3.2: at least one)"""
+    a = etree.SubElement(o, 'audits')
+    ii(a, 'committer', committer, committer_ext); count('committal committer -> AUDIT_INFO committer')
+    ev = etree.SubElement(a, 'audit_event_id')
+    ev.set('code', AUDIT_EVENT[0]); ev.set('code_system', AUDIT_EVENT[1]); ev.set('display_name', AUDIT_EVENT[2])
+    etree.SubElement(a, 'audit_event_action_code').set('value', AUDIT_ACTION)
+    etree.SubElement(a, 'audit_event_timestamp').set('value', time_utc)
+    count('committal time_committed -> AUDIT_INFO audit_event_timestamp')
+    ii(a, 'audit_source_id', ehr_system, ehr_ext); count('committal ehr_system -> AUDIT_INFO audit_source_id')
+
+out = etree.Element('EHR_EXTRACT', nsmap={'xsi': XSI})
+out.set('rm_id', RM_ID)
+ii(out, 'rc_id', new_oid('ehr_extract/rc_id'))
+ii(out, 'archetype_id', new_oid('ehr_extract/archetype_id'))
+ii(out, 'subject_of_care', new_oid('ehr_extract/subject_of_care'))
+conv_rc(comp, out, 'compositions', '')
 ii(out, 'ehr_system', ehr_system, ehr_ext); count('committal ehr_system -> extract ehr_system')
 ii(out, 'ehr_id', new_oid('ehr_extract/ehr_id'))
-etree.SubElement(out, 'time_created').set('value', time_committed); count('committal time_committed -> extract time_created')
-count('committal committer dropped')
+etree.SubElement(out, 'time_created').set('value', time_local); count('committal time_committed -> extract time_created')
 kept = sum(1 for x in out.iter() if isinstance(x, etree._Comment))
 count('comment kept', kept); count('comment dropped', comments_in - kept)
 etree.indent(out, space='    ')

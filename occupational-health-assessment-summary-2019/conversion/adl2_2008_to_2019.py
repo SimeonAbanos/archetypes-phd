@@ -5,7 +5,8 @@ schemas (see "Разлики между първото и второто изд�
   CLUSTER.structure_type, ELEMENT.item_category, SIMPLE_TEXT.charset   -> removed (no such attributes)
   SIMPLE_TEXT.originalText                                             -> SIMPLE_TEXT.value
   SIMPLE_TEXT.language: CS (codeValue, codingSchemeName)               -> CODED_SIMPLE (value)
-  CV (codeValue, codingSchemeName, displayName)                        -> CODED_VALUE (code, code_system, display_name)
+  CV (codeValue, codingSchemeName, displayName)                        -> CODED_VALUE (code, code_system,
+                                                                          display_name); the code system becomes its OID
   PQ (value, units: CS)                                                -> PHYSICAL_QUANTITY (value, unit: CODED_SIMPLE)
   DATE.date                                                            -> DATE.value
   ELEMENT with an IVLPQ value (lowClosed, highClosed)                  -> CLUSTER with two ELEMENTs (low and high limit)
@@ -22,6 +23,15 @@ src, dst = sys.argv[1], sys.argv[2]
 opt = lambda name: sys.argv[sys.argv.index(name) + 1] if name in sys.argv else None
 SOURCE_AUTHORS = opt('--source-authors')
 AUTHOR_DATE = opt('--date') or datetime.date.today().isoformat()
+# the code systems of the first-edition archetype as the OIDs of the HL7 registry (terminology.hl7.org), since
+# EN ISO 13606-1:2019 (7.2.6) names the code system of a CODED_VALUE with a UID; the same table is in
+# convert_instance_2008_to_2019.py
+CODE_SYSTEM_UID = {
+    'CAS': ('2.16.840.1.113883.6.61', 'CAS Registry Number'),
+    'ICD10_1998': ('2.16.840.1.113883.6.3', 'ICD-10'),
+    'ICD10AE_1998': ('2.16.840.1.113883.6.3.1', 'ICD-10 American English'),
+    'SNOMED-CT': ('2.16.840.1.113883.6.96', 'SNOMED CT'),
+}
 text = open(src, encoding='utf-8', newline='').read()
 NL = '\r\n' if '\r\n' in text else '\n'
 lines = text.split(NL)
@@ -102,6 +112,13 @@ def walk(n, parent_type):
                 ren = {'codeValue': 'code', 'codingSchemeName': 'code_system', 'displayName': 'display_name'}
                 if an in ren: set_att(a, ren[an])
                 else: raise ValueError('unexpected attribute in CV: ' + a.line)
+                if an == 'codingSchemeName':
+                    m = re.fullmatch(r'(\t*code_system(?: existence matches \{[^}]*\})? matches \{)"([^"]+)"(\})',
+                                     a.line)
+                    if not m or m.group(2) not in CODE_SYSTEM_UID:
+                        raise ValueError('code system without an OID: ' + a.line)
+                    oid, name = CODE_SYSTEM_UID[m.group(2)]
+                    a.line = '%s"%s"%s\t-- %s' % (m.group(1), oid, m.group(3), name); count('code system -> OID')
             return
         if t == 'PQ':
             retyped[OBJ.match(n.line).group(3)] = ('PQ', 'PHYSICAL_QUANTITY')

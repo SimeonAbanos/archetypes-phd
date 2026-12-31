@@ -1,9 +1,17 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<EHR_EXTRACT xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" rm_id="ISO 13606-1:2019">
+<EHR_EXTRACT xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" rm_id="ISO 13606">
     <rc_id root="2.25.149239929601157709006163213559224677283"/>
     <archetype_id root="2.25.7968428195629155641781435823338083328"/>
+    <subject_of_care root="2.25.257011103254482594352810214456641836455"/>
     <compositions xsi:type="COMPOSITION">
         <rc_id root="2.25.189710762185347279003765415531731780351"/>
+        <audits>
+            <committer root="2.25.8105162984565872759917455517181495015"/>
+            <audit_event_id code="110110" code_system="1.2.840.10008.2.16.4" display_name="Patient Record"/>
+            <audit_event_action_code value="C"/>
+            <audit_event_timestamp value="2023-03-02T20:25:25Z"/>
+            <audit_source_id root="2.25.237398254256194470902468535274011603398"/>
+        </audits>
         <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id1"/>
         <content xsi:type="ENTRY">
             <rc_id root="2.25.326897058652297390521460274130387744945"/>
@@ -198,7 +206,7 @@
                         <parts xsi:type="ELEMENT">
                             <rc_id root="2.25.204818653472637202780056262109942083708"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id303"/>
-                            <value xsi:type="CODED_VALUE" code_system="ICD10_1998" code="G62.2" display_name="Polyneuropathy due to other toxic agents"/>
+                            <value xsi:type="CODED_VALUE" code_system="2.16.840.1.113883.6.3" code="G62.2" display_name="Polyneuropathy due to other toxic agents"/>
                         </parts>
                     </items>
                     <items xsi:type="CLUSTER">
@@ -212,7 +220,7 @@
                         <parts xsi:type="ELEMENT">
                             <rc_id root="2.25.219669517049132666271732470434818037027"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id303"/>
-                            <value xsi:type="CODED_VALUE" code_system="ICD10_1998" code="N14.3" display_name="Nephropathy induced by heavy metals"/>
+                            <value xsi:type="CODED_VALUE" code_system="2.16.840.1.113883.6.3" code="N14.3" display_name="Nephropathy induced by heavy metals"/>
                         </parts>
                     </items>
                     <items xsi:type="CLUSTER">
@@ -400,7 +408,7 @@
                             <parts xsi:type="ELEMENT">
                                 <rc_id root="2.25.125923355240692261330591218965763449792"/>
                                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id609"/>
-                                <value xsi:type="CODED_VALUE" code_system="CAS" code="7439-92-1"/>
+                                <value xsi:type="CODED_VALUE" code_system="2.16.840.1.113883.6.61" code="7439-92-1"/>
                             </parts>
                             <parts xsi:type="ELEMENT">
                                 <rc_id root="2.25.16278772163480982482797814301812588270"/>
@@ -648,7 +656,7 @@
                         <parts xsi:type="ELEMENT">
                             <rc_id root="2.25.96014648935154883643694405658272528497"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id615"/>
-                            <value xsi:type="CODED_VALUE" code_system="CAS" code="7439-92-1"/>
+                            <value xsi:type="CODED_VALUE" code_system="2.16.840.1.113883.6.61" code="7439-92-1"/>
                         </parts>
                         <parts xsi:type="ELEMENT">
                             <rc_id root="2.25.282287126879192091575500124942553646545"/>
@@ -744,7 +752,7 @@
                         <parts xsi:type="ELEMENT">
                             <rc_id root="2.25.52025146789423315366502791556074829036"/>
                             <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id615"/>
-                            <value xsi:type="CODED_VALUE" code_system="CAS" code="7439-92-1"/>
+                            <value xsi:type="CODED_VALUE" code_system="2.16.840.1.113883.6.61" code="7439-92-1"/>
                         </parts>
                         <parts xsi:type="ELEMENT">
                             <rc_id root="2.25.166560364181059719801978170609027627977"/>
@@ -784,7 +792,7 @@
                             <parts xsi:type="ELEMENT">
                                 <rc_id root="2.25.231920294853135402741722782949584360970"/>
                                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id592"/>
-                                <value xsi:type="CODED_VALUE" code_system="ICD10_1998" code="G62.2" display_name="Polyneuropathy due to other toxic agents"/>
+                                <value xsi:type="CODED_VALUE" code_system="2.16.840.1.113883.6.3" code="G62.2" display_name="Polyneuropathy due to other toxic agents"/>
                             </parts>
                         </parts>
                         <parts xsi:type="ELEMENT">
@@ -1170,7 +1178,7 @@
                             <parts xsi:type="ELEMENT">
                                 <rc_id root="2.25.127587464469556454523020816586117610210"/>
                                 <archetype_id root="ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0" extension="id609"/>
-                                <value xsi:type="CODED_VALUE" code_system="CAS" code="7439-92-1"/>
+                                <value xsi:type="CODED_VALUE" code_system="2.16.840.1.113883.6.61" code="7439-92-1"/>
                             </parts>
                             <parts xsi:type="ELEMENT">
                                 <rc_id root="2.25.226863903514875076787819120577684918136"/>
@@ -1600,5 +1608,5 @@
     </compositions>
     <ehr_system root="2.25.237398254256194470902468535274011603398"/>
     <ehr_id root="2.25.260619435409000624702775764834177069204"/>
-    <time_created value="2023-03-02T22:25:25"/>
+    <time_created value="2023-03-02T22:25:25+02:00"/>
 </EHR_EXTRACT>

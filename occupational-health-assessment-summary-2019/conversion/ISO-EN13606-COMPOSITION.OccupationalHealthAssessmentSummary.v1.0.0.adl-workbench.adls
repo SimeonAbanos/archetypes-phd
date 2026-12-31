@@ -338,7 +338,7 @@ definition
 												value matches {
 													CODED_VALUE[id304] occurrences matches {1} matches {	-- PROFESSIONAL_ILLNESS_DIAGNOSIS_VALUE
 														code matches {/.*/}
-														code_system matches {"ICD10_1998"}
+														code_system matches {"2.16.840.1.113883.6.3"}	-- ICD-10
 													}
 												}
 											}
@@ -357,7 +357,7 @@ definition
 												value matches {
 													CODED_VALUE[id322] occurrences matches {1} matches {	-- LABOR_INCIDENT_DIAGNOSIS_VALUE
 														code matches {/.*/}
-														code_system matches {"SNOMED-CT"}
+														code_system matches {"2.16.840.1.113883.6.96"}	-- SNOMED CT
 													}
 												}
 											}
@@ -389,7 +389,7 @@ definition
 												value matches {
 													CODED_VALUE[id97] occurrences matches {1} matches {	-- EXEMPTION_DIAGNOSIS_VALUE
 														code matches {/.*/}
-														code_system matches {"ICD10AE_1998"}
+														code_system matches {"2.16.840.1.113883.6.3.1"}	-- ICD-10 American English
 													}
 												}
 											}
@@ -444,7 +444,7 @@ definition
 												value matches {
 													CODED_VALUE[id143] occurrences matches {0..1} matches {	-- DISABILITY_REASON_DIAGNOSIS_VALUE
 														code matches {/.*/}
-														code_system matches {"SNOMED-CT"}
+														code_system matches {"2.16.840.1.113883.6.96"}	-- SNOMED CT
 													}
 												}
 											}
@@ -653,7 +653,7 @@ definition
 														value matches {
 															CODED_VALUE[id610] occurrences matches {1} matches {	-- CAS_NUMBER_VALUE
 																code matches {/[0-9]{2,7}-[0-9]{2}-[0-9]/}
-																code_system matches {"CAS"}
+																code_system matches {"2.16.840.1.113883.6.61"}	-- CAS Registry Number
 															}
 														}
 													}
@@ -825,7 +825,7 @@ definition
 												value matches {
 													CODED_VALUE[id369] occurrences matches {1} matches {	-- DIAGNOSIS_VALUE
 														code matches {/.*/}
-														code_system matches {"ICD10_1998"}
+														code_system matches {"2.16.840.1.113883.6.3"}	-- ICD-10
 													}
 												}
 											}
@@ -1057,7 +1057,7 @@ definition
 												value matches {
 													CODED_VALUE[id616] occurrences matches {1} matches {	-- AGENT_VALUE
 														code matches {/[0-9]{2,7}-[0-9]{2}-[0-9]/}
-														code_system matches {"CAS"}
+														code_system matches {"2.16.840.1.113883.6.61"}	-- CAS Registry Number
 													}
 												}
 											}
@@ -1125,7 +1125,7 @@ definition
 														value matches {
 															CODED_VALUE[id593] occurrences matches {1} matches {	-- ILLNESS_VALUE
 																code matches {/.*/}
-																code_system matches {"ICD10_1998"}
+																code_system matches {"2.16.840.1.113883.6.3"}	-- ICD-10
 															}
 														}
 													}

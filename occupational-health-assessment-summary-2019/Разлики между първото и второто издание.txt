@@ -1,11 +1,14 @@
 Разлики между първото и второто издание на EN ISO 13606: референтният модел и наборът за здравното досие на работещия
 
-Описанието сравнява XML схемата на първото издание от набора за здравното досие (EN13606-RM.xsd с TS14796-dataTypes.xsd,
-v20150312) със схемата на изданието от 2019 г. от en13606.org (ISO13606-2018-RM.xsd, версия 20171110-FDIS). Втората е
-схемата на окончателния проект, а не на публикуваното издание. Сравнението е направено програмно и обхваща класовете,
-атрибутите им (елементи и XML атрибути) с кардиналността им и базовите класове. Накрая е описано какво се губи при
-прехода на архетипа и инстанциите към второто издание и какво изпуска или променя ADL Workbench, когато преобразува
-архетипа от ADL 1.4 в ADL 2.
+Описанието сравнява XML схемите на първото издание от набора за здравното досие със схемата на изданието от 2019 г. от
+en13606.org (ISO13606-2018-RM.xsd, версия 20171110-FDIS). Схемите на първото издание са EN13606-RM.xsd с
+TS14796-dataTypes.xsd и схемата на извадката EN13606-extract.xsd от същия пакет (v20150312). Схемата от 2019 г. е на
+окончателния проект, а не на публикуваното издание. Сверката с издадения текст на EN ISO 13606-1:2019 показва, че
+схемата съдържа класовете и атрибутите, на които стъпва наборът. Основните разлики между схемата и текста на стандарта
+са отбелязани при съответните класове и типове. Демографският модел на първото издание (EN13606-demographics.xsd) е
+отделен и не е сравняван. Сравнението е направено програмно и обхваща класовете, атрибутите им (елементи и XML атрибути)
+с кардиналността им и базовите класове. Накрая е описано какво се губи при прехода на архетипа и инстанциите към второто
+издание и какво изпуска или променя ADL Workbench, когато преобразува архетипа от ADL 1.4 в ADL 2.
 
 Наборът описва референтния модел на второто издание с два файла, а трети го свързва с обектния модел на архетипите. XML
 схемата ISO13606-2018-RM.xsd проверява структурата на инстанциите. Файлът iso_EN13606_2019.0.0.bmm описва същите
@@ -31,8 +34,10 @@ JSON е генериран от архетипа с Archie 4.1.0, а стъпк�
 Съответствие на типовете данни (първо издание -> схемата на второто):
   SIMPLE_TEXT (originalText, language, charset) -> SIMPLE_TEXT (value, language; без charset)
   CODED_TEXT -> CODED_VALUE с original_text
-  CS -> CODED_SIMPLE (value)
-  CV, CE, CD (codeValue, codingSchemeName, displayName) -> CODED_VALUE (code, code_system, display_name)
+  CS -> CODED_SIMPLE (value; в стандарта атрибутът се нарича code)
+  CV, CE, CD (codeValue, codingSchemeName, displayName) -> CODED_VALUE (code, code_system, display_name); по стандарта
+      code_system е UID, а в схемата е низ, а code е задължителен в схемата, докато стандартът допуска и стойност само
+      с original_text
   PQ (value, units) -> PHYSICAL_QUANTITY (value, unit)
   IVLPQ, IVLTS -> няма тип; CLUSTER с ELEMENT за долната и за горната граница
   DATE (date) -> DATE (value);  TS (time) -> DATE_TIME или POINT_IN_TIME (value)
@@ -42,18 +47,23 @@ JSON е генериран от архетипа с Archie 4.1.0, а стъпк�
 Подробно по класове:
 "Отпадат" и "нови" се отнасят до собствените атрибути на класа. Част от атрибутите не изчезват, а се местят: rc_id,
 version_status, reason_for_revision, previous_version и version_set_id в BASE_COMPONENT, links и attestations в
-STRUCTURE_COMPONENT, policy_ids и sensitivity в COMPOSITION.
+STRUCTURE_COMPONENT, policy_ids и sensitivity в COMPOSITION. Атрибутът subject_of_care, папките и композициите на
+извадката се местят във FOLDER. Във FOLDER subject_of_care е незадължителен, но стандартът го изисква за извадката.
 Класове само във второто издание: ATTACHMENT, BASE_COMPONENT, BOOLEAN, CODED_SIMPLE, CODED_VALUE, DATE_TIME,
     DEMOGRAPHIC_CLUSTER, DEMOGRAPHIC_ELEMENT, DEMOGRAPHIC_ENTITY, DEMOGRAPHIC_EXTRACT, DEMOGRAPHIC_FOLDER,
-    DEMOGRAPHIC_ITEM, EHR_EXTRACT, EXTERNAL_LINK, EXTRACTED_COMPONENT_SET, INSTANCE_IDENTIFIER, INTEGER,
+    DEMOGRAPHIC_ITEM, EXTERNAL_LINK, EXTRACTED_COMPONENT_SET, INSTANCE_IDENTIFIER, INTEGER,
     PHYSICAL_QUANTITY, POINT_IN_TIME, STRING, STRUCTURE_COMPONENT, TIME
-Класове само в първото издание: BL, CD, CE, CODED_TEXT, CR, CS, CV, ED, EIVL, FUNCTIONAL_ROLE, II, INT, IVL, IVLPQ,
-    IVLTS, OID, ORD, PIVL, PQ, QUANTITY, RELATED_PARTY, RTO, TEXT, TS
+Класове само в първото издание: BL, CD, CE, CODED_TEXT, CR, CS, CV, ED, EIVL, EXTRACT_CRITERIA, FUNCTIONAL_ROLE, II,
+    INT, IVL, IVLPQ, IVLTS, OID, ORD, PIVL, PQ, QUANTITY, RELATED_PARTY, RTO, TEXT, TS
 
 EHR_EXTRACT: база - -> FOLDER
-  нови: ehr_system (INSTANCE_IDENTIFIER [1..1]), ehr_id (INSTANCE_IDENTIFIER [1..1]), time_created (DATE_TIME [1..1]),
-      authorising_party (INSTANCE_IDENTIFIER [0..1]), access_policy_id (STRING [0..*]),
-      components (EXTRACTED_COMPONENT_SET [0..1]), demographics (DEMOGRAPHIC_EXTRACT [0..1]), rm_id (xs:string [1..1])
+  отпадат: subject_of_care (II [1..1]), folders (FOLDER [0..*]), all_compositions (COMPOSITION [0..*]),
+      criteria (EXTRACT_CRITERIA [0..*]), demographic_extract (IDENTIFIED_ENTITY [0..*])
+  нови: access_policy_id (STRING [0..*]), components (EXTRACTED_COMPONENT_SET [0..1]),
+      demographics (DEMOGRAPHIC_EXTRACT [0..1])
+  сменени: ehr_system: II [1..1] -> INSTANCE_IDENTIFIER [1..1], ehr_id: II [1..1] -> INSTANCE_IDENTIFIER [1..1],
+      time_created: TS [1..1] -> DATE_TIME [1..1], authorising_party: II [0..1] -> INSTANCE_IDENTIFIER [0..1],
+      rm_id: елемент xs:string [1..1] -> XML атрибут xs:string [1..1]
 
 FOLDER: база RECORD_COMPONENT -> STRUCTURE_COMPONENT
   отпадат: attestations (ATTESTATION_INFO [0..*])
@@ -100,6 +110,8 @@ CONTENT: база RECORD_COMPONENT -> STRUCTURE_COMPONENT
 ITEM: база RECORD_COMPONENT -> STRUCTURE_COMPONENT
   отпадат: obs_time (IVLTS [0..1]), item_category (CS [0..1])
   сменени: emphasis: CV [0..1] -> CODED_VALUE [0..1]
+  Базата STRUCTURE_COMPONENT е по схемата, затова и ELEMENT получава връзки и атестации. В стандарта ELEMENT е лист
+  под RECORD_COMPONENT, без тях.
 
 AUDIT_INFO: база - -> -
   отпадат: ehr_system (II [1..1]), time_committed (TS [1..1]), version_status (CS [0..1]),
@@ -107,6 +119,8 @@ AUDIT_INFO: база - -> -
   нови: audit_event_id (CODED_VALUE [1..1]), audit_event_action_code (CODED_SIMPLE [1..1]),
       audit_event_timestamp (DATE_TIME [1..1]), audit_source_id (INSTANCE_IDENTIFIER [1..1])
   сменени: committer: II [1..1] -> INSTANCE_IDENTIFIER [1..1]
+  Имената на новите атрибути са по схемата. Стандартът ги изписва auditEventId, auditEventActionCode,
+  auditEventTimestamp и auditSourceId.
 
 ATTESTATION_INFO: база - -> BASE_COMPONENT
   отпадат: target (II [1..*])
@@ -114,6 +128,7 @@ ATTESTATION_INFO: база - -> BASE_COMPONENT
   сменени: time: TS [1..1] -> DATE_TIME [1..1], proof: ED [0..1] -> ATTACHMENT [0..1],
       attested_view: ED [0..1] -> ATTACHMENT [0..1], reason_for_attestation: CV [1..1] -> CODED_VALUE [1..1],
       attester: FUNCTIONAL_ROLE [1..1] -> INSTANCE_IDENTIFIER [1..1]
+  В стандарта attestation_means е CV, а не CODED_SIMPLE.
 
 LINK: база - -> BASE_COMPONENT
   отпадат: nature (CS [1..1]), role (CV [0..1]), follow_link (xs:boolean [1..1])
@@ -128,8 +143,9 @@ RELATED_PARTY: база - -> -
   отпадат: party (II [0..1]), relationship (TEXT [1..1])
 
 Загуби при прехода на набора за здравното досие:
-- кодовите системи на езика (ISO_639-1) и на мерните единици (UCUM), защото във второто издание езикът и мерната единица
-  са прости кодове (CODED_SIMPLE) без кодова система;
+- изрично записаните кодови системи на езика (ISO_639-1) и на мерните единици (UCUM). Във второто издание езикът и
+  мерната единица са прости кодове (CODED_SIMPLE), а кодовите им системи се подразбират - IETF RFC 3066 за езика и UCUM
+  за мерните единици;
 - кодировката на текстовете (charset), видът на структурата на групите (structure_type), категорията на елемента
   (item_category) и флаговете synthesised и uncertainty_expressed;
 - дали краищата на референтния интервал са затворени (lowClosed, highClosed), защото интервалът става група от два
@@ -139,10 +155,28 @@ RELATED_PARTY: база - -> -
 - имената на възлите в инстанциите (name), защото второто издание няма такъв атрибут. Губят се и имената, които
   инстанцията дава на свой възел, например "Employment data (Job 1)", и българските имена. Архетипът не може да ги
   върне, защото има само английски термини. XML коментарите с имената на възлите остават;
-- лицето, записало композицията (committer), защото записът за одит (AUDIT_INFO) на второто издание изисква кодове,
-  които източникът няма. Системата и времето на записа стават ehr_system и time_created на извадката.
+- имената на кодовите системи на кодираните стойности (в инстанциите CAS и ICD10_1998, а в архетипа и ICD10AE_1998 и
+  SNOMED-CT), защото по второто издание кодовата система се посочва с UID. Имената са заменени с OID от регистъра на HL7
+  (вж. по-долу), а годината 1998 на МКБ-10 не се пренася.
 В текстовете празното място в началото и в края отпада, а всяка поредица от интервали и нови редове вътре става един
 интервал. Така отпадат новите редове и отстъпите от форматирането на изходните файлове.
+
+Добавено при прехода, защото второто издание го изисква, а изходните инстанции го нямат:
+- rm_id на извадката е "ISO 13606" по стандарта;
+- субектът на грижите на извадката (subject_of_care), задължителен по стандарта и незадължителен по схемата;
+- запис за одит (AUDIT_INFO) на композицията, защото стандартът изисква поне един. В него са лицето, времето и системата
+  на внасянето от изходната инстанция, а събитието е "Patient Record" (110110) от терминологията на DICOM
+  (1.2.840.10008.2.16.4) с действие C (създаване). Системата и времето на внасянето дават също ehr_system и time_created
+  на извадката;
+- кодовите системи като OID от регистъра на HL7: CAS 2.16.840.1.113883.6.61, МКБ-10 2.16.840.1.113883.6.3, ICD10AE_1998
+  (МКБ-10 с американските английски наименования) 2.16.840.1.113883.6.3.1 и SNOMED CT 2.16.840.1.113883.6.96. Архетипът
+  ограничава кодовите системи със същите OID. Тези OID не назовават версия на кодовата система, макар стандартът да иска
+  UID с точната версия;
+- OID за идентификаторите на извадката и на субекта на грижите, за всеки нов елемент за граница на референтния интервал
+  и на мястото на заместителя oid_value (в rc_id, ehr_system и committer), където второто издание изисква UID. Всеки
+  такъв OID е под 2.25 от UUID (версия 5) на начална стойност и на ролята на идентификатора, а при rc_id ролята назовава
+  и мястото на компонента. Началната стойност е rc_id на композицията, а когато и той е заместителят - "oid_value:" с
+  името на изходния файл.
 
 Промени, които ADL Workbench 2.1.0.3251 внася при преобразуването на архетипа от ADL 1.4 в ADL 2:
 - изпуска кардиналността на 35 контейнера и коментарите на 96 термина и променя една предполагаема стойност (4.9E-324

@@ -3,7 +3,7 @@ each probe is a copy of the converted third instance (instance-valid-converted-t
 defect, which a comment before the root element describes. Six break the XML schema of the reference model of
 EN ISO 13606-1:2019 and should fail step 1; the others conform to it and should fail step 2.
 Usage: python negative_probes_2019.py BASE.xml OUTDIR"""
-import copy, os, sys
+import copy, os, sys, uuid
 from lxml import etree
 
 src, out = sys.argv[1], sys.argv[2]
@@ -21,6 +21,14 @@ def node(t, code, n=0):
     hits = [a.getparent() for a in t.iter('archetype_id') if a.get('extension') == code]
     if len(hits) <= n: raise SystemExit('no node %s' % code)
     return hits[n]
+
+def fresh(e):
+    """a copy of a record component whose rc_ids are new OIDs, so that the copy adds no second defect (the rc_id
+    of every component is unique, EN ISO 13606-1:2019, 6.1.2)"""
+    c = copy.deepcopy(e)
+    for r in c.iter('rc_id'):
+        r.set('root', '2.25.%d' % uuid.uuid5(uuid.NAMESPACE_OID, r.get('root') + '/copy').int)
+    return c
 
 def save(t, name, kind, what):
     root = t.getroot()
@@ -76,7 +84,7 @@ def _(t): del node(t, 'id303').find('value').attrib['code_system']
 @probe('instance-invalid-semantic-archetype-01-node-in-wrong-place.xml', SEM,
        'a copy of the EGN element (id16) is also in the general practitioner cluster, where the archetype does not place it')
 def _(t):
-    e = copy.deepcopy(node(t, 'id16')); e.tag = 'parts'; node(t, 'id220').append(e)
+    e = fresh(node(t, 'id16')); e.tag = 'parts'; node(t, 'id220').append(e)
 
 @probe('instance-invalid-semantic-archetype-02-unknown-node.xml', SEM,
        'the phone of the general practitioner has the node code id9998, which the archetype does not define')
@@ -89,7 +97,7 @@ def _(t):
 
 @probe('instance-invalid-semantic-archetype-04-occurrences.xml', SEM,
        'the first name (id4) occurs twice, the archetype allows it once')
-def _(t): node(t, 'id4').addnext(copy.deepcopy(node(t, 'id4')))
+def _(t): node(t, 'id4').addnext(fresh(node(t, 'id4')))
 
 @probe('instance-invalid-semantic-archetype-05-node-missing.xml', SEM,
        'the middle name (id5), which the archetype requires, is missing')
@@ -98,7 +106,7 @@ def _(t):
 
 @probe('instance-invalid-semantic-archetype-06-cardinality.xml', SEM,
        'the employment duration (id269) holds three parts - the start and two ends of employment - the archetype allows two')
-def _(t): node(t, 'id275').addnext(copy.deepcopy(node(t, 'id275')))
+def _(t): node(t, 'id275').addnext(fresh(node(t, 'id275')))
 
 @probe('instance-invalid-semantic-archetype-07-text-pattern.xml', SEM,
        'the EGN has nine digits, the archetype requires ten (/\\d{10}/)')
@@ -117,8 +125,9 @@ def _(t): node(t, 'id4').find('value').find('language').set('value', 'de')
 def _(t): node(t, 'id609').find('value').set('code', 'lead')
 
 @probe('instance-invalid-semantic-archetype-11-code-system.xml', SEM,
-       'the first professional illness diagnosis is coded in ICD9, the archetype requires ICD10_1998')
-def _(t): node(t, 'id303').find('value').set('code_system', 'ICD9')
+       'the first professional illness diagnosis is coded in ICD-9-CM (2.16.840.1.113883.6.103), '
+       'the archetype requires ICD-10 (2.16.840.1.113883.6.3)')
+def _(t): node(t, 'id303').find('value').set('code_system', '2.16.840.1.113883.6.103')
 
 @probe('instance-invalid-semantic-archetype-12-data-type.xml', SEM,
        'the start of employment is a SIMPLE_TEXT, the archetype requires a DATE')

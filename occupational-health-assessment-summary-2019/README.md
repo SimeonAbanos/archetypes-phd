@@ -17,7 +17,7 @@ Bulgarian in [Разлики между първото и второто изд�
 
 | File | Content |
 | --- | --- |
-| `1-reference-model/ISO13606-2018-RM.xsd` | the XML schema of the reference model (RM) of EN ISO 13606-1:2019; see [NOTICE.md](../NOTICE.md) |
+| `1-reference-model/ISO13606-2018-RM.xsd` | the XML schema of the reference model (RM) of EN ISO 13606-1:2019, as of its final draft (FDIS); see [NOTICE.md](../NOTICE.md) |
 | `1-reference-model/iso_EN13606_2019.0.0.bmm` | the same RM as a schema in openEHR's Basic Meta-Model (BMM), the form in which ADL Workbench and Archie read a reference model |
 | `1-reference-model/iso13606_2019_aom_profile.arp` | the AOM profile of this RM, which maps the types of the Archetype Object Model (AOM) to those of the RM |
 | `2-archetypes/...v1.0.0.adls` | the archetype in ADL 2 |
@@ -30,9 +30,14 @@ Bulgarian in [Разлики между първото и второто изд�
 ## Reference model
 
 The XML schema comes from en13606.org, in the package ISO13606-2018-XMLSchema-v20180425. Its version, 20171110-FDIS, is
-that of the final draft of the standard; the schema has not been checked against the published text. openEHR's
-reference-models repository has BMM schemas for EN ISO 13606 only for the 2008 edition, so
-`conversion/xsd2bmm_13606_2019.py` generates the BMM schema of this set from the XML schema, class by class.
+that of the final draft of the standard. Checked against the published text of EN ISO 13606-1:2019, the schema has the
+classes and attributes this set uses. Where the two differ, the instances follow the schema. The schema names the
+attribute of CODED_SIMPLE `value`, where the standard has `code`. It writes the attributes of AUDIT_INFO in snake case
+(`audit_event_id` and so on), where the standard writes `auditEventId` and so on. It types `code_system` as a string,
+where the standard has a UID. It also makes ITEM a subclass of STRUCTURE_COMPONENT, so ELEMENT inherits links and
+attestations, while in the standard ELEMENT is a leaf without them. openEHR's reference-models repository has BMM
+schemas for EN ISO 13606 only for the 2008 edition, so `conversion/xsd2bmm_13606_2019.py` generates the BMM schema of
+this set from the XML schema, class by class.
 
 ## Conversion
 
@@ -47,20 +52,29 @@ node of the class DATE, so `awb_compat_dates.py` writes a variant for it without
 `convert_instance_2008_to_2019.py` converts an instance: it puts the composition into an EHR extract, rewrites each
 value in the 2019 data types and maps each node code atN to idN+1, checking that the archetype has that node with the
 same class. An element of the source that no rule covers stops the run. Every record component of the four instances is
-kept, and so is every value for which the 2019 schema has a place, except the committer. What the schema has no place
-for is dropped: the names of the nodes (including names an instance gives its own nodes, such as "Employment data (Job
-1)"), the flags `synthesised` and `uncertainty_expressed`, the structure types of clusters and the item category, the
-character sets of texts, the code systems of languages and units, and whether the bounds of the reference range are
-closed. The values with the null flavor NI are dropped as well, and their elements are left without a value. The
-committer of the composition is dropped because the audit record of the 2019 schema requires codes that the source
-lacks. Leading and trailing white space is removed from texts, and each inner run of white space becomes a single space.
-The XML comments between the nodes, most of which name a node, are kept, except the one before a dropped value.
+kept, and so is every value for which the 2019 schema has a place. What the schema has no place for is dropped: the
+names of the nodes (including names an instance gives its own nodes, such as "Employment data (Job 1)"), the flags
+`synthesised` and `uncertainty_expressed`, the structure types of clusters and the item category, the character sets of
+texts, the code systems of languages and units, which the 2019 edition implies (IETF RFC 3066 for languages, UCUM for
+units) instead of recording them, and whether the bounds of the reference range are closed. The values with the null
+flavor NI are dropped as well, and their elements are left without a value. The committer, the time and the system of
+the committal in the source become the audit record of the composition (AUDIT_INFO), of which the 2019 edition requires
+at least one. Its event is "Patient Record" (110110) of the DICOM terminology (1.2.840.10008.2.16.4), with the action C
+(create). Leading and trailing white space is removed from texts, and each inner run of white space becomes a single
+space. The XML comments between the nodes, most of which name a node, are kept, except the one before a dropped value.
 
 In the composition and its record components, `archetype_id` holds the archetype as its root and the node code as its
 extension. The extract has no archetype, but the 2019 schema requires an `archetype_id`, an `rc_id` and an `ehr_id` for
-it, and an `rc_id` for each new bound element. These identifiers are the placeholder `oid_value` when the `rc_id` of the
-composition in the source is that placeholder; otherwise each is an OID under 2.25 derived from a version 5 UUID of that
-`rc_id` and the role of the identifier, so the same source always gives the same instance.
+it, and an `rc_id` for each new bound element. The standard also requires a subject of care (`subject_of_care`) for the
+extract and gives `rm_id` the value `ISO 13606`. Each new identifier, and each identifier that replaces the placeholder
+`oid_value` of the source (in an `rc_id`, the EHR system or the committer), where the 2019 edition requires a UID, is an
+OID under 2.25. It is derived from a version 5 UUID of a seed and the role of the identifier; for an `rc_id` the role
+includes the place of the component. The seed is the `rc_id` of the composition in the source or, when that is the
+placeholder, the name of the source file prefixed with `oid_value:`. The same source therefore always gives the same
+instance. As the standard requires a UID for a code system (7.2.6), each code system is named by its OID in the HL7
+registry, and the archetype constrains the same OIDs. These are CAS 2.16.840.1.113883.6.61, ICD-10
+2.16.840.1.113883.6.3, ICD-10 American English 2.16.840.1.113883.6.3.1 and SNOMED CT 2.16.840.1.113883.6.96. These OIDs
+do not name a version of the code system, although the standard expects the UID to identify the exact version.
 
 ## Validity check
 
@@ -77,8 +91,9 @@ occurrences of the object of a single-valued attribute by the existence of the a
 element without a value pass even where the object under its value has occurrences {1}, a case ADL 2 does not address;
 the four converted instances have such elements. Archie applies a stricter reading to openEHR data and would require
 these values. The check does not cover whether a code exists in its code system, nor whether containers are ordered or
-unique. Archie 4.1.0 reports the archetype itself as valid against AOM 2 and the BMM schema of this set, and
-ADL Workbench 2.1.0.3251 does so for the variant without date patterns.
+unique. Nor does it cover the rules of the standard that the XML schema does not express, such as the subject of care of
+the extract and the audit record of the composition. Archie 4.1.0 reports the archetype itself as valid against AOM 2
+and the BMM schema of this set, and ADL Workbench 2.1.0.3251 does so for the variant without date patterns.
 
 ## Negative probes
 
