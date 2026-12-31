@@ -46,7 +46,7 @@ from the first-edition one.
 
 The archetype itself is written in ADL as an instance of the Archetype Object Model (AOM). Its conformance to the AOM is
 checked in the modelling tool (LinkEHR Studio for EN ISO 13606, Archetype Designer for openEHR), and for the archetype
-in ADL 2 with Archie, not by the scripts here.
+in ADL 2 with Archie, not by the validity-check scripts.
 
 In `infectious-disease-case-notification` and `ambulatory-list` the XML schema is derived from the archetype. Such a
 schema describes the nodes of the archetype and includes the data type schema of the RM, so one check covers both steps,

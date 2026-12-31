@@ -4,14 +4,14 @@
 `2-archetypes/ISO-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1.0.0.adls`
 
 This set converts the archetype of the occupational health assessment summary and its instances from the reference model
-of the first edition of EN ISO 13606 (2008) to that of the second edition (2019), and the archetype from ADL 1.4 to ADL
-2. The first-edition set is in [`occupational-health-assessment-summary`](../occupational-health-assessment-summary) and
-remains unchanged. The archetype of this set is derived from
-`CEN-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1`, the first-edition archetype by Evgeniy Krastev and
-Simeon Abanos (2022). Simeon Abanos, the author of this set, made the conversion, the validity check and the negative
-probes for his doctoral thesis "Archetype-Oriented Modeling and Management of Clinical Data". The differences between
-the two editions, and what the conversion loses, are described in Bulgarian in [Разлики между първото и второто
-издание.txt](Разлики%20между%20първото%20и%20второто%20издание.txt).
+of the first edition of EN ISO 13606 (2008) to that of the second edition (2019), and the archetype from ADL 1.4 to
+ADL 2. The first-edition set is in
+[`occupational-health-assessment-summary`](../occupational-health-assessment-summary); the conversion does not change
+it. The archetype of this set is derived from `CEN-EN13606-COMPOSITION.OccupationalHealthAssessmentSummary.v1`, the
+first-edition archetype by Evgeniy Krastev and Simeon Abanos (2022). Simeon Abanos, the author of this set, made the
+conversion, the validity check and the negative probes for his doctoral thesis "Archetype-Oriented Modeling and
+Management of Clinical Data". The differences between the two editions, and what the conversion loses, are described in
+Bulgarian in [Разлики между първото и второто издание.txt](Разлики%20между%20първото%20и%20второто%20издание.txt).
 
 ## Files
 
@@ -37,12 +37,12 @@ reference-models repository has BMM schemas for EN ISO 13606 only for the 2008 e
 ## Conversion
 
 ADL Workbench 2.1.0.3251 converted the archetype from ADL 1.4 to ADL 2 with the BMM schemas of the 2008 edition from
-openEHR's reference-models repository.
-`fix2008_adl2.py` and `restore_from_adl14.py` repair the result and put back what ADL Workbench drops or changes.
-`adl2_2008_to_2019.py` then applies the differences between the two schemas. The reference range, an interval of
-quantities in the first edition, becomes a cluster of two elements, `REFERENCE_RANGE_LOW` (`id629`) and
-`REFERENCE_RANGE_HIGH` (`id630`). ADL Workbench does not accept constraints inside a node of the class DATE, so
-`awb_compat_dates.py` writes a variant for it without the 12 date patterns; the archetype in `2-archetypes` keeps them.
+openEHR's reference-models repository. `fix2008_adl2.py` and `restore_from_adl14.py` repair the result and put back what
+ADL Workbench drops or changes. `adl2_2008_to_2019.py` then applies the differences between the two schemas. The
+reference range, an interval of quantities in the first edition, becomes a cluster of two elements,
+`REFERENCE_RANGE_LOW` (`id629`) and `REFERENCE_RANGE_HIGH` (`id630`). ADL Workbench does not accept constraints inside a
+node of the class DATE, so `awb_compat_dates.py` writes a variant for it without the 12 date patterns; the archetype in
+`2-archetypes` keeps them.
 
 `convert_instance_2008_to_2019.py` converts an instance: it puts the composition into an EHR extract, rewrites each
 value in the 2019 data types and maps each node code atN to idN+1, checking that the archetype has that node with the
@@ -73,12 +73,12 @@ in Java: `\d` and `\s` stand for ASCII digits and white space, and `.` does not 
 counts as an empty one, since XML cannot tell the two apart. An optional single value, such as the value of an element,
 is checked only when present. In the first-edition archetype the value of most elements may be absent (existence 0..1);
 the ADL 2 form leaves this to the reference model, where the value is optional, and ADL 2 (section 4.3.4.2) defines the
-occurrences of the object of a single-valued attribute by the existence of the attribute. An element without a value
-therefore passes even where the object under its value has occurrences {1}, and the four converted instances have such
-elements. Archie applies a stricter reading to openEHR data and would require these values. The check does not cover
-whether a code exists in its code system, nor whether containers are ordered or unique. Archie 4.1.0 reports the
-archetype itself as valid against AOM 2 and the BMM schema of this set, and ADL Workbench 2.1.0.3251 does so for the
-variant without date patterns.
+occurrences of the object of a single-valued attribute by the existence of the attribute. The check therefore lets an
+element without a value pass even where the object under its value has occurrences {1}, a case ADL 2 does not address;
+the four converted instances have such elements. Archie applies a stricter reading to openEHR data and would require
+these values. The check does not cover whether a code exists in its code system, nor whether containers are ordered or
+unique. Archie 4.1.0 reports the archetype itself as valid against AOM 2 and the BMM schema of this set, and
+ADL Workbench 2.1.0.3251 does so for the variant without date patterns.
 
 ## Negative probes
 

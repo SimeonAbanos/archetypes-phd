@@ -274,9 +274,10 @@ function Resolve-Object($a, $x, [string]$label, [string]$name, $kids) {
     $cs = @(Find-Objects $a $x)
     # a data value: an alternative excluded with occurrences {0} rules out a value of its class or a
     # subclass of it, unless an allowed alternative the value conforms to is of that class or a
-    # subclass of it - the most specific alternative decides (ADL 2, sections 4.3.6.1 and 4.3.6.2);
-    # the allowed alternatives are tried. A record component excluded with {0} is counted with the
-    # occurrences of its node.
+    # subclass of it - the most specific alternative decides (following ADL 2, sections 4.3.6.1
+    # and 4.3.6.2, which do not cover an allowed alternative below an excluded class); the allowed
+    # alternatives are tried. A record component excluded with {0} is counted with the occurrences
+    # of its node.
     if ($null -eq $x.SelectSingleNode("*[local-name()='archetype_id']")) {
         $t0 = Get-TypeName $x
         $ex0 = @($cs | Where-Object { $o0 = Get-Bounds $_.occurrences; $null -ne $o0 -and $o0[1] -eq 0 })

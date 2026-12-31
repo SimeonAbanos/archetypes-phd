@@ -19,7 +19,7 @@ The archetype follows the method published in sections 5 and 6 of
 It takes the names and codes of its elements, and the kind of value each holds, from
 `CEN-EN13606-COMPOSITION.PATIENT.v1` (E. Krastev, FMI, 2019), from which it was rebuilt. That archetype is not part of
 this repository. Where the method maps data types to ISO 21090, this archetype uses the CEN/TS 14796 data types of
-`TS14796-dataTypes.xsd`, like the other EN ISO 13606 archetypes here.
+`TS14796-dataTypes.xsd`, like the other first-edition EN ISO 13606 archetypes here.
 
 ## Differences from the source archetype
 
@@ -28,9 +28,10 @@ binding of the diagnoses to `ICD10_1998`. Four further changes are made here. Th
 as `structure_type`, have terms in the ontology. The clusters `SIMP.CONSULT`, `VSD.SIMP.CONSULT` and `HOSP` and the
 `MKBLinkD` of `ENTRY-DIAG` may hold several elements, where their `parts` allowed at most one. The item category of both
 `MKBLinkD` clusters is IC02, supplementary details, instead of IC07, a reference to a knowledge source. The list of item
-categories is named `CEN/TC251/EN13606-3:ITEM_CATEGORY`, like the other lists of EN ISO 13606-3 and as in the archetype
-of the occupational health assessment summary. The other constraints of `PATIENT.v1` are kept as they are. The four
-changes are recorded in `other_details` of the archetype, which is in the Draft state and keeps the identifier v1.
+categories is named `CEN/TC251/EN13606-3:ITEM_CATEGORY`, like the other lists of EN ISO 13606-3 and as in the
+first-edition archetype of the occupational health assessment summary. The other constraints of `PATIENT.v1` are kept as
+they are. The four changes are recorded in `other_details` of the archetype, which is in the Draft state and keeps the
+identifier v1.
 
 ## Files
 
